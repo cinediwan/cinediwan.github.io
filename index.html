@@ -7,7 +7,7 @@ function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)
 function Q(k){return new URLSearchParams(location.search).get(k)}
 fetch('shards.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(L){return Promise.all(L.map(function(n){return fetch(n,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(R){var P=[].concat.apply([],R.map(function(x){return x.people})),A=document.getElementById('app');
 
-A.appendChild(E('h1',null,'دليل صنّاع السينما والدراما')).style.fontSize='24px';A.appendChild(E('p','sub','صفحة لكل صانع: المهنة والأعمال.'));
+A.appendChild(E('h1',null,'دليل صنّاع السينما والدراما')).style.fontSize='24px';A.appendChild(E('p','sub','صفحة لكل الصناع المبدعين'));
 var h2=E('h2',null,'الصناع');h2.id='people';A.appendChild(h2);
 var q=E('input');q.placeholder='ابحث بالاسم';q.style.cssText='max-width:340px;margin-bottom:10px';A.appendChild(q);
 var ch=E('div','chips');A.appendChild(ch);var cd=E('div','cards');A.appendChild(cd);var no=E('div','empty','لا يوجد صناع في هذا القسم بعد.');no.style.display='none';A.appendChild(no);
