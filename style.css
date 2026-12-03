@@ -42,3 +42,4 @@ button{font:inherit;background:#2f4a63;color:#ffe3ae;border:0;border-radius:18px
 
 .card .im img{object-position:50% 22%}
 @media(max-width:700px){.cards{gap:10px}.card{width:calc(50% - 5px)}.card .im{height:140px}.card b{font-size:13px}.ph,.av{width:100px;height:125px}.ph img{object-position:50% 22%}}
+@media(max-width:700px){.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{width:auto}.card .im{height:130px}}
