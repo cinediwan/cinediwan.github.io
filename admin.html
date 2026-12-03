@@ -21,7 +21,7 @@
 <div class="wrap ad" id="app"></div>
 <script>
 var REPO='screenindex/screenindex.github.io',API='https://api.github.com/repos/'+REPO+'/contents/',TK='si_token';
-var A=document.getElementById('app'),IDX=null,IDXSHA=null,CUR=null,CURSHA=null,CURFILE=null,CURDATA=null;
+var PHOTOB64=null,A=document.getElementById('app'),IDX=null,IDXSHA=null,CUR=null,CURSHA=null,CURFILE=null,CURDATA=null;
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function msg(t,k){var m=document.getElementById('msg');if(!m)return;m.className='msg '+(k||'');m.textContent=t}
 function b64e(s){var b=new TextEncoder().encode(s),r='';for(var i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)}
@@ -63,9 +63,18 @@ A.appendChild(E('h2',null,'الأعمال'));var tb=E('table'),rows=[];A.appendC
 function addCr(c,top){var tr=E('tr');var y=inp(c[0],'السنة'),t=inp(c[1],'العمل'),ty=inp(c[2],'النوع'),ro=inp(c[3],'الدور');y.style.width='64px';var d=E('button','del','×');d.onclick=function(){tr.remove();rows=rows.filter(function(z){return z[4]!=tr})};
 [y,t,ty,ro,d].forEach(function(x){var td=E('td');td.appendChild(x);tr.appendChild(td)});if(top)tb.insertBefore(tr,tb.firstChild);else tb.appendChild(tr);rows.push([y,t,ty,ro,tr])}
 (p.credits||[]).forEach(function(c){addCr(c)});var ac=E('button','sec','+ عمل جديد');ac.onclick=function(){addCr(['','','فيلم',''],true)};A.appendChild(ac);
-var sb=E('div','sticky');var sv=E('button',null,'حفظ ونشر');sv.onclick=function(){save(sv,nm,dp,tg,it,infos,rows,isNew)};sb.appendChild(sv);var m=E('div','msg');m.id='msg';m.style.display='none';sb.appendChild(m);A.appendChild(sb);
+A.appendChild(E('h2',null,'الصورة'));
+var pw=E('div','row2');var pv=E('img');pv.style.cssText='width:88px;height:110px;object-fit:cover;border-radius:8px;background:#dfe7ee;border:1px solid #c2cfdb';
+if(p.photo)pv.src=p.photo;pw.appendChild(pv);var pf=E('input');pf.type='file';pf.accept='image/*';pw.appendChild(pf);A.appendChild(pw);
+var pc1=inp(p._pca||'','المصور أو المصدر'),pc2=inp(p._pcl||'','الترخيص (مثال: CC BY-SA 4.0)');
+A.appendChild(E('label',null,'اعتماد الصورة: المصور/المصدر'));A.appendChild(pc1);
+A.appendChild(E('label',null,'الترخيص'));A.appendChild(pc2);
+pf.onchange=function(){var f=pf.files&&pf.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=400,H=500,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);var d=c.toDataURL('image/jpeg',0.82);PHOTOB64=d.split(',')[1];p.photo='photos/'+p.id+'.jpg';pv.src=d};im.src=fr.result};fr.readAsDataURL(f)};
+var prm=E('button','sec','إزالة الصورة');prm.onclick=function(){p.photo='';PHOTOB64=null;pv.removeAttribute('src');delete p.photo_credit};A.appendChild(prm);
+var sb=E('div','sticky');var sv=E('button',null,'حفظ ونشر');sv.onclick=function(){save(sv,nm,dp,tg,it,infos,rows,isNew,pc1,pc2)};sb.appendChild(sv);var m=E('div','msg');m.id='msg';m.style.display='none';sb.appendChild(m);A.appendChild(sb);
 window.scrollTo(0,0)}
-function save(btn,nm,dp,tg,it,infos,rows,isNew){
+function uploadPhoto(){var path=CUR.photo,b64=PHOTOB64;PHOTOB64=null;return gh(path+'?ref=main&t='+Date.now()).then(function(j){return j.sha}).catch(function(){return null}).then(function(sha){var body={message:'صورة: '+CUR.name,content:b64,branch:'main'};if(sha)body.sha=sha;return gh(path,{method:'PUT',body:JSON.stringify(body)})})}
+function save(btn,nm,dp,tg,it,infos,rows,isNew,pc1,pc2){
 var name=nm.value.trim();if(!name){alert('الاسم مطلوب');return}
 var tags=tg.value.split(/[،,]/).map(function(s){return s.trim()}).filter(Boolean);
 var credits=rows.map(function(r){return[r[0].value.trim(),r[1].value.trim(),r[2].value.trim(),r[3].value.trim()]}).filter(function(c){return c[1]});
@@ -74,9 +83,9 @@ var p=CUR;p.name=name;p.dept=dp.value;p.tags=tags;p.info=info;p.credits=credits;
 if(isNew)CURDATA.people.push(p);
 var rc={};tags.forEach(function(t){rc[t]=credits.filter(function(c){return c[3]==t||c[3].indexOf(t)==0}).length});
 var ys=credits.map(function(c){return parseInt(String(c[0]).slice(0,4),10)}).filter(function(y){return y>=1900&&y<=new Date().getFullYear()});function CT(t){return t.indexOf('فيلم')==0?'فيلم':(t.indexOf('مسلسل')==0&&t.indexOf('إذاعي')<0)?'مسلسل':t.indexOf('إعلان')==0?'إعلان':t.indexOf('برنامج')==0?'برنامج':'أخرى'}var tyo={};credits.forEach(function(c){tyo[CT(c[2])]=1});
-var dy=0;(p.info||[]).forEach(function(r){if(r[0]=='تاريخ الوفاة'){var m=/(1[89]\d\d|20\d\d)/.exec(r[1]);if(m)dy=+m[1]}});if(dy)ys=ys.filter(function(y){return y<=dy});var ent={id:p.id,name:p.name,dept:p.dept,tags:tags,n:credits.length,rc:rc,s:CURFILE,last:ys.length?Math.max.apply(null,ys):0,rec:ys.filter(function(y){return y>=2024}).length,ty:Object.keys(tyo).sort()};if(dy)ent.dy=dy;if(p.photo)ent.photo=p.photo;if(p.en)ent.en=p.en;
+var dy=0;(p.info||[]).forEach(function(r){if(r[0]=='تاريخ الوفاة'){var m=/(1[89]\d\d|20\d\d)/.exec(r[1]);if(m)dy=+m[1]}});if(dy)ys=ys.filter(function(y){return y<=dy});var ent={id:p.id,name:p.name,dept:p.dept,tags:tags,n:credits.length,rc:rc,s:CURFILE,last:ys.length?Math.max.apply(null,ys):0,rec:ys.filter(function(y){return y>=2024}).length,ty:Object.keys(tyo).sort()};if(dy)ent.dy=dy;if(p.photo){if(pc1&&pc1.value.trim()){var _a=pc1.value.trim(),_l=(pc2&&pc2.value.trim())||'';p.photo_credit='الصورة: '+_a+(_l?'، ترخيص '+_l:'')+'، عبر صفحة الصانع في دليل الصناع.'}ent.photo=p.photo}if(p.en)ent.en=p.en;
 var found=false;IDX.people=IDX.people.map(function(x){if(x.id==p.id){found=true;return ent}return x});if(!found)IDX.people.push(ent);
 btn.disabled=true;msg('جارٍ الحفظ...');var mm=document.getElementById('msg');mm.style.display='';
-putFile(CURFILE,CURDATA,CURSHA,'تحديث: '+p.name).then(function(r){CURSHA=r.content.sha;return putFile('index.json',IDX,IDXSHA,'تحديث الفهرس: '+p.name)}).then(function(r){IDXSHA=r.content.sha;btn.disabled=false;msg('تم الحفظ. يظهر التعديل على الموقع خلال دقيقة تقريبًا.','ok')}).catch(function(e){btn.disabled=false;msg('لم يتم الحفظ: '+e.message,'err')})}
+(PHOTOB64?uploadPhoto():Promise.resolve()).then(function(){return putFile(CURFILE,CURDATA,CURSHA,'تحديث: '+p.name)}).then(function(r){CURSHA=r.content.sha;return putFile('index.json',IDX,IDXSHA,'تحديث الفهرس: '+p.name)}).then(function(r){IDXSHA=r.content.sha;btn.disabled=false;msg('تم الحفظ. يظهر التعديل على الموقع خلال دقيقة تقريبًا.','ok')}).catch(function(e){btn.disabled=false;msg('لم يتم الحفظ: '+e.message,'err')})}
 if(tok())load();else login();
 </script></body></html>
