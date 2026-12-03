@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدور | Screen Index</title><link rel="stylesheet" href="style.css"><body>
+<div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people" class="on">الصناع</a><a href="add.html">أضف نفسك</a></div></div><div class="search"></div>
+<div class="wrap" id="app"></div>
+<script>
+var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function Q(k){return new URLSearchParams(location.search).get(k)}
+fetch('shards.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(L){return Promise.all(L.map(function(n){return fetch(n,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(R){var P=[].concat.apply([],R.map(function(x){return x.people})),A=document.getElementById('app');
+
+var r=Q('r');document.title=r+' | Screen Index';
+var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='index.html#people';bk.appendChild(a);A.appendChild(bk);
+var L=P.filter(function(p){return (p.tags||[]).indexOf(r)>-1});
+var h1=E('h1',null,r);h1.style.fontSize='24px';A.appendChild(h1);A.appendChild(E('p','sub',L.length+' من الصناع بهذا الدور'));
+var pl=E('div','plist');L.forEach(function(p){var n=p.credits.filter(function(c){return c[3]==r||c[3].indexOf(r)==0}).length;var l=E('a');l.href='person.html?id='+p.id;l.appendChild(E('b',null,p.name));l.appendChild(E('small',null,n?n+' عمل بهذا الدور':''));pl.appendChild(l)});A.appendChild(pl);
+}).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
