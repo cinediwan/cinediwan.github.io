@@ -9,7 +9,7 @@ fetch('index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(f
 
 var r=Q('r');document.title=r+' | Screen Index';
 var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='index.html#people';bk.appendChild(a);A.appendChild(bk);
-var L=P.filter(function(p){return (p.tags||[]).indexOf(r)>-1});
+var L=P.filter(function(p){return (p.tags||[]).indexOf(r)>-1}).sort(function(a,b){return (b.last||0)-(a.last||0)||b.n-a.n});
 var h1=E('h1',null,r);h1.style.fontSize='24px';A.appendChild(h1);A.appendChild(E('p','sub',L.length+' من الصناع بهذا الدور'));
-var pl=E('div','plist');L.forEach(function(p){var n=(p.rc||{})[r]||0;var l=E('a');l.href='person.html?id='+p.id;l.appendChild(E('b',null,p.name));l.appendChild(E('small',null,n?n+' عمل بهذا الدور':''));pl.appendChild(l)});A.appendChild(pl);
+var pl=E('div','plist');L.forEach(function(p){var n=(p.rc||{})[r]||0;var l=E('a');l.href='person.html?id='+p.id;l.appendChild(E('b',null,p.name));l.appendChild(E('small',null,(n?n+' عمل بهذا الدور':'')+(p.last?' · آخر عمل '+p.last:'')));pl.appendChild(l)});A.appendChild(pl);
 }).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
