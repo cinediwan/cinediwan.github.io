@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أضف نفسك | Screen Index</title><link rel="stylesheet" href="style.css"><body>
+<div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people">الصناع</a><a href="add.html" class="on">أضف نفسك</a></div></div><div class="search"></div>
+<div class="wrap">
+<h1 style="font-size:22px">أضف صفحتك إلى الدليل</h1>
+<ol class="steps"><li>املأ البيانات أدناه.</li><li>اضغط «إنشاء النص».</li><li>انسخ النص وأرسله إلى القائمين على الدليل مع صورتك.</li></ol>
+<div class="grid"><div class="main">
+<label>الاسم بالعربية</label><input id="n1"><label>الاسم بالإنجليزية</label><input id="n2" dir="ltr">
+<label>القسم</label><select id="d"><option>إخراج</option><option>تصوير</option><option>مونتاج</option><option>صوت</option><option>ديكور</option><option>ملابس</option><option>مكياج</option><option>إنتاج</option><option>كتابة</option><option>أخرى</option></select>
+<label>المهنة / الوظائف</label><input id="r" placeholder="مثال: مخرج منفذ، مساعد مخرج أول">
+<label>سنوات الخبرة</label><input id="y" inputmode="numeric">
+<label>الأعمال (سطر لكل عمل: السنة - العمل - الدور)</label><textarea id="w" rows="6" placeholder="2024 - اسم العمل - مخرج منفذ"></textarea>
+<label>مصدر البيانات</label><select id="s"><option>بيانات من صاحب الصفحة</option><option>من تتر العمل نفسه</option></select>
+<label>رابط (اختياري)</label><input id="l" dir="ltr">
+<button type="button" onclick="g()">إنشاء النص</button><button type="button" onclick="c()">نسخ</button>
+<div class="out" id="o"></div></div></div>
+<script>
+function g(){var v=function(i){return document.getElementById(i).value.trim()};
+document.getElementById('o').textContent=['طلب إضافة إلى Screen Index','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):''].filter(Boolean).join('\n')}
+function c(){var t=document.getElementById('o').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t)}
+</script></div></body></html>
