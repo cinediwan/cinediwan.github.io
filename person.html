@@ -1,0 +1,25 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>رضا | Screen Index</title><link rel="stylesheet" href="style.css"><body>
+<div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people" class="on">الصناع</a><a href="add.html">أضف نفسك</a></div></div><div class="search"></div>
+<div class="wrap" id="app"></div>
+<script>
+var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function Q(k){return new URLSearchParams(location.search).get(k)}
+fetch('shards.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(L){return Promise.all(L.map(function(n){return fetch(n,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(R){var P=[].concat.apply([],R.map(function(x){return x.people})),A=document.getElementById('app');
+
+var id=Q('id'),p=P.filter(function(x){return x.id==id})[0];
+if(!p){A.appendChild(E('div','empty','لم يتم العثور على الصفحة'));return}
+document.title=p.name+' | Screen Index';
+var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='index.html#people';bk.appendChild(a);A.appendChild(bk);
+var h=E('div','hero'),ph=E('div',p.photo?'ph':'av');if(p.photo){var im=new Image();im.src=p.photo;im.alt=p.name;im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';ph.appendChild(im)}else ph.innerHTML=SV;h.appendChild(ph);
+var t=E('div');t.appendChild(E('h1',null,p.name));if(p.en)t.appendChild(E('div','sub',p.en));
+var tg=E('div','tags');(p.tags||[]).forEach(function(x){var l=E('a',null,x);l.href='role.html?r='+encodeURIComponent(x);tg.appendChild(l)});t.appendChild(tg);
+if(p.intro)t.appendChild(E('p',null,p.intro));h.appendChild(t);A.appendChild(h);
+var g=E('div','grid'),m=E('div','main');m.appendChild(E('h2',null,'الأعمال ('+p.credits.length+')'));
+var tb=E('table'),tr=E('tr');['السنة','العمل','النوع','الدور'].forEach(function(x){tr.appendChild(E('th',null,x))});tb.appendChild(tr);
+p.credits.forEach(function(c){var r=E('tr');c.forEach(function(x){r.appendChild(E('td',null,x))});tb.appendChild(r)});m.appendChild(tb);g.appendChild(m);
+var s=E('div','side');var h2=E('h2',null,'بيانات أساسية');h2.style.marginTop='12px';s.appendChild(h2);
+(p.info||[]).concat([['عدد الأعمال',String(p.credits.length)],['القسم',p.dept]]).forEach(function(kv){var r=E('div','row');r.appendChild(E('div','k',kv[0]));r.appendChild(document.createTextNode(kv[1]));s.appendChild(r)});
+g.appendChild(s);A.appendChild(g);
+if(p.photo_credit){var c=E('div','src');c.innerHTML=p.photo_credit;A.appendChild(c)}
+}).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
