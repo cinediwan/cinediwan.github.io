@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Index | دليل الصناع</title><meta name="description" content="دليل صنّاع السينما والدراما المصريين: ابحث بالاسم أو القسم أو الدور، وتعرّف على النشطين الآن."><link rel="stylesheet" href="style.css"><body>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Index | دليل الصناع</title><meta name="description" content="دليل صنّاع السينما والدراما المصريين: ابحث بالاسم أو القسم أو الدور،."><link rel="stylesheet" href="style.css"><body>
 <div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people" class="on">الصناع</a><a href="add.html">أضف نفسك</a></div></div><div class="search"></div>
 <div class="wrap" id="app"></div>
 <script>
@@ -17,14 +17,9 @@ function push(){var s=new URLSearchParams();Object.keys(F).forEach(function(k){i
 /* hero */
 var hero=E('div','hh');hero.appendChild(E('h1',null,'دليل صنّاع السينما والدراما'));hero.appendChild(E('p','sub','صفحة لكل الصناع المبدعين'));
 var sb=E('div','sbox');var q=E('input');q.type='search';q.placeholder='ابحث عن صانع بالاسم أو الدور (مخرج، مصور، مونتير...)';q.value=F.q;q.setAttribute('aria-label','بحث');sb.appendChild(q);hero.appendChild(sb);
-var st=E('div','stats');[[P.length,'صانع'],[nAct,'نشطون الآن'],[(function(){var d={};P.forEach(function(p){d[p.dept]=1});return Object.keys(d).length})(),'قسم']].forEach(function(x){var s=E('div','st');s.appendChild(E('b',null,String(x[0])));s.appendChild(E('span',null,x[1]));st.appendChild(s)});hero.appendChild(st);A.appendChild(hero);
+var st=E('div','stats');[[P.length,'صانع'],[P.reduce(function(a,p){return a+p.n},0),'عمل مسجّل'],[(function(){var d={};P.forEach(function(p){d[p.dept]=1});return Object.keys(d).length})(),'قسم']].forEach(function(x){var s=E('div','st');s.appendChild(E('b',null,String(x[0])));s.appendChild(E('span',null,x[1]));st.appendChild(s)});hero.appendChild(st);A.appendChild(hero);
 
-/* active now strip */
-var strip=E('div','strip-w');var sh=E('h2',null,'نشطون الآن');var sm=E('small',null,' أعمال منذ '+ACT);sh.appendChild(sm);strip.appendChild(sh);var sr=E('div','strip');strip.appendChild(sr);A.appendChild(strip);
-function card(p){var a=E('a','card');a.href='person.html?id='+encodeURIComponent(p.id);var im=E('div',p.photo?'im':'im av2');if(p.photo){var i=new Image();i.loading='lazy';i.src=p.photo;i.alt='';im.appendChild(i)}else im.innerHTML=SV;if(p._a)im.appendChild(E('span','bd on','نشط · '+p.last));a.appendChild(im);var tx=E('div','tx');tx.appendChild(E('b',null,p.name));tx.appendChild(E('small',null,((p.tags&&p.tags[0])||p.dept)));var m=E('div','mt');m.appendChild(E('span',null,p.dept));m.appendChild(E('span',null,p.n+' عمل'));if(!p._a&&p.last)m.appendChild(E('span','old','آخر عمل '+p.last));tx.appendChild(m);a.appendChild(tx);return a}
-P.filter(function(p){return p._a}).sort(function(a,b){return b.last-a.last||b.rec-a.rec||b.n-a.n}).slice(0,16).forEach(function(p){sr.appendChild(card(p))});
-var sa=E('a','more','عرض كل النشطين');sa.href='#';sa.onclick=function(e){e.preventDefault();F.act='1';F.dept='';F.role='';F.ty='';shown=PAGE;sync();document.getElementById('people').scrollIntoView({behavior:'smooth'})};strip.appendChild(sa);
-
+function card(p){var a=E('a','card');a.href='person.html?id='+encodeURIComponent(p.id);var im=E('div',p.photo?'im':'im av2');if(p.photo){var i=new Image();i.loading='lazy';i.src=p.photo;i.alt='';im.appendChild(i)}else im.innerHTML=SV;a.appendChild(im);var tx=E('div','tx');tx.appendChild(E('b',null,p.name));tx.appendChild(E('small',null,((p.tags&&p.tags[0])||p.dept)));var m=E('div','mt');m.appendChild(E('span',null,p.dept));m.appendChild(E('span',null,p.n+' عمل'));if(p.last)m.appendChild(E('span','old','آخر عمل '+p.last));tx.appendChild(m);a.appendChild(tx);return a}
 /* directory */
 var h2=E('h2',null,'الصناع');h2.id='people';A.appendChild(h2);
 var fp=E('div','fp');A.appendChild(fp);
@@ -33,17 +28,17 @@ var depts={};P.forEach(function(p){depts[p.dept]=(depts[p.dept]||0)+1});var dl=O
 var resBox=E('div','rc');var cd=E('div','cards');var more=E('button','mb','عرض المزيد');var no=E('div','empty','لا توجد نتائج. جرّب تغيير الفلاتر أو البحث.');no.style.display='none';
 function match(p,skip){if(skip!='act'){if(F.act=='1'&&!p._a)return false;if(F.act=='0'&&p._a)return false}if(skip!='dept'&&F.dept&&p.dept!=F.dept)return false;if(skip!='role'&&F.role&&(p.tags||[]).indexOf(F.role)<0)return false;if(skip!='ty'&&F.ty&&(p.ty||[]).indexOf(F.ty)<0)return false;if(F.q){var t=NZ(F.q).split(' ');for(var i=0;i<t.length;i++)if(t[i]&&p._s.indexOf(t[i])<0)return false}return true}
 function buildPanel(){fp.innerHTML='';
-fp.appendChild(seg('النشاط',[['','الكل ('+P.filter(function(p){return match(p,'act')}).length+')'],['1','نشطون الآن'],['0','أرشيف']],'act'));
+
 var dopts=[['','كل الأقسام']].concat(dl.map(function(d){return[d,d+' ('+depts[d]+')']}));fp.appendChild(seg('القسم',dopts,'dept',function(){F.role=''}));
 var rcount={};P.forEach(function(p){if(F.dept&&p.dept!=F.dept)return;(p.tags||[]).forEach(function(t){rcount[t]=(rcount[t]||0)+1})});
 var rl=Object.keys(rcount).sort(function(a,b){return rcount[b]-rcount[a]}).slice(0,14);if(F.role&&rl.indexOf(F.role)<0)rl.unshift(F.role);
 if(rl.length)fp.appendChild(seg('الدور',[['','كل الأدوار']].concat(rl.map(function(t){return[t,t+' ('+(rcount[t]||'')+')']})),'role'));
 fp.appendChild(seg('النوع',[['','الكل'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج'],['إعلان','إعلانات']],'ty'));
-var so=E('div','fr');so.appendChild(E('span','fl','الترتيب'));var sel=E('select');[['recent','الأحدث نشاطًا'],['n','الأكثر أعمالًا'],['name','الاسم (أ-ي)']].forEach(function(o){var op=E('option',null,o[1]);op.value=o[0];if(F.sort==o[0])op.selected=true;sel.appendChild(op)});sel.onchange=function(){F.sort=sel.value;shown=PAGE;sync()};so.appendChild(sel);fp.appendChild(so);
+var so=E('div','fr');so.appendChild(E('span','fl','الترتيب'));var sel=E('select');[['recent','الأحدث أعمالًا'],['n','الأكثر أعمالًا'],['name','الاسم (أ-ي)']].forEach(function(o){var op=E('option',null,o[1]);op.value=o[0];if(F.sort==o[0])op.selected=true;sel.appendChild(op)});sel.onchange=function(){F.sort=sel.value;shown=PAGE;sync()};so.appendChild(sel);fp.appendChild(so);
 var rs=E('button','sec','مسح الفلاتر');rs.onclick=function(){F={q:'',dept:'',role:'',ty:'',act:'',sort:'recent'};q.value='';shown=PAGE;sync()};fp.appendChild(rs)}
 function sync(){push();buildPanel();draw()}
 function draw(){var L=P.filter(function(p){return match(p)});
-L.sort(function(a,b){if(F.sort=='n')return b.n-a.n||b.last-a.last;if(F.sort=='name')return a.name.localeCompare(b.name,'ar');return b.last-a.last||b.rec-a.rec||b.n-a.n});
+L.sort(function(a,b){if(F.sort=='n')return b.n-a.n||b.last-a.last;if(F.sort=='name')return a.name.localeCompare(b.name,'ar');return (b._a-a._a)||b.last-a.last||b.rec-a.rec||b.n-a.n});
 resBox.textContent=L.length+' صانع';cd.innerHTML='';L.slice(0,shown).forEach(function(p){cd.appendChild(card(p))});
 no.style.display=L.length?'none':'';more.style.display=L.length>shown?'':'none';more.textContent='عرض المزيد ('+(L.length-shown)+')'}
 q.oninput=function(){F.q=q.value;shown=PAGE;push();buildPanel();draw()};
