@@ -24,5 +24,5 @@ rt();m.appendChild(tw);g.appendChild(m);
 var s=E('div','side');var h2=E('h2',null,'بيانات أساسية');h2.style.marginTop='12px';s.appendChild(h2);
 (p.info||[]).concat([['عدد الأعمال',String(p.credits.length)],['القسم',p.dept]]).forEach(function(kv){var r=E('div','row');r.appendChild(E('div','k',kv[0]));r.appendChild(document.createTextNode(kv[1]));s.appendChild(r)});
 g.appendChild(s);A.appendChild(g);
-if(p.photo_credit){var c=E('div','src');c.innerHTML=p.photo_credit;A.appendChild(c)}
+if(p.photo_credit){var c=E('div','src');c.innerHTML=p.photo_credit;h.parentNode.insertBefore(c,h.nextSibling)}
 }).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
