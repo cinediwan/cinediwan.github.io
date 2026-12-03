@@ -10,14 +10,17 @@ fetch('index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(f
 var id=Q('id'),p=P.filter(function(x){return x.id==id})[0];
 if(!p){A.appendChild(E('div','empty','لم يتم العثور على الصفحة'));return}
 document.title=p.name+' | Screen Index';
-var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='index.html#people';bk.appendChild(a);A.appendChild(bk);
+var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='index.html';bk.appendChild(a);A.appendChild(bk);
 var h=E('div','hero'),ph=E('div',p.photo?'ph':'av');if(p.photo){var im=new Image();im.src=p.photo;im.alt=p.name;im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';ph.appendChild(im)}else ph.innerHTML=SV;h.appendChild(ph);
 var t=E('div');t.appendChild(E('h1',null,p.name));if(p.en)t.appendChild(E('div','sub',p.en));
-var tg=E('div','tags');(p.tags||[]).forEach(function(x){var l=E('a',null,x);l.href='role.html?r='+encodeURIComponent(x);tg.appendChild(l)});t.appendChild(tg);
+var tg=E('div','tags');(p.tags||[]).forEach(function(x){var l=E('a',null,x);l.href='role.html?r='+encodeURIComponent(x);tg.appendChild(l)});t.appendChild(tg);var ys=p.credits.map(function(c){return parseInt(c[0],10)}).filter(function(y){return y>=1900&&y<=2027}),LY=ys.length?Math.max.apply(null,ys):0,NOWY=new Date().getFullYear();if(LY){var pl=E('div');pl.appendChild(E('span',LY>=NOWY-2?'pill on':'pill off',LY>=NOWY-2?'نشط الآن · آخر عمل '+LY:'آخر عمل '+LY));t.appendChild(pl)}
 if(p.intro)t.appendChild(E('p',null,p.intro));h.appendChild(t);A.appendChild(h);
 var g=E('div','grid'),m=E('div','main');m.appendChild(E('h2',null,'الأعمال ('+p.credits.length+')'));
-var tb=E('table'),tr=E('tr');['السنة','العمل','النوع','الدور'].forEach(function(x){tr.appendChild(E('th',null,x))});tb.appendChild(tr);
-p.credits.forEach(function(c){var r=E('tr');c.forEach(function(x){r.appendChild(E('td',null,x))});tb.appendChild(r)});m.appendChild(tb);g.appendChild(m);
+function CT(t){return t.indexOf('فيلم')==0?'فيلم':(t.indexOf('مسلسل')==0&&t.indexOf('إذاعي')<0)?'مسلسل':t.indexOf('إعلان')==0?'إعلان':t.indexOf('برنامج')==0?'برنامج':'أخرى'}
+var tf=E('div','chips tf'),cc={};p.credits.forEach(function(c){var k=CT(c[2]);cc[k]=(cc[k]||0)+1});var cur='';var tw=E('div');
+function rt(){tw.innerHTML='';var tb=E('table'),tr=E('tr');['السنة','العمل','النوع','الدور'].forEach(function(x){tr.appendChild(E('th',null,x))});tb.appendChild(tr);p.credits.forEach(function(c){if(cur&&CT(c[2])!=cur)return;var r=E('tr');c.forEach(function(x){r.appendChild(E('td',null,x))});tb.appendChild(r)});tw.appendChild(tb)}
+if(Object.keys(cc).length>1){[''].concat(['فيلم','مسلسل','برنامج','إعلان','أخرى'].filter(function(k){return cc[k]})).forEach(function(k){var b=E('button',k==''?'on':'',k==''?'الكل':k+' ('+cc[k]+')');b.onclick=function(){cur=k;Array.prototype.forEach.call(tf.children,function(x){x.className=''});b.className='on';rt()};tf.appendChild(b)});m.appendChild(tf)}
+rt();m.appendChild(tw);g.appendChild(m);
 var s=E('div','side');var h2=E('h2',null,'بيانات أساسية');h2.style.marginTop='12px';s.appendChild(h2);
 (p.info||[]).concat([['عدد الأعمال',String(p.credits.length)],['القسم',p.dept]]).forEach(function(kv){var r=E('div','row');r.appendChild(E('div','k',kv[0]));r.appendChild(document.createTextNode(kv[1]));s.appendChild(r)});
 g.appendChild(s);A.appendChild(g);
