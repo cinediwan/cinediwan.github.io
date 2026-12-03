@@ -1,3 +1,4 @@
+
 @media(max-width:700px){.grid{flex-direction:column}.top{flex-direction:column;gap:6px}.wrap{padding:16px}}
 body{margin:0;font-family:'Noto Kufi Arabic';color:#1f2d3a;font-size:11.5px;line-height:1.9}
 .top{background:#2f4a63;color:#fff;padding:14px 36px;display:flex;justify-content:space-between;align-items:center}
@@ -30,3 +31,11 @@ label{display:block;margin:10px 0 3px;color:#2f4a63;font-size:12px;font-weight:7
 button{font:inherit;background:#2f4a63;color:#ffe3ae;border:0;border-radius:18px;padding:6px 22px;margin:14px 0 0 8px;cursor:pointer}
 .out{white-space:pre-wrap;background:#fff;border:1px dashed #a9bccd;border-radius:8px;padding:12px;margin-top:14px;min-height:40px}
 .steps{padding-right:20px}
+
+.chips a,.chips button{font:inherit;background:#fff;border:1px solid #a9bccd;color:#2f4a63;border-radius:14px;padding:1px 14px;font-size:11px;cursor:pointer;margin:0;text-decoration:none;font-weight:400}
+.chips .on{background:#2f4a63;color:#ffe3ae;border-color:#2f4a63}
+.tags a{display:inline-block;background:#3d5d7a;color:#ffe3ae;border-radius:12px;padding:0 12px;margin-left:6px;font-size:10.5px;text-decoration:none;font-weight:400}.tags a:hover{background:#2f4a63}
+.av{width:120px;height:150px;background:#cfdae4;border:1px solid #a9bccd;display:flex;align-items:center;justify-content:center;color:#2f4a63;font-size:44px;font-weight:700}
+.card .im.av2{display:flex;align-items:center;justify-content:center;color:#2f4a63;font-size:44px;font-weight:700}
+.src{margin-top:14px;font-size:10.5px;color:#5d7387}
+.plist a{display:block;padding:8px 12px;background:#fff;border:1px solid #c2cfdb;border-radius:8px;margin-bottom:8px;text-decoration:none;font-weight:400}.plist b{color:#223a50;font-size:14px}.plist small{color:#5d7387;margin-right:8px}
