@@ -5,14 +5,14 @@
 var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function Q(k){return new URLSearchParams(location.search).get(k)}
-fetch('shards.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(L){return Promise.all(L.map(function(n){return fetch(n,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(R){var P=[].concat.apply([],R.map(function(x){return x.people})),A=document.getElementById('app');
+fetch('index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(R){var P=R.people,A=document.getElementById('app');
 
 A.appendChild(E('h1',null,'دليل صنّاع السينما والدراما')).style.fontSize='24px';A.appendChild(E('p','sub','صفحة لكل الصناع المبدعين'));
 var h2=E('h2',null,'الصناع');h2.id='people';A.appendChild(h2);
 var q=E('input');q.placeholder='ابحث بالاسم';q.style.cssText='max-width:340px;margin-bottom:10px';A.appendChild(q);
 var ch=E('div','chips');A.appendChild(ch);var cd=E('div','cards');A.appendChild(cd);var no=E('div','empty','لا يوجد صناع في هذا القسم بعد.');no.style.display='none';A.appendChild(no);
 var cur='';var depts=[];P.forEach(function(p){if(depts.indexOf(p.dept)<0)depts.push(p.dept)});
-function draw(){var n=0;cd.innerHTML='';P.forEach(function(p){if(cur&&p.dept!=cur)return;if(q.value&&p.name.indexOf(q.value)<0&&(p.en||'').toLowerCase().indexOf(q.value.toLowerCase())<0)return;n++;var a=E('a','card');a.href='person.html?id='+p.id;var im=E('div',p.photo?'im':'im av2');if(p.photo){var i=new Image();i.src=p.photo;i.alt='';im.appendChild(i)}else im.innerHTML=SV;a.appendChild(im);var tx=E('div','tx');tx.appendChild(E('b',null,p.name));tx.appendChild(E('small',null,((p.tags&&p.tags[0])||p.dept)+' · '+p.credits.length+' عمل'));a.appendChild(tx);cd.appendChild(a)});no.style.display=n?'none':''}
+function draw(){var n=0;cd.innerHTML='';P.forEach(function(p){if(cur&&p.dept!=cur)return;if(q.value&&p.name.indexOf(q.value)<0&&(p.en||'').toLowerCase().indexOf(q.value.toLowerCase())<0)return;n++;var a=E('a','card');a.href='person.html?id='+p.id;var im=E('div',p.photo?'im':'im av2');if(p.photo){var i=new Image();i.loading='lazy';i.src=p.photo;i.alt='';im.appendChild(i)}else im.innerHTML=SV;a.appendChild(im);var tx=E('div','tx');tx.appendChild(E('b',null,p.name));tx.appendChild(E('small',null,((p.tags&&p.tags[0])||p.dept)+' · '+p.n+' عمل'));a.appendChild(tx);cd.appendChild(a)});no.style.display=n?'none':''}
 ['الكل'].concat(depts).forEach(function(d){var b=E('button',d=='الكل'?'on':'',d);b.onclick=function(){cur=d=='الكل'?'':d;Array.prototype.forEach.call(ch.children,function(x){x.className=''});b.className='on';draw()};ch.appendChild(b)});
 q.oninput=draw;draw();
 A.appendChild(E('h2',null,'حسب الدور'));var rc=E('div','chips'),cnt={};P.forEach(function(p){(p.tags||[]).forEach(function(t){cnt[t]=(cnt[t]||0)+1})});
