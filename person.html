@@ -18,7 +18,7 @@ if(p.intro)t.appendChild(E('p',null,p.intro));h.appendChild(t);A.appendChild(h);
 var g=E('div','grid'),m=E('div','main');m.appendChild(E('h2',null,'الأعمال ('+p.credits.length+')'));
 function CT(t){return t.indexOf('فيلم')==0?'فيلم':(t.indexOf('مسلسل')==0&&t.indexOf('إذاعي')<0)?'مسلسل':t.indexOf('إعلان')==0?'إعلان':t.indexOf('برنامج')==0?'برنامج':'أخرى'}
 var tf=E('div','chips tf'),cc={};p.credits.forEach(function(c){var k=CT(c[2]);cc[k]=(cc[k]||0)+1});var cur='';var tw=E('div');
-function rt(){tw.innerHTML='';var tb=E('table'),tr=E('tr');['السنة','العمل','النوع','الدور'].forEach(function(x){tr.appendChild(E('th',null,x))});tb.appendChild(tr);p.credits.forEach(function(c){if(cur&&CT(c[2])!=cur)return;var r=E('tr');c.forEach(function(x){r.appendChild(E('td',null,x))});tb.appendChild(r)});tw.appendChild(tb)}
+function rt(){tw.innerHTML='';var tb=E('table'),tr=E('tr');['السنة','العمل','النوع','الدور'].forEach(function(x){tr.appendChild(E('th',null,x))});tb.appendChild(tr);p.credits.forEach(function(c){if(cur&&CT(c[2])!=cur)return;var r=E('tr');c.forEach(function(x,i){var y=parseInt(String(x).slice(0,4),10);r.appendChild(E('td',null,(i==0&&y>new Date().getFullYear())?x+' (قادم)':x))});tb.appendChild(r)});tw.appendChild(tb)}
 if(Object.keys(cc).length>1){[''].concat(['فيلم','مسلسل','برنامج','إعلان','أخرى'].filter(function(k){return cc[k]})).forEach(function(k){var b=E('button',k==''?'on':'',k==''?'الكل':k+' ('+cc[k]+')');b.onclick=function(){cur=k;Array.prototype.forEach.call(tf.children,function(x){x.className=''});b.className='on';rt()};tf.appendChild(b)});m.appendChild(tf)}
 rt();m.appendChild(tw);g.appendChild(m);
 var s=E('div','side');var h2=E('h2',null,'بيانات أساسية');h2.style.marginTop='12px';s.appendChild(h2);
