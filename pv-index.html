@@ -17,7 +17,7 @@
 <div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="pv-index.html" class="on">الرئيسية</a><a href="pv-people.html">الصناع</a><a href="add.html">سجّل أو عدّل</a></div></div><div class="search"></div>
 <div class="wrap" id="app"></div>
 <script>
-function CNV(n){n=(n||'').replace(/\s+/g,' ').trim();var base=n.replace(/\s*\([^)]*\)/g,'').trim();var parts=base.split('/').map(function(x){return x.trim()}).filter(Boolean);if(!parts.length)return {c:n,alt:[]};var best=parts[0];parts.forEach(function(x){if(x.split(' ').length>best.split(' ').length)best=x});var alt=[];var all=n.replace(/[()]/g,'/').split('/').map(function(x){return x.trim()}).filter(Boolean);all.forEach(function(x){if(x!==best&&alt.indexOf(x)<0)alt.push(x)});return {c:best,alt:alt}}
+function CNV(n){n=(n||'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();var base=n.replace(/\s*\([^)]*\)/g,'').trim();var parts=base.split('/').map(function(x){return x.trim()}).filter(Boolean);if(!parts.length)return {c:n,alt:[]};var best=parts[0];parts.forEach(function(x){if(x.split(' ').length>best.split(' ').length)best=x});var alt=[];var all=n.replace(/[()]/g,'/').split('/').map(function(x){return x.trim()}).filter(Boolean);all.forEach(function(x){if(x!==best&&alt.indexOf(x)<0)alt.push(x)});return {c:best,alt:alt}}
 function CN(n){return CNV(n).c}
 </script>
 <script>
