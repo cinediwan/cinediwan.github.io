@@ -5,7 +5,7 @@
 var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function Q(k){return new URLSearchParams(location.search).get(k)}
-fetch('index.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(R){var e=R.people.filter(function(x){return x.id==Q('id')})[0];return e?fetch(e.s,{cache:'no-store'}).then(function(r){return r.json()}):{people:[]}}).then(function(R){var P=R.people,A=document.getElementById('app');
+Promise.all(['index.json','index2.json','index3.json'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})})).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var e=R.people.filter(function(x){return x.id==Q('id')})[0];return e?fetch(e.s,{cache:'no-store'}).then(function(r){return r.json()}):{people:[]}}).then(function(R){var P=R.people,A=document.getElementById('app');
 
 var id=Q('id'),p=P.filter(function(x){return x.id==id})[0];
 if(!p){A.appendChild(E('div','empty','لم يتم العثور على الصفحة'));return}
