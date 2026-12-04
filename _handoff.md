@@ -1,6 +1,6 @@
 # Screen Index - internal handoff (not part of the site)
 
-Updated: 4 Dec 2026, 12:10 EET
+Updated: 4 Dec 2026, 12:55 EET
 
 ## Live state
 - 3,683 people, 102,987 credits. Rule: a person needs at least 5 works to be listed (Reda, 4 Dec 2026).
@@ -21,6 +21,10 @@ Updated: 4 Dec 2026, 12:10 EET
 - Active = last credit 2020+, internal only, no badge. No deceased markers. Credits after 2026 show (قادم).
 - Never merge or delete role titles. Reda's page (reda-ezawy) is not edited.
 - Single-file cap 262,145 bytes. Deploy through the GitHub web editor only.
+
+- No visible label, badge, star, heading or explanatory text about "featured" (مميز) anywhere on the site (Reda, 4 Dec 12:51).
+  The featured order itself stays (featured people first in section pages and on home cards), unlabeled.
+  No text addressed to the assistant in any site page.
 
 ## Growth
 - Source: elCinema index and filmography pages, crawled politely. New people need 5+ works to be added.
