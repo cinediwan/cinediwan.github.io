@@ -1,15 +1,17 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدور | Screen Index</title><link rel="stylesheet" href="style.css"><body>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدور | Screen Index</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css?v=2"><link rel="stylesheet" href="pv.css?v=8"><body>
 <div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="people.html" class="on">الصناع</a><a href="add.html">سجّل أو عدّل</a></div></div><div class="search"></div>
 <div class="wrap" id="app"></div>
 <script>
 var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
+function CNV(n){n=(n||'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();var base=n.replace(/\s*\([^)]*\)/g,'').trim();var parts=base.split('/').map(function(x){return x.trim()}).filter(Boolean);if(!parts.length)return {c:n,alt:[]};var best=parts[0];parts.forEach(function(x){if(x.split(' ').length>best.split(' ').length)best=x});var alt=[];var all=n.replace(/[()]/g,'/').split('/').map(function(x){return x.trim()}).filter(Boolean);all.forEach(function(x){if(x!==best&&alt.indexOf(x)<0)alt.push(x)});return {c:best,alt:alt}}
+function CN(n){return CNV(n).c}
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function Q(k){return new URLSearchParams(location.search).get(k)}
-fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var P=R.people,A=document.getElementById('app');
+fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var P=R.people.filter(function(p){return p.id!='1055691'&&p.id!='2233842'}),A=document.getElementById('app');
 
 var r=Q('r');document.title=r+' | Screen Index';
 var bk=E('div','back');var a=E('a',null,'← كل الصناع');a.href='people.html';bk.appendChild(a);A.appendChild(bk);
 var L=P.filter(function(p){return (p.tags||[]).indexOf(r)>-1}).sort(function(a,b){return (b.last||0)-(a.last||0)||b.n-a.n});
 var h1=E('h1',null,r);h1.style.fontSize='24px';A.appendChild(h1);A.appendChild(E('p','sub',L.length+' من الصناع بهذا الدور'));
-var pl=E('div','plist');L.forEach(function(p){var n=(p.rc||{})[r]||0;var l=E('a');l.href='person.html?id='+p.id;l.appendChild(E('b',null,p.name));l.appendChild(E('small',null,(n?n+' عمل بهذا الدور':'')+(p.last?' · آخر عمل '+p.last:'')));pl.appendChild(l)});A.appendChild(pl);
+var pl=E('div','plist');L.forEach(function(p){var n=(p.rc||{})[r]||0;var l=E('a');l.href='person.html?id='+p.id;l.appendChild(E('b',null,CN(p.name)));l.appendChild(E('small',null,(n?n+' عمل بهذا الدور':'')+(p.last?' · آخر عمل '+p.last:'')));pl.appendChild(l)});A.appendChild(pl);
 }).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
