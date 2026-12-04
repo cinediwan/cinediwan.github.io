@@ -1,0 +1,10 @@
+body{background:#f7f7f5;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;color:#1b2733}
+.hero h1{font-family:"Amiri",serif;font-weight:700;font-size:38px;line-height:1.25;color:#1b2733;margin:0 0 6px}
+.main h2,.side h2{font-family:"Amiri",serif;font-weight:700;font-size:26px;color:#1b2733}
+.side{background:#fff;border:1px solid #e4e4e0;border-radius:2px}
+.main table{border-collapse:collapse;width:100%;background:transparent}
+.main th{background:#22323f;color:#e2c266;font-weight:600;font-size:13px;padding:9px 10px;text-align:right}
+.main td{padding:9px 10px;border-bottom:1px solid #ececE7;font-size:14.5px;background:transparent}
+.main tr:hover td{background:#fff}
+.pill.off{background:#efeee8;color:#6b7280}
+.chips button.on,.tf button.on{background:#22323f;color:#fff;border-color:#22323f}
