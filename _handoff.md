@@ -30,4 +30,4 @@ Updated: 4 Dec 2026, 12:10 EET
 - The 4 Dec swap is complete: index.html is the new home, people.html the directory, and the old
   directory page was replaced. Preview files index-new.html and people-new.html are leftovers (can be deleted).
 - Commits trigger a Pages build each. Group edits in few commits when possible.
-- Stray files 1-index-style-a/b/c.html and 1-3-chahine.jpg, 2-photo.jpg are not part of the site design.
+- Files 1-index-style-a/b/c.html were uploaded by someone else (not by the deploy); they are not linked from the site.
