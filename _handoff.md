@@ -89,3 +89,11 @@ Updated: 4 Dec 2026, 13:15 EET
 - Section counts: إخراج 1064, تصوير 545, إنتاج 291, مونتاج 343, صوت وموسيقى 437, فنون 761, كتابة 291, أرشيف الرواد 1808.
 - New-maker photos: sheets 1-ph56.jpg to 12-ph67.jpg (8x5 tiles), mapped in photos.json as ["N-phKK.jpg", tile]. 447 photos; 124 makers keep the letter (blank image, or elCinema watermark, or not a face).
 - Still pending: Commons photos 1095649, 1100299, 2008602 not yet processed; the first 120 crawl entries had no photo link at crawl time (backfill was partial).
+
+## Update 2026-12-04 (late night)
+- Home hero text (Reda): headline «الرواد / والمبدعين» (joined و, on two lines), subline «دليل الصناع في السينما والدراما». Replaced «الأسماء خلف ذاكرة السينما» and «رواد صنعوا السينما المصرية من خلف الكاميرا.». Then, at Reda's order, the hero kicker «خلف الكاميرا» was removed entirely (element deleted, not hidden): the hero now goes header → h1 → lede → button, block still vertically centred. Design, fonts, colors, cover unchanged.
+- Directory order (Reda): role tier order, alphabetical Arabic inside each tier: main roles (مخرج, مدير تصوير, ...) first, then executive (منفذ, مشرف), then all assistants. A person with several roles is placed by his highest tier. Applies to every section. Never order by works count. Implemented in people.html.
+- Deleted at Reda's explicit order: فرقة المسرح الحديث (1109379) and البيت الفني للمسرح (1113343), theatre companies, not makers. Recorded in _excluded.json; crawls skip them. No further deletions without his order.
+- Counts now: 5538 makers. الإنتاج 289.
+- Photo sheet 1-ph68.jpg: the 3 rate-limited Commons photos processed (1095649, 1100299, 2008602). photos.json now 2642 entries; new entries use the ["N-phKK.jpg", tile] string form.
+- Wordmark: three header treatments (film-frame + letterspaced caps, bilingual Arabic/Latin lockup, maroon plate) were previewed locally for Reda; nothing published pending his choice.
