@@ -1,6 +1,6 @@
 # Screen Index - internal handoff (not part of the site)
 
-Updated: 4 Dec 2026, 12:55 EET
+Updated: 4 Dec 2026, 12:57 EET
 
 ## Live state
 - 3,683 people, 102,987 credits. Rule: a person needs at least 5 works to be listed (Reda, 4 Dec 2026).
@@ -35,3 +35,10 @@ Updated: 4 Dec 2026, 12:55 EET
   directory page was replaced. Preview files index-new.html and people-new.html are leftovers (can be deleted).
 - Commits trigger a Pages build each. Group edits in few commits when possible.
 - Files 1-index-style-a/b/c.html were uploaded by someone else (not by the deploy); they are not linked from the site.
+
+## Pending (not done)
+- Research list: non-Egyptian crew who have Egyptian works (name, section, count of Egyptian works, source). Research only, no records without Reda's review.
+- Growth: small departments (about 1,000 people), production and writing departments. Only people with 5+ works are added.
+- Cleanup: delete the unused preview files index-new.html and people-new.html (optional).
+- Wikidata-based death checks for archive and featured people when new data arrives.
+- Deploy: GitHub web editor, one commit per file; group edits to avoid many Pages builds.
