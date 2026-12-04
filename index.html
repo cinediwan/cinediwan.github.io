@@ -6,7 +6,7 @@ var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function NZ(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
 var NOW=new Date().getFullYear(),ACT=NOW-2,PAGE=48;
-Promise.all(['index.json','index2.json','index3.json'].map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})})).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){
+fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){
 var P=R.people,A=document.getElementById('app');
 P.forEach(function(p){p._s=NZ(p.name+' '+(p.en||'')+' '+(p.tags||[]).join(' ')+' '+p.dept);p._a=p.last>=ACT&&!p.dy});
 var nAct=P.filter(function(p){return p._a}).length;
