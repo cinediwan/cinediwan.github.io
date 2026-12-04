@@ -76,6 +76,8 @@ function secOf(p){return tagSec(mainRole(p))||DEPTSEC[p.dept]||'أخرى'}
 <script>
 var EXTRA={'1085974':['dir','art']};var P=[],A=document.getElementById('app');
 fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P=P.filter(function(p){return p.id!='1055691'&&p.id!='2233842'});P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
+function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/^\s+/,'').replace(/^\u0627\u0644(?=\S)/,'').replace(/^\u0627\u0644\s+/,'');return /^[\u0600-\u06FF]/.test(s)?s:'\uFFFF'+s}
+function byA(l){l.forEach(function(p){if(!p._k)p._k=AK(p.name)});return l.slice().sort(function(a,b){return a._k.localeCompare(b._k,'ar')||(b.n-a.n)})}
 function byN(l){return l.slice().sort(function(a,b){return b.n-a.n||b.last-a.last})}
 function draw(){
  A.innerHTML='';
@@ -86,7 +88,7 @@ function draw(){
  var cs=E('div','cards');
  FAM.forEach(function(fm){if(fm.k=='oth')return;var list=P.filter(function(p){return p._fam==fm.k});if(!list.length)return;
   var c=E('div','fcard'+(fm.k=='arc'?' arc':''));c.style.borderTopColor=fm.c;c.appendChild(E('h2',null,fm.t));c.appendChild(E('div','cn',list.length+' صانع'));
-  var pick=(fm.k=='arc'?list.filter(function(p){return p.af}).sort(function(x,y){return x.af-y.af}):byN(list.filter(function(p){return p.featured}))).slice(0,3);
+  var pick=(fm.k=='arc'?byA(list.filter(function(p){return p.af})):byA(list.filter(function(p){return p.featured}))).slice(0,3);
   if(pick.length){var nm=E('div','nm');pick.forEach(function(p){var a=E('a',null,CN(p.name));a.href='person.html?id='+encodeURIComponent(p.id);nm.appendChild(a)});c.appendChild(nm)}
   var go=E('a','go','ادخل القسم');go.href='people.html?fam='+fm.k;c.appendChild(go);cs.appendChild(c)});
  A.appendChild(cs);
