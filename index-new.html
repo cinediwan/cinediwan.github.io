@@ -65,7 +65,7 @@ function draw(){
  var cs=E('div','cards');
  FAM.forEach(function(fm){if(fm.k=='oth')return;var list=P.filter(function(p){return p._fam==fm.k});if(!list.length)return;
   var c=E('div','fcard'+(fm.k=='arc'?' arc':''));c.style.borderTopColor=fm.c;c.appendChild(E('h2',null,fm.t));c.appendChild(E('div','cn',list.length+' صانع'));
-  var pick=(fm.k=='arc'?byN(list):byN(list.filter(function(p){return p.featured}))).slice(0,3);
+  var pick=(fm.k=='arc'?list.filter(function(p){return p.af}).sort(function(x,y){return x.af-y.af}):byN(list.filter(function(p){return p.featured}))).slice(0,3);
   if(pick.length){var nm=E('div','nm');pick.forEach(function(p){var a=E('a',null,p.name);a.href='person.html?id='+encodeURIComponent(p.id);nm.appendChild(a)});c.appendChild(nm)}
   var go=E('a','go','ادخل القسم');go.href='people-new.html?fam='+fm.k;c.appendChild(go);cs.appendChild(c)});
  A.appendChild(cs);
