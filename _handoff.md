@@ -74,3 +74,10 @@ Updated: 4 Dec 2026, 13:15 EET
 - Nationality: every Egyptian maker shows "مصري" only (NAT() normalizer in person.html); others keep one clear form.
 - Photos: elCinema photos are banned. The old cover with elCinema images was replaced by 1-coverc.jpg (12 Commons PD/CC0 portraits) and the footer "مصادر الصور" strip was removed, with no source named. Old covers remain in git history only. No photos are published on person pages. Only free images from Wikimedia Commons or Wikipedia, matched by Wikidata elCinema ID (P3136) or exact name plus birth year; no cropping, no Getty; letter avatar otherwise. A 27-person preview is at pv-photos.html, awaiting Reda's approval. Do not publish before it.
 - Files deleted from the repo: 1-cover.jpg, pv-cover-1 to 4, index-style-a/b/c.
+
+## Update 4 Dec 2026 (evening)
+- Featured concept removed. Everything sorted alphabetically (Arabic, diacritics and leading "ال" ignored, non-Arabic last).
+- Profile photos: processed tiles (warm tone, horizontal flip except images with text, 3:4 frame, no crop) in sprites `N-phKK.jpg` (N=K+1, 40 tiles each, 8 columns). `photos.json` maps person id to [K, tileIndex]. person.html reads it; people with no entry show the letter placeholder. Photos with a visible watermark are excluded (letter placeholder). 3 Commons photos were not processed (rate limit) and still use the raw Commons link.
+- Photos are on person pages only. Cards in people/index/role still show letters (next step).
+- Old preview files (pv-*, index-new, people-new) deleted. pv.css stays.
+- Pending: add the 784 crawl makers under the rules (real makers, nationality مصري, archive if last credit before 2010 or death, alphabetical, exclusions in _excluded.json); continue crawling sections not covered; regenerate photos for new makers.
