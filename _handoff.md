@@ -45,3 +45,12 @@ Updated: 4 Dec 2026, 13:15 EET
 - Cleanup: delete the unused preview files index-new.html and people-new.html (optional).
 - Wikidata-based death checks for archive and featured people when new data arrives.
 - Deploy: GitHub web editor, one commit per file; group edits to avoid many Pages builds.
+
+## Update 4 Dec 13:45 (preview state, not yet on official site)
+- Preview (pv-index.html, pv-people.html, pv-person.html, pv.css v=5) is not approved yet; official site still uses the 2006 archive rule.
+- Preview archive rule: last credit before 2010, or a death year (dy). Listing: 5+ works, except anyone with a 2010+ credit.
+- Preview section order: إخراج, تصوير, إنتاج, مونتاج, صوت وموسيقى, فنون, كتابة, أرشيف الرواد. Names: parenthetical aliases dropped, "/" variants split (longest shown, rest in an also-known line), HTML entities decoded.
+- Mobile: section bar is a 3-column grid showing all sections, not sticky.
+- Deleted at Reda's explicit order (4 Dec): id 1058442 (بندق شحاتة), removed from data and index; record kept in _excluded.json (not served). Never re-add in crawls.
+- id 1055691 (non-person "منوعات / أسطوانات / منتخبات عالمية") hidden in the preview only (filter in pv pages); official site unchanged. Also in _excluded.json.
+- Crawl (ب): research only, results stay with Reda until approved.
