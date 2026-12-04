@@ -59,3 +59,9 @@ Updated: 4 Dec 2026, 13:15 EET
 - Official index.html now opens with the cover hero from pv-cover-4 (Reda approved, relayed by main): 24-photo collage (file 1-cover.jpg, 321 KB, the web upload added the "1-" prefix), title "الأسماء خلف ذاكرة السينما", sources strip at the bottom (Wikimedia Commons licenses and elCinema pages). Cover CSS is scoped under .cv inside index.html. Old stats hero, search and section cards follow below unchanged. Do not crop photos to hide watermarks.
 - Deleted at Reda's order, kept in _excluded.json: 1058442, 1111363 and seven more from the 4 Dec review (1013976, 1091177, 1050654, 2014447, 2124454, 1993055, 2074101). Placeholder birth years (2000/1901) removed from 8 profiles with no source.
 - Photos for all makers: planning only so far (elCinema photo per person id, source credit and link per photo, letter avatar when none). Nothing on the official site yet.
+
+## Update 4 Dec 18:00 (site-wide Style A)
+- Whole official site now uses Style A (ivory #f5f0e6, ink, maroon #7a1f2b, Amiri + IBM Plex Sans Arabic, Playfair logo) per Reda's approval relayed by main: home (cover + stats + search + section cards), directory (people.html with side section list, mobile bottom sheet, load-more), person pages, role.html, add.html, admin.html. The blue and gold look is gone.
+- The preview rules are now live: archive (أرشيف الرواد) = last credit before 2010 or a death date; listing 5+ works or any 2010+ credit; section order إخراج, تصوير, إنتاج, مونتاج, صوت وموسيقى, فنون, كتابة, أرشيف الرواد; alias cleanup on names; records 1055691 and 2233842 hidden (pages filter them).
+- Shared stylesheet: pv.css (v=8) layered over style.css and site.css. The pv-*.html preview pages still exist and use the same CSS.
+- reda-ezawy page data was not edited.
