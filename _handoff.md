@@ -1,38 +1,47 @@
 # Screen Index - internal handoff (not part of the site)
 
-Updated: 4 Dec 2026, 07:40 EET
+Updated: 4 Dec 2026, 09:10 EET
 
 ## Live state
-- 4,511 people, 71,783 credits, 53 shards (data1..data53).
-- Index split into 6 parts (index.json..index6.json) listed in indexparts.json.
-- _meta.json is compact now: {v,f:[id,name,nat,src],people:[[...]]}, 4,511 rows, ~258 KB.
-- Departments live: إخراج (1,894), تصوير (1,204), مونتاج (782) plus the original 631.
+- 7,218 people, 107,573 credits, 76 shards (data1..data76).
+- Index split into 9 parts (index.json..index9.json) listed in indexparts.json.
+- _meta.json: {v:2,f:["id","nat"],people:[[id,nat],...]}, 7,218 rows.
+- Departments live: إخراج 2,131, تصوير 1,246, ديكور 844, موسيقى 817, مونتاج 800,
+  صوت 589, ماكياج 577, كتابة 168, إنتاج 30, ملابس 7, جرافيكس 2.
+- KNOWN ISSUE: makeup department is spelled twice - "مكياج" (7 old records in
+  data1/data5/data9/data11/data12 + index.json) and "ماكياج" (577 new, elCinema spelling).
+  Plan: unify on "ماكياج" by editing those 5 shards + index.json.
 
-## Role titles are normalised
-Canonical form = no "ال" prefix, no spelling variants. Rule used: group roles by a loose key
-(strip ال, drop spaces, ى->ي), canonical = ال-stripped form of the most frequent variant.
-1,200+ variants merged, ~15,800 credits changed.
-IMPORTANT: "مساعد مخرج" and "مخرج مساعد" are deliberately NOT merged (Reda is still deciding).
-Reda's own record (id reda-ezawy) is excluded from normalisation - never touch it.
+## Growth source and parsers (workspace box, /tmp)
+- Index: https://elcinema.com/index/person/nationality/?page=N (25/page, 1,055 pages),
+  cached at /tmp/egidx/rows.jsonl (id,name,nat,dept,bd). Crawler: /tmp/egidx_crawl.py.
+- Filmography: /elcinema.com/person/<id>/filmography -> /tmp/fg_<dept>/<id>.html.
+  Crawler: /tmp/fg_crawl.py <ids.json> <outdir> <seconds> (3 threads).
+- Record builder: /tmp/build_decor.py <ids.json> <indir-suffix> <out.json>
+  (needs /tmp/ar.py for the role key/canonical vocabulary). Drops theatre (مسرحية)
+  credits and people left with none.
+- Index/shard packer: /tmp/mk.py (entry()) + /tmp/main5.py pattern: shard the batch
+  under 262,145 bytes each, one new index part per batch, update shards.json,
+  indexparts.json, _meta.json from the LIVE copies (curl raw first).
 
-## add.html
-Self-submission requires email + mobile (validated). "إرسال الطلب بالبريد" opens mailto:
-redaezawy@gmail.com with the request text including the contact lines marked internal.
-Contacts are never stored in site data.
+## Role titles
+Canonical = existing tag in the corpus whose loose key matches (strip ال per word,
+unify أإآ->ا, ى->ي, ة->ه, drop quotes and " - qualifier"). Unmatched roles fall back
+to the cleaned raw text. "مساعد مخرج" and "مخرج مساعد" stay separate until Reda decides.
+Reda's record (id reda-ezawy) is never touched.
 
-## Growth source
-https://elcinema.com/index/person/nationality/?page=N (25/page, 1,055 pages) - 26,192 Egyptians
-with department + birth date. Filmography: /elcinema.com/person/<id>/filmography.
-Parsers: /tmp/build8.py (filmography -> record), /tmp/idx.py (index from shards).
-Cached index rows: /tmp/egidx/rows.jsonl. Per-department id lists: /tmp/ids_<dept>.txt.
-
-## Next departments (candidate counts after existing)
-موسيقى 748, صوت 598, ديكور 870, ماكياج 582, ملابس 396, إنتاج 2,324, تأليف 2,039,
-plus توزيع/جرافيكس/كاستينج/فوتوغرافيا/معمل/دوبلير/دعاية/دبلجة.
-
-## Deploy tooling
-- /tmp/put2.sh (tools box): put new|edit <file>; reads /downloads/p/v3/<file>; 262,145-byte cap.
-- Batch size that fits a 35-min run: ~800 new people (7 shards) + 6 index parts.
+## Deploy tooling (tools box)
+- /tmp/put5.sh <file> <message> [new|edit]: github.com web editor via cloud browser
+  (config-a is signed in). Reads /tmp/deploy2/<file>. Needs ~25s per file; the editor
+  needs ~4s after navigate before form-input, and ~5s after "Commit changes..." before
+  the dialog refs exist.
+- Verify after each batch: fetch raw.githubusercontent.com/<repo>/main/<file> and compare
+  parsed JSON to the local copy, then check https://screenindex.github.io/indexparts.json
+  plus each part (Pages takes 2-5 min to rebuild).
 - Never use github.com/.../upload/main (renames files with numeric prefixes).
-- Delete a file: /delete/main/<name>, "Commit changes...", then the dialog button.
-- Remember: every bash call needs its box (tools vs workspace).
+
+## Next departments (elCinema index counts, minus what is live)
+ملابس 403, إنتاج 2,354, تأليف 2,204, توزيع 181, أدوار متعددة 177, جرافيكس 175,
+كاستينج 150, فوتوغرافيا 124, معمل 113, دعاية 53, دوبلير 53, دبلجة 4.
+Sizes seen so far: decor 369 people -> 285 KB, makeup 577 -> 723 KB (4 shards).
+A 35-min run fits roughly one department of 400-600 people end to end.
