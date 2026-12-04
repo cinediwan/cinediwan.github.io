@@ -26,6 +26,7 @@ function tagSec(t){
  if(/مونتاج|مونتير|نيجاتيف|بوزتيف/.test(t))return 'مونتاج';
  if(/مكساج|صوت|دوبلاج|دبلجة|مؤثرات صوت/.test(t))return 'صوت';
  if(/موسيقى|ألحان|الحان|تلحين|توزيع موسيقى/.test(t))return 'موسيقى';
+ if(/مسجل/.test(t))return 'صوت';
  if(/ملاحظ|سكريبت|مخرج|إخراج|اخراج/.test(t))return 'إخراج';
  if(/سيناريو|قصة|قصه|حوار|تأليف|تاليف|معالجة|إعداد/.test(t))return 'كتابة';
  if(/تصوير|مصور|كاميرا|فوتوغراف/.test(t))return 'تصوير';
@@ -64,7 +65,7 @@ function draw(){
   var sec=E('div','famsec');var h=E('div','fh');var hh=E('h2',null,f.t);hh.style.borderColor=f.c;h.appendChild(hh);h.appendChild(E('span','fc',list.length+' صانع'));sec.appendChild(h);
   if(F.fam=='arc'){FAM.forEach(function(g){if(g.k=='arc'||g.k=='oth')return;var al=list.filter(function(p){return p._f0==g.k||p._xf.indexOf(g.k)>=0});if(!al.length)return;var sh=E('div','sech');sh.appendChild(E('h3',null,g.t));sh.appendChild(E('span','sc2',al.length+' صانع'));sec.appendChild(sh);var gr=E('div','fgrid');var full=F.arcAll&&F.arcAll[g.k];sortL(al).slice(0,full?al.length:24).forEach(function(p){gr.appendChild(card(p,g))});sec.appendChild(gr);if(!full&&al.length>24){var vb2=E('button','vall','عرض الكل ('+al.length+')');vb2.onclick=function(){F.arcAll=F.arcAll||{};F.arcAll[g.k]=1;draw()};sec.appendChild(vb2)}})}
   else if(F.fam){f.s.forEach(function(s){var sl=list.filter(function(p){return p._sec==s});if(!sl.length)return;var sh=E('div','sech');sh.appendChild(E('h3',null,s));sh.appendChild(E('span','sc2',sl.length+' صانع'));sec.appendChild(sh);var g=E('div','fgrid');sortL(sl).slice(0,24).forEach(function(p){g.appendChild(card(p,f))});sec.appendChild(g)})}
-  else{var g=E('div','fgrid');byN(list.filter(function(p){return p.featured&&!p._arc})).concat(byN(list.filter(function(p){return !(p.featured&&!p._arc)}))).slice(0,f.k=='dir'?10:8).forEach(function(p){g.appendChild(card(p,f))});sec.appendChild(g);
+  else{var g=E('div','fgrid');(f.k=='arc'?byN(list):byN(list.filter(function(p){return p.featured}))).slice(0,f.k=='dir'?10:8).forEach(function(p){g.appendChild(card(p,f))});sec.appendChild(g);
    var vb=E('button','vall','عرض الكل ('+list.length+')');vb.onclick=function(){F.fam=f.k;draw();window.scrollTo(0,0)};sec.appendChild(vb)}
   A.appendChild(sec)});
 }
