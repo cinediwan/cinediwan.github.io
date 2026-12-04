@@ -54,3 +54,8 @@ Updated: 4 Dec 2026, 13:15 EET
 - Deleted at Reda's explicit order (4 Dec): id 1058442 (بندق شحاتة), removed from data and index; record kept in _excluded.json (not served). Never re-add in crawls.
 - id 1055691 (non-person "منوعات / أسطوانات / منتخبات عالمية") hidden in the preview only (filter in pv pages); official site unchanged. Also in _excluded.json.
 - Crawl (ب): research only, results stay with Reda until approved.
+
+## Update 4 Dec 17:45
+- Official index.html now opens with the cover hero from pv-cover-4 (Reda approved, relayed by main): 24-photo collage (file 1-cover.jpg, 321 KB, the web upload added the "1-" prefix), title "الأسماء خلف ذاكرة السينما", sources strip at the bottom (Wikimedia Commons licenses and elCinema pages). Cover CSS is scoped under .cv inside index.html. Old stats hero, search and section cards follow below unchanged. Do not crop photos to hide watermarks.
+- Deleted at Reda's order, kept in _excluded.json: 1058442, 1111363 and seven more from the 4 Dec review (1013976, 1091177, 1050654, 2014447, 2124454, 1993055, 2074101). Placeholder birth years (2000/1901) removed from 8 profiles with no source.
+- Photos for all makers: planning only so far (elCinema photo per person id, source credit and link per photo, letter avatar when none). Nothing on the official site yet.
