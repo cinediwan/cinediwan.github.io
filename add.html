@@ -1,10 +1,10 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أضف نفسك | Screen Index</title><link rel="stylesheet" href="style.css"><body>
-<div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people">الصناع</a><a href="add.html" class="on">أضف نفسك</a></div></div><div class="search"></div>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سجّل أو عدّل صفحتك | Screen Index</title><link rel="stylesheet" href="style.css"><body>
+<div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">دليل الصناع</div></div><div class="nav"><a href="index.html">الرئيسية</a><a href="index.html#people">الصناع</a><a href="add.html" class="on">سجّل أو عدّل</a></div></div><div class="search"></div>
 <div class="wrap">
-<h1 style="font-size:22px">أضف صفحتك إلى الدليل</h1>
-<ol class="steps"><li>املأ البيانات أدناه.</li><li>اضغط «إنشاء النص».</li><li>اضغط «إرسال الطلب بالبريد» ليرسل الطلب إلى القائمين على الدليل، أو انسخ النص وأرسله مع صورتك.</li></ol>
+<h1 style="font-size:22px">سجّل أو عدّل صفحتك في الدليل</h1>
+<ol class="steps"><li>اختار نوع الطلب: تسجيل جديد، إضافة أعمال، أو تعديل بيانات.</li><li>املأ البيانات أدناه. لو بتعدّل صفحة موجودة اكتب اسمها أو رابطها.</li><li>اضغط «إرسال الطلب بالبريد» ليرسل الطلب إلى القائمين على الدليل، أو انسخ النص وأرسله مع صورتك.</li></ol>
 <div class="grid"><div class="main">
-<label>الاسم بالعربية</label><input id="n1"><label>الاسم بالإنجليزية</label><input id="n2" dir="ltr">
+<label>نوع الطلب <span style="color:#b4451f">*</span></label><select id="t"><option>تسجيل جديد</option><option>إضافة أعمال</option><option>تعديل بيانات</option></select><label>اسم الصفحة أو رابطها (لو بتعدّل صفحة موجودة)</label><input id="pg" placeholder="مثال: كريم مدحت أو رابط صفحته"><label>الاسم بالعربية</label><input id="n1"><label>الاسم بالإنجليزية</label><input id="n2" dir="ltr">
 <label>القسم</label><select id="d"><option>إخراج</option><option>تصوير</option><option>مونتاج</option><option>صوت</option><option>ديكور</option><option>ملابس</option><option>مكياج</option><option>إنتاج</option><option>كتابة</option><option>أخرى</option></select>
 <label>المهنة / الوظائف</label><input id="r" placeholder="مثال: مخرج منفذ، مساعد مخرج أول">
 <label>سنوات الخبرة</label><input id="y" inputmode="numeric">
@@ -14,9 +14,9 @@
 <button type="button" onclick="g()">إنشاء النص</button><button type="button" onclick="c()">نسخ</button><button type="button" class="sec" onclick="m()" style="margin-inline-start:8px">إرسال الطلب بالبريد</button>
 <div class="out" id="o"></div></div></div>
 <script>
-function txt(){var v=function(i){return document.getElementById(i).value.trim()};var o=document.getElementById('o');var em=v('e1'),ph=v('p1');if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){o.textContent='لازم تكتب بريد إلكتروني صحيح.';return null}if(!ph||ph.replace(/[^0-9]/g,'').length<8){o.textContent='لازم تكتب رقم موبايل صحيح.';return null}if(!v('n1')){o.textContent='لازم تكتب الاسم.';return null}
-var t=['طلب إضافة إلى Screen Index','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):'','بريد التواصل: '+em,'موبايل التواصل: '+ph,'(بيانات التواصل للاستخدام الداخلي فقط ولا تُنشر على الموقع)'].filter(Boolean).join('\n');return t}
+function txt(){var v=function(i){return document.getElementById(i).value.trim()};var o=document.getElementById('o');var em=v('e1'),ph=v('p1');if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){o.textContent='لازم تكتب بريد إلكتروني صحيح.';return null}if(!ph||ph.replace(/[^0-9]/g,'').length<8){o.textContent='لازم تكتب رقم موبايل صحيح.';return null}if(!v('n1')){o.textContent='لازم تكتب الاسم.';return null}if(v('t')!=='تسجيل جديد'&&!v('pg')){o.textContent='اكتب اسم الصفحة الموجودة أو رابطها عشان نعرف نعدّل أنهي صفحة.';return null}
+var t=['طلب إلى Screen Index','نوع الطلب: '+v('t'),v('pg')?'الصفحة المطلوب تعديلها: '+v('pg'):'','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):'','بريد التواصل: '+em,'موبايل التواصل: '+ph,'(بيانات التواصل للاستخدام الداخلي فقط ولا تُنشر على الموقع)'].filter(Boolean).join('\n');return t}
 function g(){var t=txt();if(t)document.getElementById('o').textContent=t}
-function m(){var t=txt();if(t)location.href='mailto:redaezawy@gmail.com?subject='+encodeURIComponent('طلب إضافة إلى Screen Index')+'&body='+encodeURIComponent(t)}
+function m(){var t=txt();if(t)location.href='mailto:redaezawy@gmail.com?subject='+encodeURIComponent('Screen Index — '+document.getElementById('t').value)+'&body='+encodeURIComponent(t)}
 function c(){var t=document.getElementById('o').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t)}
 </script></div></body></html>
