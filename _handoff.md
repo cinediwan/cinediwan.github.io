@@ -65,3 +65,12 @@ Updated: 4 Dec 2026, 13:15 EET
 - The preview rules are now live: archive (أرشيف الرواد) = last credit before 2010 or a death date; listing 5+ works or any 2010+ credit; section order إخراج, تصوير, إنتاج, مونتاج, صوت وموسيقى, فنون, كتابة, أرشيف الرواد; alias cleanup on names; records 1055691 and 2233842 hidden (pages filter them).
 - Shared stylesheet: pv.css (v=8) layered over style.css and site.css. The pv-*.html preview pages still exist and use the same CSS.
 - reda-ezawy page data was not edited.
+
+## Update 4 Dec 18:50 (non-makers removed, nationality, photos)
+- Counts now: 4969 makers total. إخراج 1033, تصوير 540, إنتاج 37, مونتاج 334, صوت وموسيقى 435, فنون 752, كتابة 48, أرشيف الرواد 1790. Hidden pages: 1055691, 2233842.
+- Rule from Reda: makers only. Singers, actors and performers are not makers. Deleted at his explicit order (4 Dec 18:20 to 18:40) and recorded in _excluded.json (100 records, never re-add in crawls): 55 pure performers, 24 singers with minor crew-like credits, plus تامر حسني, تامر عاشور (the singer), محمد عدوية, سامي علي, طارق فؤاد, حسام حبيب (the musician), محمد محيي (the musician), أحمد الكحلاوي, مسار إجباري, ويجز, بلاك تيما.
+- Kept by Reda's decision: composers and music directors who also sang (فريد الأطرش, سيد مكاوي and others), lyricists, instrumentalists and orchestra leaders, محمد ناجي كوستا. Same-name crew (حسام حبيب the cinematographer, محمد محيي the assistant director, تامر عاشور the camera operator) are untouched. No more deletions without Reda.
+- Crawls must skip ids in _excluded.json and must not add people whose only role is singing or acting.
+- Nationality: every Egyptian maker shows "مصري" only (NAT() normalizer in person.html); others keep one clear form.
+- Photos: elCinema photos are banned. The old cover with elCinema images was replaced by 1-coverc.jpg (12 Commons PD/CC0 portraits) and the footer "مصادر الصور" strip was removed, with no source named. Old covers remain in git history only. No photos are published on person pages. Only free images from Wikimedia Commons or Wikipedia, matched by Wikidata elCinema ID (P3136) or exact name plus birth year; no cropping, no Getty; letter avatar otherwise. A 27-person preview is at pv-photos.html, awaiting Reda's approval. Do not publish before it.
+- Files deleted from the repo: 1-cover.jpg, pv-cover-1 to 4, index-style-a/b/c.
