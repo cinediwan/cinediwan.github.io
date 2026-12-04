@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Index | دليل الصناع</title><meta name="description" content="دليل صنّاع السينما والدراما المصريين"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css?v=2"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="pv.css?v=3"><meta name="robots" content="noindex"><style>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Screen Index | دليل الصناع</title><meta name="description" content="دليل صنّاع السينما والدراما المصريين"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css?v=2"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="pv.css?v=5"><meta name="robots" content="noindex"><style>
 .qs{display:flex;gap:8px;max-width:520px;margin:6px 0 4px}
 .qs input{flex:1;border:0;border-radius:2px;padding:11px 14px;font-family:inherit;font-size:15px}
 .qs button{border:0;background:#c9a227;color:#22323f;border-radius:2px;padding:0 20px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -58,7 +58,7 @@ function secOf(p){return tagSec(mainRole(p))||DEPTSEC[p.dept]||'أخرى'}
 </script>
 <script>
 var EXTRA={'1085974':['dir','art']};var P=[],A=document.getElementById('app');
-fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
+fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P=P.filter(function(p){return p.id!='1055691'});P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
 function byN(l){return l.slice().sort(function(a,b){return b.n-a.n||b.last-a.last})}
 function draw(){
  A.innerHTML='';
@@ -83,6 +83,6 @@ var cur=(typeof F!=='undefined')?F.fam:'';
 function item(k,t,n){var a=document.createElement('a');a.href='pv-people.html'+(k?'?fam='+k:'');a.className=(onPeople&&cur==k)?'on':'';a.appendChild(document.createTextNode(t));var s=document.createElement('small');s.textContent=n;a.appendChild(s);
 if(onPeople){a.onclick=function(e){e.preventDefault();F.fam=k;history.replaceState(null,'',a.getAttribute('href'));draw();window.scrollTo(0,0)}}side.appendChild(a)}
 item('','كل الصناع',P.length);FAM.forEach(function(f){var n=P.filter(function(p){return p._fam==f.k}).length;if(n)item(f.k,f.t,n)})}
-var d0=draw;draw=function(){d0();side_()};})();
+var d0=draw;draw=function(){d0();side_();Array.prototype.forEach.call(document.querySelectorAll('.famsec'),function(sec){var h=sec.querySelectorAll('.sech');if(h.length==1)h[0].style.display='none'});};})();
 </script>
 </body></html>
