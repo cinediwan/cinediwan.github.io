@@ -57,3 +57,15 @@ body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic'
 .qs button{background:var(--ink)!important;color:var(--paper)!important;font-weight:500}
 .qs input{border:1px solid var(--ink)!important}
 .fcard .nm a{border-bottom:1px solid var(--rule)!important}
+
+.hero h1{font-family:'Amiri',serif;color:var(--ink)}
+.hero .sub{color:var(--mute)}
+.main h2,.side h2{font-family:'Amiri',serif;color:var(--ink);border-right:0!important;padding-right:0;border-bottom:1px solid var(--ink)}
+.side{background:transparent!important;border:0!important;border-top:3px solid var(--ink)!important;border-radius:0}
+.main th{background:var(--ink)!important;color:var(--paper)!important}
+.main td{border-bottom:1px solid var(--rule)}
+.tags a{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:0!important}
+.pill.off{background:transparent;color:var(--mute);border:1px solid var(--rule)}
+.chips button{border-radius:0!important;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.chips button.on,.tf button.on{background:var(--ink)!important;color:var(--paper)!important}
+.back a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
