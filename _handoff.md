@@ -1,25 +1,28 @@
 # Screen Index - internal handoff (not part of the site)
 
-Updated: 4 Dec 2026, 12:57 EET
+Updated: 4 Dec 2026, 13:15 EET
 
 ## Live state
-- 3,683 people, 102,987 credits. Rule: a person needs at least 5 works to be listed (Reda, 4 Dec 2026).
-  3,902 people with fewer were removed from the index parts, _meta.json and shards.
+- 5,070 people, about 105,790 credits (4 Dec 2026, 13:15).
+- Listing rule (Reda, 4 Dec 12:53): at least 5 works, except anyone with a credit from 2010 or later stays listed
+  even with fewer than 5. 1,387 such people were restored from git history (commit 63d0cc8) into data80/81.json and index11/12.json.
+- Archive rule (Reda, 4 Dec 12:54): last credit before 2006 or a recorded death date (field dy). Set in people.html and index.html
+  (p.last<2006). 299 people with last credit 2000-2005 moved from sections to the archive.
 - Site: index.html = home (hero, 8 section cards with featured names). people.html = directory
   (?fam=<dir|cam|edt|snd|art|wrt|prd|arc>, ?q=). person.html = person page. role.html, add.html, admin.html.
-- Index split into 10 parts (index.json..index10.json) listed in indexparts.json. Shards: data1..data79
-  (listed in shards.json; some now hold fewer people). Entry field "s" = shard file.
-- _meta.json: {v:2,f:["id","nat"],people:[[id,nat],...]}, 3,683 rows.
-- Sections: الإخراج 799, التصوير 398, المونتاج 274, الصوت والموسيقى 373, الفنون 512, الكتابة 46,
-  الإنتاج 25, أرشيف الرواد 1,256.
+- Index split into 12 parts (index.json..index12.json) listed in indexparts.json. Shards: data1..data81
+  (listed in shards.json). Entry field "s" = shard file.
+- _meta.json: {v:2,f:["id","nat"],people:[[id,nat],...]}, 5,070 rows.
+- Sections (expected): الإخراج 1,180, التصوير 590, المونتاج 377, الصوت والموسيقى 579, الفنون 715, الكتابة 52,
+  الإنتاج 18, أرشيف الرواد 1,559.
 
 ## Rules (from Reda)
 - Egyptian works are the criterion, not nationality. No actors, no companies, no theatre except his own page.
 - Titles, years, types, roles from elCinema only. Photos only free-licensed with credit.
-- Archive (أرشيف الرواد): last credit before 2000 or a death date in data (field dy). Featured archive
+- Archive (أرشيف الرواد): last credit before 2006 or a death date in data (field dy); cutoff is 2006 since 4 Dec 12:54. Featured archive
   entries use field af (1 = first). Featured people (field featured) have no recorded death and last credit 2000+.
 - Active = last credit 2020+, internal only, no badge. No deceased markers. Credits after 2026 show (قادم).
-- Never merge or delete role titles. Reda's page (reda-ezawy) is not edited.
+- Never merge or delete role titles; original titles stay on every card, unification is at section level only (Reda, 4 Dec). Reda's page (reda-ezawy) is not edited.
 - Single-file cap 262,145 bytes. Deploy through the GitHub web editor only.
 
 - No visible label, badge, star, heading or explanatory text about "featured" (مميز) anywhere on the site (Reda, 4 Dec 12:51).
@@ -27,7 +30,7 @@ Updated: 4 Dec 2026, 12:57 EET
   No text addressed to the assistant in any site page.
 
 ## Growth
-- Source: elCinema index and filmography pages, crawled politely. New people need 5+ works to be added.
+- Source: elCinema index and filmography pages, crawled politely. New people need 5+ works, or a credit from 2010+, to be added.
 - Unpublished small departments and the production and writing departments still have missing people.
 
 ## Deploy notes
@@ -38,7 +41,7 @@ Updated: 4 Dec 2026, 12:57 EET
 
 ## Pending (not done)
 - Research list: non-Egyptian crew who have Egyptian works (name, section, count of Egyptian works, source). Research only, no records without Reda's review.
-- Growth: small departments (about 1,000 people), production and writing departments. Only people with 5+ works are added.
+- Growth: small departments (about 1,000 people), production and writing departments. Only people with 5+ works (or a credit from 2010+) are added.
 - Cleanup: delete the unused preview files index-new.html and people-new.html (optional).
 - Wikidata-based death checks for archive and featured people when new data arrives.
 - Deploy: GitHub web editor, one commit per file; group edits to avoid many Pages builds.
