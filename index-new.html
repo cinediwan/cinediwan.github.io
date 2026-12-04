@@ -47,7 +47,7 @@ function secTitle(s,fam){var n=P.filter(function(p){return p._sec==s}).length;re
 function draw(){
  A.innerHTML='';
  var hero=E('div','hero2');hero.appendChild(E('h1',null,'دليل صنّاع السينما والدراما'));hero.appendChild(E('p','sub','صفحة لكل الصناع المبدعين'));
- var st=E('div','stats');[[P.length,'صانع'],[P.reduce(function(a,p){return a+p.n},0),'عمل مسجّل'],[FAM.length-1,'عائلات']].forEach(function(x){var s=E('div','st');s.appendChild(E('b',null,String(x[0])));s.appendChild(E('span',null,x[1]));st.appendChild(s)});hero.appendChild(st);A.appendChild(hero);
+ var st=E('div','stats');[[P.length,'صانع'],[P.reduce(function(a,p){return a+p.n},0),'عمل مسجّل'],[FAM.length-1,'أقسام']].forEach(function(x){var s=E('div','st');s.appendChild(E('b',null,String(x[0])));s.appendChild(E('span',null,x[1]));st.appendChild(s)});hero.appendChild(st);A.appendChild(hero);
  var bar=E('div','fbar');
  var tabs=E('div','ftabs');var all=E('button',F.fam==''?'on':'','كل الصناع');all.onclick=function(){F.fam='';draw()};tabs.appendChild(all);
  FAM.forEach(function(f){if(f.k=='oth'&&!P.some(function(p){return p._fam=='oth'}))return;var b=E('button',F.fam==f.k?'on':'',f.t);if(F.fam==f.k)b.style.background=f.c;b.onclick=function(){F.fam=f.k;draw()};tabs.appendChild(b)});
