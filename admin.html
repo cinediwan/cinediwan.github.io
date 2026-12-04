@@ -1,21 +1,21 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة التحكم | Screen Index</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>لوحة التحكم | Screen Index</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pv.css?v=8">
 <style>
-.ad label{display:block;font-size:12px;color:#3f566b;margin:12px 0 4px}
-.ad input,.ad textarea,.ad select{font:inherit;width:100%;box-sizing:border-box;border:1px solid #a9bccd;border-radius:8px;padding:8px 10px;background:#fff;color:#223a50}
+.ad label{display:block;font-size:12px;color:#625a4e;margin:12px 0 4px}
+.ad input,.ad textarea,.ad select{font:inherit;width:100%;box-sizing:border-box;border:1px solid #cfc5b2;border-radius:8px;padding:8px 10px;background:#fff;color:#1b1814}
 .ad textarea{min-height:90px}
-.ad button{font:inherit;border:0;border-radius:8px;padding:9px 18px;background:#2f4a63;color:#ffe3ae;cursor:pointer;margin:8px 0 0 8px}
-.ad button.sec{background:#fff;color:#2f4a63;border:1px solid #a9bccd}
+.ad button{font:inherit;border:0;border-radius:8px;padding:9px 18px;background:#1b1814;color:#f5f0e6;cursor:pointer;margin:8px 0 0 8px}
+.ad button.sec{background:#fff;color:#1b1814;border:1px solid #cfc5b2}
 .ad button.del{background:#fff;color:#a33;border:1px solid #d9b0b0;padding:4px 10px;margin:0}
-.ad .msg{margin-top:12px;padding:10px 14px;border-radius:8px;background:#dfe7ee;color:#223a50}
+.ad .msg{margin-top:12px;padding:10px 14px;border-radius:8px;background:#e8e0cf;color:#1b1814}
 .ad .err{background:#f6dcdc;color:#7a1f1f}
 .ad .ok{background:#dcefdc;color:#1f5a2a}
 .ad table{width:100%;border-collapse:collapse;margin-top:6px}
 .ad td{padding:3px;vertical-align:top}
 .ad td input{padding:6px}
-.ad .res a{display:block;padding:8px 12px;background:#fff;border:1px solid #c2cfdb;border-radius:8px;margin-bottom:6px;cursor:pointer;color:#223a50}
+.ad .res a{display:block;padding:8px 12px;background:#fff;border:1px solid #cfc5b2;border-radius:8px;margin-bottom:6px;cursor:pointer;color:#1b1814}
 .ad h2{margin:22px 0 6px}
 .ad .row2{display:flex;gap:8px}.ad .row2>*{flex:1}
-.ad .sticky{position:sticky;bottom:0;background:#eaeff5;padding:10px 0;border-top:1px solid #c2cfdb}
+.ad .sticky{position:sticky;bottom:0;background:#f5f0e6;padding:10px 0;border-top:1px solid #cfc5b2}
 </style><body>
 <div class="top"><div><div class="logo" dir="ltr" style="line-height:1.2">Screen Index</div><div style="font-size:11px;opacity:.9">لوحة التحكم</div></div><div class="nav"><a href="index.html">الرئيسية</a></div></div><div class="search"></div>
 <div class="wrap ad" id="app"></div>
@@ -65,7 +65,7 @@ function addCr(c,top){var tr=E('tr');var y=inp(c[0],'السنة'),t=inp(c[1],'ا
 [y,t,ty,ro,d].forEach(function(x){var td=E('td');td.appendChild(x);tr.appendChild(td)});if(top)tb.insertBefore(tr,tb.firstChild);else tb.appendChild(tr);rows.push([y,t,ty,ro,tr])}
 (p.credits||[]).forEach(function(c){addCr(c)});var ac=E('button','sec','+ عمل جديد');ac.onclick=function(){addCr(['','','فيلم',''],true)};A.appendChild(ac);
 A.appendChild(E('h2',null,'الصورة'));
-var pw=E('div','row2');var pv=E('img');pv.style.cssText='width:88px;height:110px;object-fit:cover;border-radius:8px;background:#dfe7ee;border:1px solid #c2cfdb';
+var pw=E('div','row2');var pv=E('img');pv.style.cssText='width:88px;height:110px;object-fit:cover;border-radius:8px;background:#e8e0cf;border:1px solid #cfc5b2';
 if(p.photo)pv.src=p.photo;pw.appendChild(pv);var pf=E('input');pf.type='file';pf.accept='image/*';pw.appendChild(pf);A.appendChild(pw);
 var pc1=inp(p._pca||'','المصور أو المصدر'),pc2=inp(p._pcl||'','الترخيص (مثال: CC BY-SA 4.0)');
 A.appendChild(E('label',null,'اعتماد الصورة: المصور/المصدر'));A.appendChild(pc1);
