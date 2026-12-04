@@ -58,7 +58,7 @@ function secOf(p){return tagSec(mainRole(p))||DEPTSEC[p.dept]||'أخرى'}
 </script>
 <script>
 var EXTRA={'1085974':['dir','art']};var P=[],A=document.getElementById('app');
-fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P=P.filter(function(p){return p.id!='1055691'});P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
+fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P=P.filter(function(p){return p.id!='1055691'&&p.id!='2233842'});P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
 function byN(l){return l.slice().sort(function(a,b){return b.n-a.n||b.last-a.last})}
 function draw(){
  A.innerHTML='';
