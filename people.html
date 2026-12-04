@@ -47,7 +47,10 @@ fetch('photos.json').then(function(r){return r.json()}).catch(function(){return 
 function mono(p,fam){var d=E('div','mono'),sp=(window.SPM||{})[p.id];if(sp){d.style.cssText='background:url('+(typeof sp[0]=='string'?sp[0].replace('.jpg',''):(sp[0]+1)+'-ph'+('0'+sp[0]).slice(-2))+'.jpg) no-repeat !important;background-size:800% 500% !important;background-position:'+((sp[1]%8)/7*100)+'% '+(Math.floor(sp[1]/8)/4*100)+'% !important';d.setAttribute('role','img');d.setAttribute('aria-label',CN(p.name));return d}d.style.background=fam.c;d.textContent=(p.name||'؟').trim().charAt(0);return d}
 function card(p,fam){var a=E('a','frow');a.href='person.html?id='+encodeURIComponent(p.id);a.appendChild(mono(p,fam));var tx=E('div','tx');tx.appendChild(E('b',null,CN(p.name)));tx.appendChild(E('small',null,mainRole(p)||p.dept));a.appendChild(tx);var m=E('div','mt');m.appendChild(E('span',null,p.n+' عمل'));if(p.last)m.appendChild(E('span','old','آخر عمل '+p.last));a.appendChild(m);return a}
 function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s+/,'').replace(/^\u0627\u0644(?=\S)/,'').replace(/^\u0627\u0644\s+/,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');return /^[\u0600-\u06FF]/.test(s)?s:'\uFFFF'+s}
-function byA(l){l.forEach(function(p){if(!p._k)p._k=AK(p.name)});return l.slice().sort(function(a,b){return a._k.localeCompare(b._k,'ar')||(b.n-a.n)})}
+var AR=/مساعد|كلاكيت|سكريبت|ملاحظ|تدريب/,XR=/منفذ|مشرف/,DR=/مخرج|كلاكيت|سكريبت|ملاحظ/;
+function tg(g){return AR.test(g)?2:XR.test(g)?1:0}
+function tier(p){var t=p.tags||[],r=t;if(p.dept=='إخراج'){r=t.filter(function(g){return DR.test(g)});if(!r.length)r=t}var m=2;r.forEach(function(g){m=Math.min(m,tg(g))});return r.length?m:0}
+function byA(l){l.forEach(function(p){if(!p._k)p._k=AK(p.name);p._a=tier(p)});return l.slice().sort(function(a,b){return a._a-b._a||a._k.localeCompare(b._k,'ar')||(b.n-a.n)})}
 function byN(l){return l.slice().sort(function(a,b){return b.n-a.n||b.last-a.last})}
 function matches(p){if(F.ty&&(p.ty||[]).indexOf(F.ty)<0)return false;if(F.q){var t=NZ(F.q).split(' ');for(var i=0;i<t.length;i++)if(t[i]&&p._s.indexOf(t[i])<0)return false}return true}
 function sortF(l){return sortL(l)}
