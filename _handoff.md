@@ -81,3 +81,11 @@ Updated: 4 Dec 2026, 13:15 EET
 - Photos are on person pages only. Cards in people/index/role still show letters (next step).
 - Old preview files (pv-*, index-new, people-new) deleted. pv.css stays.
 - Pending: add the 784 crawl makers under the rules (real makers, nationality مصري, archive if last credit before 2010 or death, alphabetical, exclusions in _excluded.json); continue crawling sections not covered; regenerate photos for new makers.
+
+## Update 2026-12-04 (night)
+- Cover: 21 faces, 3 rows of 7, image 1-covers.jpg (1600x1350). index.html: mobile margin-top calc(84.375vw+12px); desktop hero center/100% auto, min-height max(640px,84.375vw). Old cover files (1-coverc/e/f/g/h.jpg, 2-coverd.jpg) are unused.
+- Photo credit: no credit line under photos. Commons photos carry a tiny faint footer line on person.html (photographer and license only).
+- Crawl makers: 571 new makers deployed (data82-84.json, index13.json, listed in indexparts.json). Rejected ids (companies, actors) are in the crawl rejects list, not in the repo. Total now 5540.
+- Section counts: إخراج 1064, تصوير 545, إنتاج 291, مونتاج 343, صوت وموسيقى 437, فنون 761, كتابة 291, أرشيف الرواد 1808.
+- New-maker photos: sheets 1-ph56.jpg to 12-ph67.jpg (8x5 tiles), mapped in photos.json as ["N-phKK.jpg", tile]. 447 photos; 124 makers keep the letter (blank image, or elCinema watermark, or not a face).
+- Still pending: Commons photos 1095649, 1100299, 2008602 not yet processed; the first 120 crawl entries had no photo link at crawl time (backfill was partial).
