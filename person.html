@@ -7,6 +7,7 @@ function CN(n){return CNV(n).c}
 </script>
 <script>
 var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
+function NAT(v){var M={'مصر':'مصري','الولايات المتحدة':'أمريكي','سوريا':'سوري','لبنان':'لبناني','فلسطين':'فلسطيني','دولة فلسطين':'فلسطيني','إيطاليا':'إيطالي','كندا':'كندي'},D=['المملكة المصرية','الجمهورية العربية المتحدة','جمهورية مصر','الدولة العثمانية','الخديوية المصرية','السلطنة المصرية'],o=[];String(v).split('،').forEach(function(x){x=x.trim();if(!x||D.indexOf(x)>-1)return;x=M[x]||x;if(o.indexOf(x)<0)o.push(x)});return o.length?o.join('، '):v}
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function Q(k){return new URLSearchParams(location.search).get(k)}
 fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var e=R.people.filter(function(x){return x.id==Q('id')})[0];return e?fetch(e.s,{cache:'no-store'}).then(function(r){return r.json()}):{people:[]}}).then(function(R){var P=R.people,A=document.getElementById('app');
@@ -26,7 +27,7 @@ function rt(){tw.innerHTML='';var tb=E('table'),tr=E('tr');['السنة','الع
 if(Object.keys(cc).length>1){[''].concat(['فيلم','مسلسل','برنامج','إعلان','أخرى'].filter(function(k){return cc[k]})).forEach(function(k){var b=E('button',k==''?'on':'',k==''?'الكل':k+' ('+cc[k]+')');b.onclick=function(){cur=k;Array.prototype.forEach.call(tf.children,function(x){x.className=''});b.className='on';rt()};tf.appendChild(b)});m.appendChild(tf)}
 rt();m.appendChild(tw);g.appendChild(m);
 var s=E('div','side');var h2=E('h2',null,'بيانات أساسية');h2.style.marginTop='12px';s.appendChild(h2);
-(p.info||[]).concat([['عدد الأعمال',String(p.credits.length)],['القسم',p.dept]]).forEach(function(kv){var r=E('div','row');r.appendChild(E('div','k',kv[0]));r.appendChild(document.createTextNode(kv[1]));s.appendChild(r)});
+(p.info||[]).concat([['عدد الأعمال',String(p.credits.length)],['القسم',p.dept]]).forEach(function(kv){var r=E('div','row');r.appendChild(E('div','k',kv[0]));r.appendChild(document.createTextNode(kv[0]=='الجنسية'?NAT(kv[1]):kv[1]));s.appendChild(r)});
 g.appendChild(s);A.appendChild(g);
 if(p.photo_credit){var c=E('div','src');c.innerHTML=p.photo_credit;h.parentNode.insertBefore(c,h.nextSibling)}
 }).catch(function(){document.getElementById('app').textContent='تعذر تحميل البيانات'});</script></body></html>
