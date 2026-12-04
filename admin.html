@@ -21,7 +21,7 @@
 <div class="wrap ad" id="app"></div>
 <script>
 var REPO='screenindex/screenindex.github.io',API='https://api.github.com/repos/'+REPO+'/contents/',TK='si_token';
-var PHOTOB64=null,A=document.getElementById('app'),IDX=null,IDXSHA=null,CUR=null,CURSHA=null,CURFILE=null,CURDATA=null;
+var PHOTOB64=null,A=document.getElementById('app'),IDX=null,IDXPARTS=null,CUR=null,CURSHA=null,CURFILE=null,CURDATA=null;
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function msg(t,k){var m=document.getElementById('msg');if(!m)return;m.className='msg '+(k||'');m.textContent=t}
 function b64e(s){var b=new TextEncoder().encode(s),r='';for(var i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r)}
@@ -30,13 +30,14 @@ function tok(){return localStorage.getItem(TK)||''}
 function gh(path,opt){opt=opt||{};opt.headers=Object.assign({'Authorization':'Bearer '+tok(),'Accept':'application/vnd.github+json'},opt.headers||{});return fetch(API+path,opt).then(function(r){if(!r.ok)return r.json().catch(function(){return{}}).then(function(j){throw new Error(r.status==401?'الرمز غير صحيح أو منتهي':r.status==403||r.status==404?'لا توجد صلاحية كتابة على الموقع بهذا الرمز':(j.message||('خطأ '+r.status)))});return r.json()})}
 function getFile(n){return gh(n+'?ref=main&t='+Date.now()).then(function(j){return{sha:j.sha,data:JSON.parse(b64d(j.content))}})}
 function putFile(n,obj,sha,m){return gh(n,{method:'PUT',body:JSON.stringify({message:m,content:b64e(JSON.stringify(obj)),sha:sha,branch:'main'})})}
+function saveIndex(m){var k=Math.ceil(IDX.people.length/3),ch=[[],[],[]];IDX.people.forEach(function(x,i){ch[Math.min(2,Math.floor(i/k))].push(x)});var c=Promise.resolve();ch.forEach(function(g,j){c=c.then(function(){return putFile(IDXPARTS[j].n,{people:g},IDXPARTS[j].sha,m)}).then(function(r){IDXPARTS[j].sha=r.content.sha})});return c}
 function login(){A.innerHTML='';A.appendChild(E('h2',null,'الدخول'));
 A.appendChild(E('p',null,'الصق رمز الوصول (Token) مرة واحدة. يُحفظ في متصفحك فقط ولا يُرسل إلى أي جهة غير GitHub.'));
 var l=E('label',null,'رمز الوصول'),i=E('input');i.type='password';i.autocomplete='off';i.dir='ltr';
 var b=E('button',null,'دخول');b.onclick=function(){var v=i.value.trim();if(!v)return;localStorage.setItem(TK,v);load()};
 A.appendChild(l);A.appendChild(i);A.appendChild(b);A.appendChild(E('div','msg')).id='msg';A.lastChild.style.display='none'}
 function load(){A.innerHTML='';var m=E('div','msg','جارٍ التحميل...');m.id='msg';A.appendChild(m);
-getFile('index.json').then(function(r){IDX=r.data;IDXSHA=r.sha;home()}).catch(function(e){login();var x=document.getElementById('msg');x.style.display='';x.className='msg err';x.textContent=e.message;localStorage.removeItem(TK)})}
+Promise.all(['index.json','index2.json','index3.json'].map(function(n){return getFile(n)})).then(function(rs){IDX={people:[].concat.apply([],rs.map(function(r){return r.data.people||[]}))};IDXPARTS=rs.map(function(r,i){return {n:['index.json','index2.json','index3.json'][i],sha:r.sha}});home()}).catch(function(e){login();var x=document.getElementById('msg');x.style.display='';x.className='msg err';x.textContent=e.message;localStorage.removeItem(TK)})}
 function home(){A.innerHTML='';
 var top=E('div');top.appendChild(E('h2',null,'اختر صانعًا للتعديل'));
 var q=E('input');q.placeholder='ابحث بالاسم';var res=E('div','res');
@@ -86,6 +87,6 @@ var ys=credits.map(function(c){return parseInt(String(c[0]).slice(0,4),10)}).fil
 var dy=0;(p.info||[]).forEach(function(r){if(r[0]=='تاريخ الوفاة'){var m=/(1[89]\d\d|20\d\d)/.exec(r[1]);if(m)dy=+m[1]}});if(dy)ys=ys.filter(function(y){return y<=dy});var ent={id:p.id,name:p.name,dept:p.dept,tags:tags,n:credits.length,rc:rc,s:CURFILE,last:ys.length?Math.max.apply(null,ys):0,rec:ys.filter(function(y){return y>=2024}).length,ty:Object.keys(tyo).sort()};if(dy)ent.dy=dy;if(p.photo){if(pc1&&pc1.value.trim()){var _a=pc1.value.trim(),_l=(pc2&&pc2.value.trim())||'';p.photo_credit='الصورة: '+_a+(_l?'، ترخيص '+_l:'')+'.'}ent.photo=p.photo}if(p.en)ent.en=p.en;
 var found=false;IDX.people=IDX.people.map(function(x){if(x.id==p.id){found=true;return ent}return x});if(!found)IDX.people.push(ent);
 btn.disabled=true;msg('جارٍ الحفظ...');var mm=document.getElementById('msg');mm.style.display='';
-(PHOTOB64?uploadPhoto():Promise.resolve()).then(function(){return putFile(CURFILE,CURDATA,CURSHA,'تحديث: '+p.name)}).then(function(r){CURSHA=r.content.sha;return putFile('index.json',IDX,IDXSHA,'تحديث الفهرس: '+p.name)}).then(function(r){IDXSHA=r.content.sha;btn.disabled=false;msg('تم الحفظ. يظهر التعديل على الموقع خلال دقيقة تقريبًا.','ok')}).catch(function(e){btn.disabled=false;msg('لم يتم الحفظ: '+e.message,'err')})}
+(PHOTOB64?uploadPhoto():Promise.resolve()).then(function(){return putFile(CURFILE,CURDATA,CURSHA,'تحديث: '+p.name)}).then(function(r){CURSHA=r.content.sha;return saveIndex(p.name)}).then(function(){btn.disabled=false;msg('تم الحفظ. يظهر التعديل على الموقع خلال دقيقة تقريبًا.','ok')}).catch(function(e){btn.disabled=false;msg('لم يتم الحفظ: '+e.message,'err')})}
 if(tok())load();else login();
 </script></body></html>
