@@ -1,0 +1,96 @@
+// Cine Diwan — accounts (Firebase Auth + Firestore)
+// Staged build. The config below is filled once the Firebase project exists.
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification,
+  signOut, onAuthStateChanged, updateProfile
+} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import {
+  getFirestore, doc, setDoc, getDoc, collection, addDoc, query, where, getDocs, updateDoc, writeBatch,
+  serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+const CFG = {
+  apiKey: 'AIzaSyCa9dZB5QAqeJZFuztyw3broFa7OGmDlZQ',
+  authDomain: 'cinediwan-e4356.firebaseapp.com',
+  projectId: 'cinediwan-e4356',
+  storageBucket: 'cinediwan-e4356.firebasestorage.app',
+  messagingSenderId: '445248599608',
+  appId: '1:445248599608:web:ab36076496972c154458cd'
+};
+const ADMIN_UIDS = []; // the owner's uid goes here once he registers
+
+const app = initializeApp(CFG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const errAr = (code) => ({
+  'auth/email-already-in-use': 'البريد ده مسجل عندنا بالفعل. جرّب تسجيل الدخول.',
+  'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة.',
+  'auth/weak-password': 'كلمة السر ضعيفة. لازم 8 حروف على الأقل.',
+  'auth/user-not-found': 'مفيش حساب بالبريد ده.',
+  'auth/wrong-password': 'كلمة السر غلط.',
+  'auth/invalid-credential': 'البريد أو كلمة السر غلط.',
+  'auth/too-many-requests': 'محاولات كتير. استنى شوية وجرّب تاني.',
+  'auth/network-request-failed': 'مشكلة في الاتصال. جرّب تاني.'
+}[code] || 'حصل خطأ غير متوقع. جرّب تاني.');
+
+function waitUser() { return new Promise(res => { const un = onAuthStateChanged(auth, u => { un(); res(u); }); }); }
+
+async function signUp({ name, email, mobile, password }) {
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  await updateProfile(cred.user, { displayName: name });
+  await setDoc(doc(db, 'users', cred.user.uid), {
+    name, email, mobile, createdAt: serverTimestamp(), emailVerified: false
+  });
+  await sendEmailVerification(cred.user);
+  return cred.user;
+}
+async function signIn(email, password) { return (await signInWithEmailAndPassword(auth, email, password)).user; }
+async function signOutUser() { return signOut(auth); }
+async function resendVerification() { const u = auth.currentUser; if (u) await sendEmailVerification(u); }
+async function reloadUser() { const u = auth.currentUser; if (u) await u.reload(); return auth.currentUser; }
+async function myProfile() { const u = auth.currentUser; if (!u) return null; const s = await getDoc(doc(db, 'users', u.uid)); return s.exists() ? s.data() : null; }
+
+async function submitRequest({ type, pageId, pageName, payload }) {
+  const u = auth.currentUser;
+  if (!u) throw new Error('NOT_SIGNED_IN');
+  if (!u.emailVerified) throw new Error('EMAIL_NOT_VERIFIED');
+  await u.getIdToken(true); // refresh so the token carries email_verified
+  const prof = await myProfile();
+  const id = doc(collection(db, 'requests')).id;
+  const data = {
+    userId: u.uid, email: u.email, name: (prof && prof.name) || u.displayName || '',
+    mobile: (prof && prof.mobile) || '', type, pageId: pageId || '', pageName: pageName || '',
+    payload: payload || {}, status: 'pending', createdAt: serverTimestamp()
+  };
+  const b = writeBatch(db);
+  b.set(doc(db, 'requests', id), data);
+  b.set(doc(db, 'queue', id), data);
+  await b.commit();
+  return id;
+}
+async function myRequests() {
+  const u = auth.currentUser; if (!u) return [];
+  const q = query(collection(db, 'requests'), where('userId', '==', u.uid));
+  const s = await getDocs(q); return s.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+async function pendingRequests() {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  await u.getIdToken(true);
+  const q = query(collection(db, 'queue'), where('status', '==', 'pending'));
+  const s = await getDocs(q); return s.docs.map(d => ({ id: d.id, ...d.data() }));
+}
+async function setRequestStatus(id, status) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  await u.getIdToken(true);
+  const b = writeBatch(db);
+  b.update(doc(db, 'queue', id), { status, reviewedAt: serverTimestamp(), reviewedBy: u.uid });
+  b.update(doc(db, 'requests', id), { status, reviewedAt: serverTimestamp(), reviewedBy: u.uid });
+  return b.commit();
+}
+const isAdmin = (u) => !!u && ADMIN_UIDS.indexOf(u.uid) >= 0;
+
+window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin };
