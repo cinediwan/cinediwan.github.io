@@ -104,4 +104,4 @@ if(onPeople){a.onclick=function(e){e.preventDefault();F.fam=k;history.replaceSta
 item('','كل الصناع',P.length);FAM.forEach(function(f){var n=P.filter(function(p){return p._fam==f.k}).length;if(n)item(f.k,f.t,n)})}
 var d0=draw;draw=function(){d0();side_();Array.prototype.forEach.call(document.querySelectorAll('.famsec'),function(sec){var h=sec.querySelectorAll('.sech');if(h.length==1)h[0].style.display='none'});};var fb=document.createElement('button');fb.id='pvfab';fb.type='button';fb.textContent='الأقسام ▴';fb.onclick=function(){side.classList.toggle('pop')};document.body.appendChild(fb);window.addEventListener('scroll',function(){var show=window.innerWidth<=860&&window.scrollY>side.offsetHeight+120;fb.className=show?'show':'';if(!show)side.classList.remove('pop')},{passive:true});})();
 </script>
-<style>@media(max-width:480px){.cv .nv{gap:7px;font-size:12px}}</style></body></html>
+<style>@media(max-width:480px){.cv .nv{gap:7px;font-size:12px}}@media(max-width:380px){.cv .nv{gap:5px;font-size:11px}.cv .logo svg{height:42px;width:auto}}</style></body></html>
