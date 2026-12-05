@@ -92,5 +92,28 @@ async function setRequestStatus(id, status) {
   return b.commit();
 }
 const isAdmin = (u) => !!u && ADMIN_UIDS.indexOf(u.uid) >= 0;
+async function pendingCount() {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) return 0;
+  const q = query(collection(db, 'queue'), where('status', '==', 'pending'));
+  const s = await getDocs(q); return s.size;
+}
+function paintBadge(n) {
+  const links = document.querySelectorAll('a[href="pending.html"]');
+  links.forEach(a => {
+    let b = a.querySelector('.cd-badge');
+    if (!b) { b = document.createElement('span'); b.className = 'cd-badge'; a.appendChild(b); }
+    b.textContent = n > 0 ? ' (' + n + ')' : '';
+    b.style.cssText = 'font-size:11px;font-weight:600;color:#7a1f2b;margin-inline-start:4px';
+  });
+}
+let badgeTimer = null;
+async function refreshBadge() {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) { paintBadge(0); if (badgeTimer) { clearInterval(badgeTimer); badgeTimer = null; } return; }
+  try { paintBadge(await pendingCount()); } catch (e) {}
+  if (!badgeTimer) badgeTimer = setInterval(async () => { try { paintBadge(await pendingCount()); } catch (e) {} }, 120000);
+}
+auth.onAuthStateChanged(() => { setTimeout(refreshBadge, 300); });
 
-window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin };
+window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
