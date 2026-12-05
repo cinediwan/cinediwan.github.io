@@ -13,7 +13,7 @@
 <label>الأعمال (سطر لكل عمل: السنة - العمل - الدور)</label><textarea id="w" rows="6" placeholder="2024 - اسم العمل - مخرج منفذ"></textarea>
 <label>مصدر البيانات</label><select id="s"><option selected>من تيتر العمل نفسه</option></select>
 <label>رابط يثبت أعمالك <span style="font-size:11px;opacity:.75">(اختياري)</span></label><input id="l" dir="ltr"><div style="font-size:12px;line-height:1.7;margin-top:4px;opacity:.85">مثلاً صفحة العمل أو صفحتك على موقع تاني أو مواقع التواصل الاجتماعي، عشان تتراجع أسرع</div><label>صورة شخصية <span style="font-size:11px;opacity:.75">(اختياري)</span></label><input id="phf" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"><div style="margin-top:4px"><label for="phf" id="phbtn" style="display:inline-block;cursor:pointer;background:#7a1f2b;color:#fff;border:1px solid #7a1f2b;padding:7px 16px;font-size:14px;border-radius:2px">اختر صورة</label></div><div id="phprev" style="display:none;margin-top:8px"><img id="phimg" alt="" style="width:96px;height:128px;object-fit:cover;border:1px solid #d9cfbb;background:#fff"></div><div id="phmsg" style="font-size:12px;line-height:1.7;margin-top:4px;opacity:.85">لم تختر صورة</div>
-<button type="button" onclick="g()">إنشاء النص</button><button type="button" onclick="c()">نسخ</button> <button type="button" id="btnSend" style="background:#7a1f2b;color:#fff;border-color:#7a1f2b">إرسال الطلب</button>
+<button type="button" id="btnSend" style="background:#7a1f2b;color:#fff;border-color:#7a1f2b">إرسال الطلب</button>
 <div class="out" id="o"></div></div></div>
 <script>
 var IDXP=null;_dt=null;var PGM=null;window.PGM=null;
@@ -41,8 +41,7 @@ loadIdx().then(function(L){
 function txt(){var v=function(i){return document.getElementById(i).value.trim()};var o=document.getElementById('o');var em=v('e1'),ph=v('p1');if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){o.textContent='لازم تكتب بريد إلكتروني صحيح.';return null}if(!ph||ph.replace(/[^0-9]/g,'').length<8){o.textContent='لازم تكتب رقم موبايل صحيح.';return null}if(!v('n1')){o.textContent='لازم تكتب الاسم.';return null}
 if(v('t')!=='تسجيل جديد'){if(!v('pg')){o.textContent='التعديل وإضافة الأعمال للمسجلين فقط: اكتب اسم صفحتك المسجلة أو رابطها.';return null}if(!PGM){o.textContent='لازم نتأكد الأول إن الصفحة مسجلة. اكتب الاسم أو الرابط واستنى علامة ✓.';return null}}
 var t=['طلب إلى Cine Diwan','نوع الطلب: '+v('t'),PGM?'معرّف الصفحة المسجلة: '+PGM.id:'',PGM?'اسم الصفحة المسجلة: '+PGM.name:'',v('pg')?'الصفحة المطلوب تعديلها: '+v('pg'):'','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):'',window.PHOTO?'صورة شخصية: مرفقة مع الطلب':'','بريد التواصل: '+em,'موبايل التواصل: '+ph,'(بيانات التواصل للاستخدام الداخلي فقط ولا تُنشر على الموقع)'].filter(Boolean).join('\n');return t}
-window.txt=txt;function g(){var t=txt();if(t)document.getElementById('o').textContent=t}
-function c(){var t=document.getElementById('o').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t)}
+window.txt=txt;
 document.getElementById('pg').addEventListener('blur',pglook);
 document.getElementById('pg').addEventListener('input',function(){clearTimeout(_dt);_dt=setTimeout(pglook,700)});
 document.getElementById('t').addEventListener('change',function(){if(this.value==='تسجيل جديد'){PGM=null;pgset('','')}else{pglook()}});
@@ -118,7 +117,7 @@ $('btnSend').onclick=async()=>{
       var pm=document.getElementById('phmsg'); if(pm) pm.textContent=''; }catch(e){}
   }catch(e){
     console.error('send failed', e && (e.code || e.message));
-    document.getElementById('o').textContent = (e.message==='EMAIL_NOT_VERIFIED') ? 'لازم تأكد بريدك الأول.' : (e.message==='NOT_SIGNED_IN' ? 'لازم تسجل دخول الأول.' : 'تعذر إرسال الطلب دلوقتي. تقدر تنسخ النص وتبعته على cinediwan@outlook.com.');
+    document.getElementById('o').textContent = (e.message==='EMAIL_NOT_VERIFIED') ? 'لازم تأكد بريدك الأول.' : (e.message==='NOT_SIGNED_IN' ? 'لازم تسجل دخول الأول.' : 'تعذر إرسال الطلب دلوقتي. بياناتك لسه في الخانات، جرّب «إرسال الطلب» تاني. لو المشكلة فضلت ابعت لنا على cinediwan@outlook.com واكتب اسمك ونوع الطلب.');
   }
   b.disabled=false; b.textContent='إرسال الطلب';
 };
