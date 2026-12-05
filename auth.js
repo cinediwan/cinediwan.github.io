@@ -3,7 +3,7 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import {
   getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification,
-  signOut, onAuthStateChanged, updateProfile
+  signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail
 } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 import {
   getFirestore, doc, setDoc, getDoc, collection, addDoc, query, where, getDocs, updateDoc, writeBatch,
@@ -49,6 +49,7 @@ async function signUp({ name, email, mobile, password }) {
 async function signIn(email, password) { return (await signInWithEmailAndPassword(auth, email, password)).user; }
 async function signOutUser() { return signOut(auth); }
 async function resendVerification() { const u = auth.currentUser; if (u) await sendEmailVerification(u); }
+async function resetPassword(email) { return sendPasswordResetEmail(auth, email); }
 async function reloadUser() { const u = auth.currentUser; if (u) await u.reload(); return auth.currentUser; }
 async function myProfile() { const u = auth.currentUser; if (!u) return null; const s = await getDoc(doc(db, 'users', u.uid)); return s.exists() ? s.data() : null; }
 
@@ -82,6 +83,12 @@ async function pendingRequests() {
   const q = query(collection(db, 'queue'), where('status', '==', 'pending'));
   const s = await getDocs(q); return s.docs.map(d => ({ id: d.id, ...d.data() }));
 }
+async function processedRequests() {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  const q = query(collection(db, 'queue'), where('status', 'in', ['approved', 'rejected']));
+  const s = await getDocs(q); return s.docs.map(d => ({ id: d.id, ...d.data() }));
+}
 async function setRequestStatus(id, status) {
   const u = auth.currentUser;
   if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
@@ -112,8 +119,8 @@ async function refreshBadge() {
   const u = auth.currentUser;
   if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) { paintBadge(0); if (badgeTimer) { clearInterval(badgeTimer); badgeTimer = null; } return; }
   try { paintBadge(await pendingCount()); } catch (e) {}
-  if (!badgeTimer) badgeTimer = setInterval(async () => { try { paintBadge(await pendingCount()); } catch (e) {} }, 120000);
+  if (!badgeTimer) badgeTimer = setInterval(async () => { try { paintBadge(await pendingCount()); } catch (e) {} }, 60000);
 }
 auth.onAuthStateChanged(() => { setTimeout(refreshBadge, 300); });
 
-window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
+window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
