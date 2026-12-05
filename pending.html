@@ -29,17 +29,19 @@ function card(r){
     d.insertBefore(im,d.querySelector('.t')); }
   const ok=document.createElement('button'); ok.className='btn'; ok.textContent='موافقة';
   const no=document.createElement('button'); no.className='btn ghost'; no.textContent='رفض';
-  ok.onclick=async()=>{ try{ await CD.setRequestStatus(r.id,'approved'); load(); }catch(e){ msg('pmsg','تعذر التحديث.','err'); } };
-  no.onclick=async()=>{ try{ await CD.setRequestStatus(r.id,'rejected'); load(); }catch(e){ msg('pmsg','تعذر التحديث.','err'); } };
+  ok.onclick=async()=>{ ok.disabled=true; no.disabled=true; msg('pmsg','جارٍ النشر…');
+    try{ await CD.publishMaker(r); await CD.setRequestStatus(r.id,'approved'); msg('pmsg','تمت الموافقة ونُشرت الصفحة.','ok'); load(1); }
+    catch(e){ msg('pmsg','تعذر نشر الصفحة، والطلب لسه معلق. جرّب تاني.','err'); ok.disabled=false; no.disabled=false; } };
+  no.onclick=async()=>{ try{ await CD.setRequestStatus(r.id,'rejected'); try{ await CD.unpublishMaker(r.id); }catch(e){} load(); }catch(e){ msg('pmsg','تعذر التحديث.','err'); } };
   d.querySelector('.b').appendChild(ok); d.querySelector('.b').appendChild(no);
   return d;
 }
-async function load(){
+async function load(silent){
   try{
     const rs=await CD.pendingRequests();
     const L=$('list'); L.innerHTML='';
-    if(!rs.length){ msg('pmsg','مفيش طلبات معلقة دلوقتي.','ok'); return; }
-    msg('pmsg','عدد الطلبات المعلقة: '+rs.length);
+    if(!rs.length){ if(!silent) msg('pmsg','مفيش طلبات معلقة دلوقتي.','ok'); return; }
+    if(!silent) msg('pmsg','عدد الطلبات المعلقة: '+rs.length);
     rs.sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)).forEach(r=>L.appendChild(card(r)));
   }catch(e){ msg('pmsg', e.message==='NOT_ADMIN'?'الحساب ده مش حساب إدارة.':'تعذر تحميل الطلبات.','err'); }
   loadProcessed();
@@ -57,7 +59,7 @@ async function loadProcessed(){
       var st=document.createElement('span'); st.className='st '+(r.status==='approved'?'ap':'rj'); st.textContent=(r.status==='approved'?'مقبول':'مرفوض');
       var nm=document.createElement('span'); nm.textContent=(r.name||'')+' — '+(r.type||'');
       var b=document.createElement('button'); b.className='btn ghost'; b.style.fontSize='12px'; b.style.padding='4px 10px'; b.textContent='رجوع';
-      b.onclick=async function(){ try{ await CD.setRequestStatus(r.id,'pending'); load(); }catch(e){ msg('pmsg','تعذر التعديل.','err'); } };
+      b.onclick=async function(){ try{ await CD.setRequestStatus(r.id,'pending'); try{ await CD.unpublishMaker(r.id); }catch(e){} load(); }catch(e){ msg('pmsg','تعذر التعديل.','err'); } };
       row.appendChild(nm); row.appendChild(st); row.appendChild(b); box.appendChild(row);
     });
   }catch(e){ box.innerHTML=''; }
