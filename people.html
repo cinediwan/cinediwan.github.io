@@ -14,7 +14,7 @@ var FAM=[
  {k:'prd',t:'الإنتاج',c:'#4a5a7a',s:['إنتاج']},
  {k:'edt',t:'المونتاج',c:'#6b4b7a',s:['مونتاج']},
  {k:'snd',t:'الصوت والموسيقى',c:'#8a5a2b',s:['صوت','موسيقى']},
- {k:'art',t:'الديكور',c:'#9c3f52',s:['ديكور','التتر والجرافيكس','ماكياج','ملابس']},
+   {k:'decor',t:'الديكور',c:'#9c3f52',s:['ديكور']},  {k:'cst',t:'الملابس',c:'#6d4f7a',s:['ملابس']},  {k:'mak',t:'الماكياج',c:'#a05a4a',s:['ماكياج']},  {k:'gfx',t:'الجرافيكس',c:'#4a6b5f',s:['التتر والجرافيكس']},
  {k:'wrt',t:'الكتابة',c:'#3f6b45',s:['كتابة']},
  {k:'arc',t:'أرشيف الرواد',c:'#5b5f66',s:[]},
  {k:'oth',t:'أخرى',c:'#6b7280',s:['أخرى']}];
@@ -42,7 +42,7 @@ function mainRole(p){var rc=p.rc||{},best='',bn=-1;for(var k in rc){if(rc[k]>bn)
 function secOf(p){return tagSec(mainRole(p))||DEPTSEC[p.dept]||'أخرى'}
 </script>
 <script>
-var EXTRA={'1085974':['dir','art']};var QS=new URLSearchParams(location.search);var P=[],A=document.getElementById('app'),F={fam:QS.get('fam')||'',q:QS.get('q')||'',ty:'',sort:'name'};
+var EXTRA={'1085974':['dir','decor']};var QS=new URLSearchParams(location.search);var P=[],A=document.getElementById('app'),F={fam:QS.get('fam')||'',q:QS.get('q')||'',ty:'',sort:'name'};
 fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.SPM=m;return fetch('indexparts.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){P=[].concat.apply([],a.map(function(x){return x.people||[]}));P=P.filter(function(p){return p.id!='1055691'&&p.id!='2233842'});P.forEach(function(p){p._sec=secOf(p);p._f0=SEC2FAM[p._sec]||'oth';p._arc=!!((p.last&&p.last<2010)||p.dy);p._fam=p._arc?'arc':p._f0;p._xf=EXTRA[p.id]||[];p._s=NZ(p.name+' '+(p.tags||[]).join(' ')+' '+p.dept)});draw()}).catch(function(){A.textContent='تعذر تحميل البيانات'});
 function mono(p,fam){var d=E('div','mono'),sp=(window.SPM||{})[p.id];if(sp){d.style.cssText='background:url('+(typeof sp[0]=='string'?sp[0].replace('.jpg',''):(sp[0]+1)+'-ph'+('0'+sp[0]).slice(-2))+'.jpg) no-repeat !important;background-size:800% 500% !important;background-position:'+((sp[1]%8)/7*100)+'% '+(Math.floor(sp[1]/8)/4*100)+'% !important';d.setAttribute('role','img');d.setAttribute('aria-label',CN(p.name));return d}d.style.background=fam.c;d.textContent=(p.name||'؟').trim().charAt(0);return d}
 function card(p,fam){var a=E('a','frow');a.href='person.html?id='+encodeURIComponent(p.id);a.appendChild(mono(p,fam));var tx=E('div','tx');tx.appendChild(E('b',null,CN(p.name)));tx.appendChild(E('small',null,mainRole(p)||p.dept));a.appendChild(tx);var m=E('div','mt');m.appendChild(E('span',null,p.n+' عمل'));if(p.last)m.appendChild(E('span','old','آخر عمل '+p.last));a.appendChild(m);return a}
