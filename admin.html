@@ -54,7 +54,7 @@ function inp(v,ph,dir){var i=E('input');i.value=v||'';if(ph)i.placeholder=ph;if(
 function form(isNew){A.innerHTML='';var p=CUR;
 var bk=E('div','back');var a=E('a',null,'← رجوع');a.href='#';a.onclick=function(ev){ev.preventDefault();home()};bk.appendChild(a);A.appendChild(bk);
 A.appendChild(E('h2',null,isNew?'صانع جديد':p.name));
-var nm=inp(p.name),dp=E('select');['إخراج','كتابة','موسيقى','تصوير','مونتاج','ديكور','مكياج','ملابس','صوت','إنتاج','جرافيكس'].forEach(function(d){var o=E('option',null,d);o.value=d;if(d==p.dept)o.selected=true;dp.appendChild(o)});
+var nm=inp(p.name),dp=E('select');['إخراج','تصوير','إنتاج','مونتاج','صوت','موسيقى','ديكور','ملابس','ماكياج','جرافيكس','كتابة'].forEach(function(d){var o=E('option',null,d);o.value=d;if(d==p.dept)o.selected=true;dp.appendChild(o)});
 var tg=inp((p.tags||[]).join('، ')),it=E('textarea');it.value=p.intro||'';
 [['الاسم',nm],['القسم',dp],['الأدوار (افصل بينها بفاصلة)',tg],['نبذة قصيرة',it]].forEach(function(x){A.appendChild(E('label',null,x[0]));A.appendChild(x[1])});
 A.appendChild(E('h2',null,'البيانات الأساسية'));var ib=E('div');A.appendChild(ib);var infos=[];
