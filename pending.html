@@ -4,7 +4,7 @@
 <h1 style="font-size:22px">الإدارة: الطلبات المعلقة</h1>
 
 <div id="lg" style="display:none"><label>بريد الإدارة</label><input id="ae" type="email" dir="ltr"><label>كلمة السر</label><input id="as" type="password" dir="ltr"><div class="msgbox" id="amsg"></div><button class="btn" id="btnA">دخول</button></div>
-<div id="pn" style="display:none"><div class="msgbox" id="pmsg"></div><div id="list"></div></div>
+<div id="pn" style="display:none"><div class="msgbox" id="pmsg"></div><div id="list"></div><div id="proc"></div></div>
 </div>
 <script type="module">
 import './auth.js';
@@ -17,6 +17,10 @@ function card(r){
    +'<div class="m">'+r.name+' · <span dir="ltr">'+r.email+'</span> · <span dir="ltr">'+r.mobile+'</span>'+(r.pageId?' · معرّف الصفحة: '+r.pageId:'')+'</div>'
    +'<div class="m">'+when+'</div><pre class="t"></pre><div class="b"></div>';
   d.querySelector('.t').textContent=(r.payload&&r.payload.text)||'';
+  var ph=(r.payload&&r.payload.photo)||'';
+  if(ph.indexOf('data:image/')===0){ var im=document.createElement('img'); im.className='ph'; im.src=ph; im.alt='صورة الطلب';
+    im.onclick=function(){ im.className=(im.className==='ph'?'ph big':'ph'); };
+    d.insertBefore(im,d.querySelector('.t')); }
   const ok=document.createElement('button'); ok.className='btn'; ok.textContent='موافقة';
   const no=document.createElement('button'); no.className='btn ghost'; no.textContent='رفض';
   ok.onclick=async()=>{ try{ await CD.setRequestStatus(r.id,'approved'); load(); }catch(e){ msg('pmsg','تعذر التحديث.','err'); } };
@@ -32,11 +36,30 @@ async function load(){
     msg('pmsg','عدد الطلبات المعلقة: '+rs.length);
     rs.sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)).forEach(r=>L.appendChild(card(r)));
   }catch(e){ msg('pmsg', e.message==='NOT_ADMIN'?'الحساب ده مش حساب إدارة.':'تعذر تحميل الطلبات.','err'); }
+  loadProcessed();
+}
+async function loadProcessed(){
+  var box=$('proc'); if(!box) return;
+  try{
+    var rs=await CD.processedRequests();
+    rs.sort(function(a,b){return ((b.reviewedAt&&b.reviewedAt.seconds)||(b.createdAt&&b.createdAt.seconds)||0)-((a.reviewedAt&&a.reviewedAt.seconds)||(a.createdAt&&a.createdAt.seconds)||0)});
+    rs=rs.slice(0,8);
+    if(!rs.length){ box.innerHTML=''; return; }
+    box.innerHTML='<div style="font-size:14px;margin:14px 0 2px">آخر الطلبات المعالجة</div>';
+    rs.forEach(function(r){
+      var row=document.createElement('div'); row.className='proc';
+      var st=document.createElement('span'); st.className='st '+(r.status==='approved'?'ap':'rj'); st.textContent=(r.status==='approved'?'مقبول':'مرفوض');
+      var nm=document.createElement('span'); nm.textContent=(r.name||'')+' — '+(r.type||'');
+      var b=document.createElement('button'); b.className='btn ghost'; b.style.fontSize='12px'; b.style.padding='4px 10px'; b.textContent='رجوع';
+      b.onclick=async function(){ try{ await CD.setRequestStatus(r.id,'pending'); load(); }catch(e){ msg('pmsg','تعذر التعديل.','err'); } };
+      row.appendChild(nm); row.appendChild(st); row.appendChild(b); box.appendChild(row);
+    });
+  }catch(e){ box.innerHTML=''; }
 }
 $('btnA').onclick=async()=>{ try{ await CD.signIn($('ae').value.trim(),$('as').value); }catch(e){ msg('amsg',CD.errAr(e.code),'err'); } };
 CD.auth.onAuthStateChanged((u)=>{ const ok=CD.isAdmin(u); $('lg').style.display=u?'none':''; $('pn').style.display=ok?'':'none'; if(ok){ msg('pmsg','جارٍ تحميل الطلبات…'); load(); } else if(u){ msg('amsg','الحساب ده مش حساب إدارة.','err'); } });
 </script>
-<style>.req{border:1px solid #e2d9c8;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8}.req .h{font-size:14px;margin-bottom:4px}.req .m{opacity:.85}.req pre.t{white-space:pre-wrap;background:#f7f3ea;padding:8px;margin:8px 0;font-family:inherit}.req .b{display:flex;gap:8px}</style>
+<style>.req{border:1px solid #e2d9c8;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8}.req .h{font-size:14px;margin-bottom:4px}.req .m{opacity:.85}.req pre.t{white-space:pre-wrap;background:#f7f3ea;padding:8px;margin:8px 0;font-family:inherit}.req .b{display:flex;gap:8px}.req img.ph{width:96px;height:128px;object-fit:cover;border:1px solid #e2d9c8;display:block;margin:6px 0;cursor:zoom-in}.req img.ph.big{width:auto;max-width:100%;height:auto;cursor:zoom-out}.proc{border-top:1px solid #e2d9c8;margin-top:6px;padding-top:6px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.proc .st{font-weight:600}.proc .st.ap{color:#1f6b3a}.proc .st.rj{color:#b4451f}</style>
 <script type="module">import "./auth.js";
 function menuFor(u){var a=document.querySelector('a[href="add.html"]');if(a)a.style.display=u?"none":"";var d=document.querySelector('a[href="pending.html"]');if(d)d.style.display=CD.isAdmin(u)?"":"none";}
 CD.auth.onAuthStateChanged(menuFor);</script></body></html>
