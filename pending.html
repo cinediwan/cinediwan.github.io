@@ -15,7 +15,9 @@ function card(r){
   const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG'):'';
   d.innerHTML='<div class="h"><b>'+r.type+'</b>'+(r.pageName?' — '+r.pageName:'')+'</div>'
    +'<div class="m">'+r.name+' · <span dir="ltr">'+r.email+'</span> · <span dir="ltr">'+r.mobile+'</span>'+(r.pageId?' · معرّف الصفحة: '+r.pageId:'')+'</div>'
-   +'<div class="m">'+when+'</div><pre class="t"></pre><div class="b"></div>';
+   +'<div class="m">'+when+'</div><div class="ph"></div><pre class="t"></pre><div class="b"></div>';
+  var ph=(r.payload&&r.payload.photo)||'';
+  if(ph.indexOf('data:image/')===0){ var im=document.createElement('img'); im.alt=''; im.className='phimg'; im.src=ph; d.querySelector('.ph').appendChild(im); }
   d.querySelector('.t').textContent=(r.payload&&r.payload.text)||'';
   const ok=document.createElement('button'); ok.className='btn'; ok.textContent='موافقة';
   const no=document.createElement('button'); no.className='btn ghost'; no.textContent='رفض';
@@ -36,5 +38,5 @@ async function load(){
 $('btnA').onclick=async()=>{ try{ await CD.signIn($('ae').value.trim(),$('as').value); }catch(e){ msg('amsg',CD.errAr(e.code),'err'); } };
 CD.auth.onAuthStateChanged((u)=>{ const ok=CD.isAdmin(u); $('lg').style.display=ok?'none':''; $('pn').style.display=ok?'':'none'; if(ok){ load(); } else if(u){ msg('amsg','الحساب ده مش حساب إدارة.','err'); } });
 </script>
-<style>.req{border:1px solid #e2d9c8;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8}.req .h{font-size:14px;margin-bottom:4px}.req .m{opacity:.85}.req pre.t{white-space:pre-wrap;background:#f7f3ea;padding:8px;margin:8px 0;font-family:inherit}.req .b{display:flex;gap:8px}</style>
+<style>.req{border:1px solid #e2d9c8;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8}.req .h{font-size:14px;margin-bottom:4px}.req .m{opacity:.85}.req pre.t{white-space:pre-wrap;background:#f7f3ea;padding:8px;margin:8px 0;font-family:inherit}.req .b{display:flex;gap:8px}.req .phimg{width:96px;height:128px;object-fit:cover;border:1px solid #e2d9c8;background:#fff;display:block;margin:6px 0}</style>
 </body></html>
