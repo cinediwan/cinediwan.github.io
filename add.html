@@ -12,7 +12,7 @@
 <label>سنوات الخبرة</label><input id="y" inputmode="numeric">
 <label>الأعمال (سطر لكل عمل: السنة - العمل - الدور)</label><textarea id="w" rows="6" placeholder="2024 - اسم العمل - مخرج منفذ"></textarea>
 <label>مصدر البيانات</label><select id="s"><option>بيانات من صاحب الصفحة</option><option>من تتر العمل نفسه</option></select>
-<label>رابط (اختياري)</label><input id="l" dir="ltr"><label>رابط صورتك <span style="font-size:11px;opacity:.75">(اختياري — لو عايز صورة شخصية في صفحتك)</span></label><input id="ph" dir="ltr" placeholder="https://"><label>البريد الإلكتروني <span style="font-size:11px;opacity:.75">(من حسابك)</span></label><input id="e1" type="email" dir="ltr" readonly><label>رقم الموبايل <span style="font-size:11px;opacity:.75">(من حسابك)</span></label><input id="p1" type="tel" dir="ltr" readonly placeholder="01xxxxxxxxx">
+<label>رابط (اختياري)</label><input id="l" dir="ltr"><label>صورة شخصية <span style="font-size:11px;opacity:.75">(اختياري — اختار صورة من معرض الموبايل أو من جهازك)</span></label><input id="phf" type="file" accept="image/*"><div id="phprev" style="display:none;margin-top:8px"><img id="phimg" alt="" style="width:96px;height:128px;object-fit:cover;border:1px solid #d9cfbb;background:#fff"></div><div id="phmsg" style="font-size:12px;line-height:1.7;margin-top:4px;opacity:.85"></div><label>البريد الإلكتروني <span style="font-size:11px;opacity:.75">(من حسابك)</span></label><input id="e1" type="email" dir="ltr" readonly><label>رقم الموبايل <span style="font-size:11px;opacity:.75">(من حسابك)</span></label><input id="p1" type="tel" dir="ltr" readonly placeholder="01xxxxxxxxx">
 <button type="button" onclick="g()">إنشاء النص</button><button type="button" onclick="c()">نسخ</button> <button type="button" id="btnSend" style="background:#7a1f2b;color:#fff;border-color:#7a1f2b">إرسال الطلب</button>
 <div class="out" id="o"></div></div></div>
 <script>
@@ -40,7 +40,7 @@ loadIdx().then(function(L){
 }).catch(function(){pgset('err','تعذر التحقق من الصفحة دلوقتي. جرّب تاني أو الصق رابط صفحتك.')})}
 function txt(){var v=function(i){return document.getElementById(i).value.trim()};var o=document.getElementById('o');var em=v('e1'),ph=v('p1');if(!em||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){o.textContent='لازم تكتب بريد إلكتروني صحيح.';return null}if(!ph||ph.replace(/[^0-9]/g,'').length<8){o.textContent='لازم تكتب رقم موبايل صحيح.';return null}if(!v('n1')){o.textContent='لازم تكتب الاسم.';return null}
 if(v('t')!=='تسجيل جديد'){if(!v('pg')){o.textContent='التعديل وإضافة الأعمال للمسجلين فقط: اكتب اسم صفحتك المسجلة أو رابطها.';return null}if(!PGM){o.textContent='لازم نتأكد الأول إن الصفحة مسجلة. اكتب الاسم أو الرابط واستنى علامة ✓.';return null}}
-var t=['طلب إلى Cine Diwan','نوع الطلب: '+v('t'),PGM?'معرّف الصفحة المسجلة: '+PGM.id:'',PGM?'اسم الصفحة المسجلة: '+PGM.name:'',v('pg')?'الصفحة المطلوب تعديلها: '+v('pg'):'','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):'',v('ph')?'رابط الصورة: '+v('ph'):'','بريد التواصل: '+em,'موبايل التواصل: '+ph,'(بيانات التواصل للاستخدام الداخلي فقط ولا تُنشر على الموقع)'].filter(Boolean).join('\n');return t}
+var t=['طلب إلى Cine Diwan','نوع الطلب: '+v('t'),PGM?'معرّف الصفحة المسجلة: '+PGM.id:'',PGM?'اسم الصفحة المسجلة: '+PGM.name:'',v('pg')?'الصفحة المطلوب تعديلها: '+v('pg'):'','الاسم: '+v('n1')+(v('n2')?' ('+v('n2')+')':''),'القسم: '+v('d'),'المهنة: '+v('r'),'الخبرة: '+v('y')+' سنة','الأعمال:',v('w'),'المصدر: '+v('s'),v('l')?'رابط: '+v('l'):'',window.PHOTO?'صورة شخصية: مرفقة مع الطلب':'','بريد التواصل: '+em,'موبايل التواصل: '+ph,'(بيانات التواصل للاستخدام الداخلي فقط ولا تُنشر على الموقع)'].filter(Boolean).join('\n');return t}
 window.txt=txt;function g(){var t=txt();if(t)document.getElementById('o').textContent=t}
 function c(){var t=document.getElementById('o').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t)}
 document.getElementById('pg').addEventListener('blur',pglook);
@@ -62,12 +62,51 @@ CD.auth.onAuthStateChanged(async (u)=>{
   gate('ok');
 });
 $('btnVerify2').onclick=async()=>{ try{ await CD.resendVerification(); alert('بعتنالك رابط تأكيد تاني على بريدك.'); }catch(e){ alert('تعذر الإرسال. جرّب تاني.'); } };
+
+window.PHOTO='';
+(function(){
+  var max=400;
+  function encode(im,q){
+    var w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
+    var s=Math.min(1,max/Math.max(w,h)); w=Math.max(1,Math.round(w*s)); h=Math.max(1,Math.round(h*s));
+    var c=document.createElement('canvas'); c.width=w; c.height=h;
+    var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+    return c.toDataURL('image/jpeg',q);
+  }
+  var f=document.getElementById('phf');
+  if(!f) return;
+  f.addEventListener('change',function(e){
+    var msg=document.getElementById('phmsg'), prev=document.getElementById('phprev');
+    var file=e.target.files&&e.target.files[0];
+    window.PHOTO=''; prev.style.display='none'; msg.textContent='';
+    if(!file) return;
+    if(!/^image\//.test(file.type)){ msg.textContent='الملف ده مش صورة. اختار صورة JPG أو PNG.'; e.target.value=''; return; }
+    msg.textContent='جارٍ تجهيز الصورة…';
+    var fr=new FileReader();
+    fr.onload=function(){
+      var im=new Image();
+      im.onload=function(){
+        var q=0.72, d=encode(im,q), guard=0;
+        while(d.length>150000 && q>0.4 && guard<6){ q-=0.1; guard++; d=encode(im,q); }
+        if(d.length>200000){ msg.textContent='الصورة كبيرة. جرّب صورة أصغر.'; e.target.value=''; return; }
+        window.PHOTO=d;
+        document.getElementById('phimg').src=d;
+        prev.style.display='';
+        msg.textContent='تم اختيار الصورة ('+Math.round(d.length/1024)+' كيلوبايت).';
+      };
+      im.onerror=function(){ msg.textContent='مش قادر أقرا الصورة دي. جرّب صورة تانية.'; e.target.value=''; };
+      im.src=fr.result;
+    };
+    fr.onerror=function(){ msg.textContent='مش قادر أقرا الملف. جرّب تاني.'; };
+    fr.readAsDataURL(file);
+  });
+})();
 $('btnSend').onclick=async()=>{
   const t=document.getElementById('t').value;
   if(t!=='تسجيل جديد' && !window.PGM){ document.getElementById('o').textContent='لازم نتأكد الأول إن الصفحة مسجلة. اكتب الاسم أو الرابط واستنى علامة ✓.'; return; }
   const txt=window.txt?window.txt():null;
   if(!txt){ return; }
-  const payload={ dept:document.getElementById('d').value, role:document.getElementById('r').value, years:document.getElementById('y').value, works:document.getElementById('w').value, source:document.getElementById('s').value, link:document.getElementById('l').value, photo:document.getElementById('ph').value, en:document.getElementById('n2').value, text:txt };
+  const payload={ dept:document.getElementById('d').value, role:document.getElementById('r').value, years:document.getElementById('y').value, works:document.getElementById('w').value, source:document.getElementById('s').value, link:document.getElementById('l').value, photo:window.PHOTO||'', en:document.getElementById('n2').value, text:txt };
   const b=$('btnSend'); b.disabled=true; b.textContent='جارٍ الإرسال…';
   try{
     await CD.submitRequest({type:t, pageId:window.PGM?window.PGM.id:'', pageName:window.PGM?window.PGM.name:'', payload});
