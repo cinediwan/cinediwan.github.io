@@ -18,7 +18,7 @@ const CFG = {
   messagingSenderId: '445248599608',
   appId: '1:445248599608:web:ab36076496972c154458cd'
 };
-const ADMIN_UIDS = []; // the owner's uid goes here once he registers
+const ADMIN_UIDS = ['vwb0hXmP86NNiL0dzzzxoeiNQyC3']; // the owner's account
 
 const app = initializeApp(CFG);
 const auth = getAuth(app);
