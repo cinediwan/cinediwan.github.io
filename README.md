@@ -1,1 +1,1 @@
-Screen Index
+Cine Diwan
