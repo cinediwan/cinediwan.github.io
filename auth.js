@@ -6,7 +6,7 @@ import {
   signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail
 } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 import {
-  getFirestore, doc, setDoc, getDoc, collection, addDoc, query, where, getDocs, updateDoc, writeBatch,
+  getFirestore, doc, setDoc, getDoc, deleteDoc, collection, addDoc, query, where, getDocs, updateDoc, writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
@@ -83,6 +83,46 @@ async function pendingRequests() {
   const q = query(collection(db, 'queue'), where('status', '==', 'pending'));
   const s = await getDocs(q); return s.docs.map(d => ({ id: d.id, ...d.data() }));
 }
+function makeThumb(src) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = 96; c.height = 128;
+        const x = c.getContext('2d');
+        const sc = Math.max(96 / im.width, 128 / im.height);
+        const w = im.width * sc, h = im.height * sc;
+        x.drawImage(im, (96 - w) / 2, (128 - h) / 2, w, h);
+        res(c.toDataURL('image/jpeg', 0.72));
+      } catch (e) { res(''); }
+    };
+    im.onerror = () => res('');
+    im.src = src;
+  });
+}
+async function publishMaker(r) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  const pl = r.payload || {};
+  const ph = (pl.photo && String(pl.photo).indexOf('data:image/') === 0) ? pl.photo : '';
+  const thumb = ph ? await makeThumb(ph) : '';
+  const clean = {
+    name: String(r.name || ''), en: String(pl.en || ''), dept: String(pl.dept || ''),
+    role: String(pl.role || ''), years: String(pl.years || ''), works: String(pl.works || ''),
+    link: String(pl.link || ''), source: String(pl.source || ''), type: String(r.type || ''),
+    pageId: String(r.pageId || ''), pageName: String(r.pageName || ''), reqId: String(r.id || ''),
+    thumb: thumb, publishedAt: serverTimestamp()
+  };
+  await setDoc(doc(db, 'makers', r.id), clean);
+  if (ph) await setDoc(doc(db, 'makerPhotos', r.id), { photo: ph, at: serverTimestamp() });
+  return r.id;
+}
+async function unpublishMaker(id) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  try { await deleteDoc(doc(db, 'makers', id)); } catch (e) {}
+  try { await deleteDoc(doc(db, 'makerPhotos', id)); } catch (e) {}
+}
 async function processedRequests() {
   const u = auth.currentUser;
   if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
@@ -123,4 +163,4 @@ async function refreshBadge() {
 }
 auth.onAuthStateChanged(() => { setTimeout(refreshBadge, 300); });
 
-window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
+window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
