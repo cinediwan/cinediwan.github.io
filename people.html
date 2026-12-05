@@ -70,7 +70,7 @@ var QIN=E('input');QIN.type='search';QIN.placeholder='ابحث بالاسم أو
  var so=E('select');[['name','الاسم (أ-ي)'],['n','الأكثر أعمالًا'],['recent','الأحدث أعمالًا']].forEach(function(o){var op=E('option',null,o[1]);op.value=o[0];if(F.sort==o[0])op.selected=true;so.appendChild(op)});so.onchange=function(){F.sort=so.value;draw()};bar.appendChild(so);
  A.appendChild(bar);
  var searching=F.q||F.ty;
- if(searching){var r=P.filter(matches);var box=E('div','famsec');box.appendChild(E('h2',null,'نتائج البحث ('+r.length+')'));var g=E('div','fgrid');sortL(r).slice(0,240).forEach(function(p){g.appendChild(card(p,FAM.filter(function(f){return f.k==p._fam})[0]||FAM[0]))});box.appendChild(g);A.appendChild(box);return}
+ if(searching){var r=P.filter(matches);if(F.fam)r=r.filter(function(p){return p._fam==F.fam});var box=E('div','famsec');box.appendChild(E('h2',null,'نتائج البحث ('+r.length+')'));var g=E('div','fgrid');sortL(r).slice(0,240).forEach(function(p){g.appendChild(card(p,FAM.filter(function(f){return f.k==p._fam})[0]||FAM[0]))});box.appendChild(g);A.appendChild(box);return}
  var fams=F.fam?FAM.filter(function(f){return f.k==F.fam}):FAM;
  fams.forEach(function(f){var list=P.filter(function(p){return p._fam==f.k});if(!list.length)return;
   var sec=E('div','famsec');var h=E('div','fh');var hh=E('h2',null,f.t);hh.style.borderColor=f.c;h.appendChild(hh);h.appendChild(E('span','fc',list.length+' صانع'));sec.appendChild(h);
