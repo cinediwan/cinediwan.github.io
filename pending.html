@@ -10,12 +10,18 @@
 import './auth.js';
 const $=(i)=>document.getElementById(i);
 const msg=(i,t,k)=>{const e=$(i);e.className='msgbox'+(k?' '+k:'');e.textContent=t||''};
+const esc=(v)=>String(v==null?'':v).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(r){
   const d=document.createElement('div'); d.className='req';
   const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG'):'';
-  d.innerHTML='<div class="h"><b>'+r.type+'</b>'+(r.pageName?' — '+r.pageName:'')+'</div>'
-   +'<div class="m">'+r.name+' · <span dir="ltr">'+r.email+'</span> · <span dir="ltr">'+r.mobile+'</span>'+(r.pageId?' · معرّف الصفحة: '+r.pageId:'')+'</div>'
-   +'<div class="m">'+when+'</div><pre class="t"></pre><div class="b"></div>';
+  var parts=[];
+  if(r.name) parts.push(esc(r.name));
+  if(r.email) parts.push('<span dir="ltr">'+esc(r.email)+'</span>');
+  if(r.mobile) parts.push('<span dir="ltr">'+esc(r.mobile)+'</span>');
+  if(r.pageId) parts.push('معرّف الصفحة: '+esc(r.pageId));
+  d.innerHTML='<div class="h"><b>'+esc(r.type||'')+'</b>'+(r.pageName?' — '+esc(r.pageName):'')+'</div>'
+   +'<div class="m">'+(parts.length?parts.join(' · '):'—')+'</div>'
+   +'<div class="m">'+esc(when)+'</div><pre class="t"></pre><div class="b"></div>';
   d.querySelector('.t').textContent=(r.payload&&r.payload.text)||'';
   var ph=(r.payload&&r.payload.photo)||'';
   if(ph.indexOf('data:image/')===0){ var im=document.createElement('img'); im.className='ph'; im.src=ph; im.alt='صورة الطلب';
