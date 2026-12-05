@@ -100,7 +100,7 @@ CD.auth.onAuthStateChanged(async (u) => {
   $('paneReg').style.display = 'none'; $('paneLog').style.display = 'none'; $('paneMe').style.display = '';
   $('tabReg').style.display = 'none'; $('tabLog').style.display = 'none';
   const prof = await CD.myProfile();
-  $('meInfo').innerHTML = '<div><b>' + (u.displayName || (prof && prof.name) || '') + '</b></div><div dir="ltr" style="font-size:13px;opacity:.85">' + (u.email || '') + '</div><div style="font-size:13px;margin-top:6px">' + (u.emailVerified ? '✓ البريد متأكد' : '✗ البريد لسه مش متأكد') + '</div>';
+  $('meInfo').style.display = 'none';
   $('btnVerify').style.display = u.emailVerified ? 'none' : '';
   $('meNext').innerHTML = u.emailVerified
     ? 'تقدر دلوقتي تروح صفحة <a href="add.html">سجّل أو عدّل</a> وتعمل طلب تعديل أو إضافة أعمال.'
