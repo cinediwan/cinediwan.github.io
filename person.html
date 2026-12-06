@@ -49,9 +49,9 @@ function renderMaker(A,id){
     });
   }).catch(function(){A.appendChild(E('div','empty','لم يتم العثور على الصفحة'))});
 }
-fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.SPM=m;return fetch('indexparts.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var e=R.people.filter(function(x){return x.id==Q('id')})[0];return e?fetch(e.s,{cache:'no-store'}).then(function(r){return r.json()}):{people:[]}}).then(function(R){var P=R.people,A=document.getElementById('app');
+fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.SPM=m;return fetch('indexparts.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var e=R.people.filter(function(x){return x.id==Q('id')})[0];window.__CO=!!(e&&e.co);return e?fetch(e.s,{cache:'no-store'}).then(function(r){return r.json()}):{people:[]}}).then(function(R){var P=R.people,A=document.getElementById('app');
 
-var id=Q('id'),p=P.filter(function(x){return x.id==id})[0];
+var id=Q('id'),p=P.filter(function(x){return x.id==id})[0];if(window.__CO&&p)p.co=1;
 if(!p){renderMaker(A,id);return}
 document.title=CN(p.name)+' | Cine Diwan';
 var bk=E('div','back');var a=E('a',null,'← كل الصنّاع');a.href='people.html';bk.appendChild(a);A.appendChild(bk);
