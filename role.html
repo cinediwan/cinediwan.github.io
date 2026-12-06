@@ -9,7 +9,8 @@ function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)
 function Q(k){return new URLSearchParams(location.search).get(k)}
 fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){return {people:[].concat.apply([],a.map(function(x){return x.people||[]}))}}).then(function(R){var P=R.people.filter(function(p){return p.id!='1055691'&&p.id!='2233842'}),A=document.getElementById('app');
 
-var r=Q('r');document.title=r+' | Cine Diwan';
+function setDesc(t){var d=document.querySelector('meta[name=description]');if(!d){d=document.createElement('meta');d.name='description';document.head.appendChild(d)}d.content=t}
+var r=Q('r');document.title=r+' | Cine Diwan';setDesc(r+' — كل صنّاع هذا الدور في دليل صنّاع السينما والدراما المصرية على Cine Diwan.');
 var bk=E('div','back');var a=E('a',null,'← كل الصنّاع');a.href='people.html';bk.appendChild(a);A.appendChild(bk);
 function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s+/,'').replace(/^\u0627\u0644(?=\S)/,'').replace(/^\u0627\u0644\s+/,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');return /^[\u0600-\u06FF]/.test(s)?s:'\uFFFF'+s}
 function byA(l){l.forEach(function(p){if(!p._k)p._k=AK(p.name)});return l.slice().sort(function(a,b){return a._k.localeCompare(b._k,'ar')||(b.n-a.n)})}
