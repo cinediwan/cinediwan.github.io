@@ -64,7 +64,7 @@ body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic'
 .side{background:transparent!important;border:0!important;border-top:3px solid var(--ink)!important;border-radius:0}
 .main th{background:var(--ink)!important;color:var(--paper)!important}
 .main td{border-bottom:1px solid var(--rule)}
-.tags a{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:0!important}
+.tags a{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink);border-radius:0!important;margin-left:10px!important}
 .pill.off{background:transparent;color:var(--mute);border:1px solid var(--rule)}
 .chips button{border-radius:0!important;border:1px solid var(--ink);background:transparent;color:var(--ink)}
 .chips button.on,.tf button.on{background:var(--ink)!important;color:var(--paper)!important}
