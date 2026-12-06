@@ -8,7 +8,7 @@ function CN(n){return CNV(n).c}
 <script>
 var SV='<svg viewBox="0 0 100 100" width="62%" height="62%" aria-label="صورة شخصية" role="img"><circle cx="50" cy="36" r="19" fill="#8aa1b6"/><path d="M12 100c0-22 17-38 38-38s38 16 38 38z" fill="#8aa1b6"/></svg>';
 function NAT(v){var M={'مصر':'مصري','الولايات المتحدة':'أمريكي','سوريا':'سوري','لبنان':'لبناني','فلسطين':'فلسطيني','دولة فلسطين':'فلسطيني','إيطاليا':'إيطالي','كندا':'كندي'},D=['المملكة المصرية','الجمهورية العربية المتحدة','جمهورية مصر','الدولة العثمانية','الخديوية المصرية','السلطنة المصرية'],o=[];String(v).split('،').forEach(function(x){x=x.trim();if(!x||D.indexOf(x)>-1)return;x=M[x]||x;if(o.indexOf(x)<0)o.push(x)});return o.length?o.join('، '):v}
-function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=typeof h=='string'?h.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'):h;return e}
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=typeof h=='string'?h.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim():h;return e}
 function Q(k){return new URLSearchParams(location.search).get(k)}
 var FSKEY='AIzaSyCa9dZB5QAqeJZFuztyw3broFa7OGmDlZQ';
 function arYear(t){var m=String(t||'').match(/(1[89]\d\d|20\d\d)/);return m?parseInt(m[1],10):0}
