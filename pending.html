@@ -18,7 +18,6 @@ function card(r){
   var parts=[];
   if(r.name) parts.push(esc(r.name));
   if(r.email) parts.push('<span dir="ltr">'+esc(r.email)+'</span>');
-  if(r.mobile) parts.push('<span dir="ltr">'+esc(r.mobile)+'</span>');
   if(r.pageId) parts.push('معرّف الصفحة: '+esc(r.pageId));
   d.innerHTML='<div class="h"><b>'+esc(r.type||'')+'</b>'+(r.pageName?' — '+esc(r.pageName):'')+'</div>'
    +'<div class="m">'+(parts.length?parts.join(' · '):'—')+'</div>'
