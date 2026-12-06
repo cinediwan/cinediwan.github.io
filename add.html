@@ -117,7 +117,7 @@ $('btnSend').onclick=async()=>{
       var pm=document.getElementById('phmsg'); if(pm) pm.textContent=''; }catch(e){}
   }catch(e){
     console.error('send failed', e && (e.code || e.message));
-    document.getElementById('o').textContent = (e.message==='EMAIL_NOT_VERIFIED') ? 'لازم تأكد بريدك الأول.' : (e.message==='DUPLICATE_PENDING' ? 'عندك طلب قيد المراجعة بالفعل. استنى لما نراجعه وهنرد عليك على بريدك.' : (e.message==='NOT_SIGNED_IN' ? 'لازم تسجل دخول الأول.' : 'تعذر إرسال الطلب دلوقتي. بياناتك لسه في الخانات، جرّب «إرسال الطلب» تاني. لو المشكلة فضلت ابعت لنا على cinediwan@outlook.com واكتب اسمك ونوع الطلب.');
+    document.getElementById('o').textContent = (e.message==='EMAIL_NOT_VERIFIED') ? 'لازم تأكد بريدك الأول.' : (e.message==='DUPLICATE_PENDING' ? 'عندك طلب قيد المراجعة بالفعل. استنى لما نراجعه وهنرد عليك على بريدك.' : (e.message==='NOT_SIGNED_IN' ? 'لازم تسجل دخول الأول.' : 'تعذر إرسال الطلب دلوقتي. بياناتك لسه في الخانات، جرّب «إرسال الطلب» تاني. لو المشكلة فضلت ابعت لنا على cinediwan@outlook.com واكتب اسمك ونوع الطلب.'));
   }
   b.disabled=false; b.textContent='إرسال الطلب';
 };
