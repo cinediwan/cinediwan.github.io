@@ -1,4 +1,4 @@
-# Screen Index - internal handoff (not part of the site)
+# Cine Diwan - internal handoff (not part of the site)
 
 Updated: 4 Dec 2026, 13:15 EET
 
@@ -102,5 +102,5 @@ Updated: 4 Dec 2026, 13:15 EET
 - Wordmark settled and published. Reda rejected two earlier rounds (three treatments, then eight options) as "no creativity". He picked option 1 (Bodoni Moda 700 SCREEN over letterspaced Italiana INDEX, maroon corner brackets, two short rules), then asked for it inside a light hollow film strip with the corner brackets dropped, then for the whole strip tilted -2.4 degrees with the lettering level inside (like the option 3 stamp).
 - What is live now on all six pages (index, people, person, role, add, admin): an inline SVG, class "mk", viewBox "-9 -6 250 96", one group rotated -2.4 degrees holding the strip (thin maroon outline 1.2 + seven outlined perforations top and bottom) and the lettering group at translate(16,12). No fill, ivory/ink/maroon only. Header CSS per page: index 66px desktop / 58px mobile, the other pages 52px / 46px. The logo div keeps its original attributes (dir="ltr" on the inner pages is what keeps the mark on the left).
 - Fonts: every page now loads Bodoni Moda 700 and Italiana from Google Fonts (added to the existing Playfair link, or to the Amiri/Plex link on role, add and admin). The mark breaks if that link is dropped.
-- The old plain "Screen Index" text in the header is gone from all six files. Page <title> tags still say "Screen Index" for search, unchanged.
+- Page <title> tags carry the current name only.
 - Commits: one per file, each "… header: film-strip wordmark" (index: "Home header: …").
