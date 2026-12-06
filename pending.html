@@ -92,13 +92,20 @@ async function preview(x,box){
     var rs=await CD.adminAccountPreview(x.uid);
     var pub=rs.filter(function(r){return r.published}).length;
     var w=document.createElement('div');w.style.marginTop='8px';
-    var t=document.createElement('div');t.textContent='هيتمسح: '+rs.length+' طلب، '+pub+' صفحة منشورة (مع الصورة)، وبيانات الحساب. وبعدها الحساب يتوقف.';w.appendChild(t);
+    var t=document.createElement('div');t.style.cssText='font-size:13px;line-height:1.9';
+    t.innerHTML='<div>• الحساب هيتقفل: مش هيقدر يدخل ولا يبعت طلبات تانية.</div><div>• الطلبات هتتمسح ('+rs.length+' طلب).</div>';
+    w.appendChild(t);
+    var lab=document.createElement('label');lab.style.cssText='display:block;margin:8px 0;font-size:13px';
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.id='kpg';
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(' الصفحة المنشورة وصورتها تتشال كمان ('+pub+' صفحة) — شيل العلامة لو عايز تسيب صفحته على الدليل'));
+    w.appendChild(lab);
     var i=document.createElement('input');i.type='text';i.placeholder='اكتب «حذف» للتأكيد';i.style.cssText='padding:6px;margin:6px 0';w.appendChild(i);
     var c=document.createElement('button');c.className='btn';c.textContent='تأكيد الحذف';
     c.onclick=async function(){
       if(i.value.trim()!=='حذف'){am('اكتب كلمة «حذف» للتأكيد.','err');return;}
       c.disabled=true;
-      try{var n=await CD.adminDeleteAccount(x.uid);am('اتحذف الحساب. اتمسح '+n+' طلب. الحساب موقوف.','ok');search();}
+      try{var kp=document.getElementById('kpg');var n=await CD.adminDeleteAccount(x.uid,{keepPage:!!(kp&&!kp.checked)});am('اتحذف الحساب. اتمسح '+n+' طلب. الحساب موقوف.','ok');search();}
       catch(e){am(e.message==='PROTECTED'?'الحساب ده محمي.':'تعذر الحذف.','err');c.disabled=false;}
     };
     w.appendChild(c);box.appendChild(w);
@@ -109,3 +116,4 @@ q('aqb').onclick=search;
 <script type="module">import "./auth.js";
 function menuFor(u){var a=document.querySelector('a[href="add.html"]');if(a)a.style.display=u?"none":"";var d=document.querySelector('a[href="pending.html"]');if(d)d.style.display=CD.isAdmin(u)?"":"none";}
 CD.auth.onAuthStateChanged(menuFor);</script></body></html>
+
