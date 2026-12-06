@@ -6,7 +6,7 @@ function CNV(n){n=(n||'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/
 function CN(n){return CNV(n).c}
 </script>
 <script>
-function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=typeof h=='string'?h.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'):h;return e}
 function NZ(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
 var FAM=[
  {k:'dir',t:'الإخراج',c:'#2c4a63',s:['إخراج']},
