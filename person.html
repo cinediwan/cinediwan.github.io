@@ -22,7 +22,7 @@ function drawMaker(A,m,photo){
   if(photo){var im=new Image();im.src=photo;im.alt=m.name||'';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';ph.appendChild(im)}else ph.innerHTML=SV;
   h.appendChild(ph);
   var t=E('div');t.appendChild(E('h1',null,m.name||''));if(m.en)t.appendChild(E('div','sub',m.en));
-  var tg=E('div','tags');[m.dept,m.role].filter(Boolean).forEach(function(x){var l=E('a',null,x);l.href='people.html?q='+encodeURIComponent(x);tg.appendChild(l)});t.appendChild(tg);
+  var tg=E('div','tags');(m.co?['شركة '+(m.dept||'إنتاج')]:[m.dept,m.role]).filter(Boolean).forEach(function(x){var l=E('a',null,x);l.href='people.html?q='+encodeURIComponent(x);tg.appendChild(l)});t.appendChild(tg);
   h.appendChild(t);A.appendChild(h);
   var g=E('div','grid'),mn=E('div','main');
   var lines=String(m.works||'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
