@@ -4,7 +4,8 @@
 <h1 style="font-size:22px">الإدارة: الطلبات المعلقة</h1>
 
 <div id="lg" style="display:none"><label>بريد الإدارة</label><input id="ae" type="email" dir="ltr"><label>كلمة السر</label><input id="as" type="password" dir="ltr"><div class="msgbox" id="amsg"></div><button class="btn" id="btnA">دخول</button></div>
-<div id="pn" style="display:none"><div class="msgbox" id="pmsg"></div><div id="list"></div><div id="proc"></div></div>
+<div id="pn" style="display:none"><div class="msgbox" id="pmsg"></div><div id="list"></div><div id="proc"></div>
+<div id="acct" style="margin-top:28px;border-top:1px solid #c9bfa8;padding-top:16px"><h2 style="font-size:18px">حذف حساب صانع</h2><p style="font-size:13px">يتشال الصانع من الموقع ويتوقف حسابه: بتتمسح طلباته وصفحته المنشورة وصورته، وما يقدرش يدخل أو يبعت تاني. تسجيل الدخول نفسه مش بيتمسح من Firebase، وبيتشال من لوحة Firebase.</p><input id="aq" type="text" placeholder="اسم الصانع أو بريده" style="width:100%;padding:8px;margin:6px 0"><button class="btn" id="aqb">بحث</button><div class="msgbox" id="aqm"></div><div id="aqr"></div></div></div>
 </div>
 <script type="module">
 import './auth.js';
@@ -68,6 +69,43 @@ $('btnA').onclick=async()=>{ try{ await CD.signIn($('ae').value.trim(),$('as').v
 CD.auth.onAuthStateChanged((u)=>{ const ok=CD.isAdmin(u); $('lg').style.display=u?'none':''; $('pn').style.display=ok?'':'none'; if(ok){ msg('pmsg','جارٍ تحميل الطلبات…'); load(); } else if(u){ msg('amsg','الحساب ده مش حساب إدارة.','err'); } });
 </script>
 <style>.req{border:1px solid #e2d9c8;background:#fff;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.8}.req .h{font-size:14px;margin-bottom:4px}.req .m{opacity:.85}.req pre.t{white-space:pre-wrap;background:#f7f3ea;padding:8px;margin:8px 0;font-family:inherit}.req .b{display:flex;gap:8px}.req img.ph{width:96px;height:128px;object-fit:cover;border:1px solid #e2d9c8;display:block;margin:6px 0;cursor:zoom-in}.req img.ph.big{width:auto;max-width:100%;height:auto;cursor:zoom-out}.proc{border-top:1px solid #e2d9c8;margin-top:6px;padding-top:6px;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.proc .st{font-weight:600}.proc .st.ap{color:#1f6b3a}.proc .st.rj{color:#b4451f}</style>
+<script type="module">
+var q=function(i){return document.getElementById(i)};
+function am(m,c){var e=q('aqm');e.textContent=m;e.className='msgbox '+(c||'');}
+async function search(){
+  var r=q('aqr');r.textContent='';am('');
+  try{
+    var xs=await CD.adminFindAccounts(q('aq').value);
+    if(!xs.length){am('مفيش حسابات مطابقة.');return;}
+    xs.forEach(function(x){
+      var d=document.createElement('div');d.style.cssText='border:1px solid #c9bfa8;padding:10px;margin:8px 0';
+      var n=document.createElement('div');n.textContent=x.name+' — '+x.email+(x.blocked?' — موقوف':'');d.appendChild(n);
+      if(x.protectedAcct){var p=document.createElement('div');p.textContent='حساب الإدارة: محمي ولا يتحذف.';d.appendChild(p);}
+      else if(x.blocked){var u=document.createElement('button');u.className='btn ghost';u.textContent='رفع الإيقاف';u.onclick=async function(){try{await CD.adminUnblock(x.uid);am('اترفع الإيقاف.','ok');search();}catch(e){am('تعذر رفع الإيقاف.','err');}};d.appendChild(u);}
+      else{var b=document.createElement('button');b.className='btn';b.textContent='حذف الحساب';b.onclick=function(){preview(x,d);};d.appendChild(b);}
+      r.appendChild(d);
+    });
+  }catch(e){am(e.message==='NOT_ADMIN'?'الحساب ده مش حساب إدارة.':'تعذر البحث.','err');}
+}
+async function preview(x,box){
+  try{
+    var rs=await CD.adminAccountPreview(x.uid);
+    var pub=rs.filter(function(r){return r.published}).length;
+    var w=document.createElement('div');w.style.marginTop='8px';
+    var t=document.createElement('div');t.textContent='هيتمسح: '+rs.length+' طلب، '+pub+' صفحة منشورة (مع الصورة)، وبيانات الحساب. وبعدها الحساب يتوقف.';w.appendChild(t);
+    var i=document.createElement('input');i.type='text';i.placeholder='اكتب «حذف» للتأكيد';i.style.cssText='padding:6px;margin:6px 0';w.appendChild(i);
+    var c=document.createElement('button');c.className='btn';c.textContent='تأكيد الحذف';
+    c.onclick=async function(){
+      if(i.value.trim()!=='حذف'){am('اكتب كلمة «حذف» للتأكيد.','err');return;}
+      c.disabled=true;
+      try{var n=await CD.adminDeleteAccount(x.uid);am('اتحذف الحساب. اتمسح '+n+' طلب. الحساب موقوف.','ok');search();}
+      catch(e){am(e.message==='PROTECTED'?'الحساب ده محمي.':'تعذر الحذف.','err');c.disabled=false;}
+    };
+    w.appendChild(c);box.appendChild(w);
+  }catch(e){am('تعذر تحميل التفاصيل.','err');}
+}
+q('aqb').onclick=search;
+</script>
 <script type="module">import "./auth.js";
 function menuFor(u){var a=document.querySelector('a[href="add.html"]');if(a)a.style.display=u?"none":"";var d=document.querySelector('a[href="pending.html"]');if(d)d.style.display=CD.isAdmin(u)?"":"none";}
 CD.auth.onAuthStateChanged(menuFor);</script></body></html>
