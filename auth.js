@@ -44,7 +44,7 @@ async function signUp({ name, email, password }) {
   await setDoc(doc(db, 'users', cred.user.uid), {
     name, email, mobile: '', createdAt: serverTimestamp(), emailVerified: false
   });
-  await sendEmailVerification(cred.user);
+  sendEmailVerification(cred.user).catch(function(){});
   return cred.user;
 }
 async function isBlocked(u) { try { return (await getDoc(doc(db, 'blocked', u.uid))).exists(); } catch (e) { return false; } }
