@@ -65,7 +65,7 @@ async function submitRequest({ type, pageId, pageName, payload }) {
   if (!u.emailVerified) throw new Error('EMAIL_NOT_VERIFIED');
   await u.getIdToken(true); // refresh so the token carries email_verified
   const prof = await myProfile();
-  const id = doc(collection(db, 'requests')).id;
+  const dup=await getDocs(query(collection(db,'requests'),where('userId','==',u.uid),where('status','==','pending')));if(!dup.empty)throw new Error('DUPLICATE_PENDING');const id = doc(collection(db, 'requests')).id;
   const data = {
     userId: u.uid, email: u.email, name: (prof && prof.name) || u.displayName || '',
     mobile: (prof && prof.mobile) || '', type, pageId: pageId || '', pageName: pageName || '',
