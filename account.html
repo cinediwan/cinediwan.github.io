@@ -73,7 +73,7 @@ $('btnLog').onclick = async () => {
   if (!validEmail(email)) return setMsg('lmsg', 'اكتب بريد إلكتروني صحيح.', 'err');
   if (!pass) return setMsg('lmsg', 'اكتب كلمة السر.', 'err');
   $('btnLog').disabled = true; setMsg('lmsg', 'جارٍ الدخول…');
-  try { await CD.signIn(email, pass); }
+  try { await CD.signIn(email, pass); setMsg('lmsg', '', 'ok'); }
   catch (e) { setMsg('lmsg', CD.errAr(e.code), 'err'); }
   $('btnLog').disabled = false;
 };
