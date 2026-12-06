@@ -6,18 +6,18 @@
 <div class="tabs" role="tablist"><button type="button" id="tabReg" class="tab on" role="tab" aria-selected="true">تسجيل حساب جديد</button><button type="button" id="tabLog" class="tab" role="tab" aria-selected="false">دخول</button></div>
 
 <div id="paneReg">
-<label>الاسم بالعربية <span style="color:#b4451f">*</span></label><input id="rn" autocomplete="name">
-<label>البريد الإلكتروني <span style="color:#b4451f">*</span></label><input id="re" type="email" dir="ltr" autocomplete="email">
-<label>رقم الموبايل <span style="color:#b4451f">*</span></label><input id="rp" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
-<label>كلمة السر <span style="color:#b4451f">*</span> <span style="font-size:11px;opacity:.75">(8 حروف على الأقل)</span></label><input id="rs" type="password" dir="ltr" autocomplete="new-password">
-<label>تأكيد كلمة السر <span style="color:#b4451f">*</span></label><input id="rs2" type="password" dir="ltr" autocomplete="new-password">
+<label for="rn">الاسم بالعربية <span style="color:#b4451f">*</span></label><input id="rn" autocomplete="name">
+<label for="re">البريد الإلكتروني <span style="color:#b4451f">*</span></label><input id="re" type="email" dir="ltr" autocomplete="email">
+<label for="rp">رقم الموبايل <span style="color:#b4451f">*</span></label><input id="rp" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
+<label for="rs">كلمة السر <span style="color:#b4451f">*</span> <span style="font-size:11px;opacity:.75">(8 حروف على الأقل)</span></label><input id="rs" type="password" dir="ltr" autocomplete="new-password">
+<label for="rs2">تأكيد كلمة السر <span style="color:#b4451f">*</span></label><input id="rs2" type="password" dir="ltr" autocomplete="new-password">
 <div class="msgbox" id="rmsg" role="status" aria-live="polite"></div>
 <button type="button" class="btn" id="btnReg">إنشاء الحساب</button>
 </div>
 
 <div id="paneLog" style="display:none">
-<label>البريد الإلكتروني</label><input id="le" type="email" dir="ltr" autocomplete="email">
-<label>كلمة السر</label><input id="ls" type="password" dir="ltr" autocomplete="current-password">
+<label for="le">البريد الإلكتروني</label><input id="le" type="email" dir="ltr" autocomplete="email">
+<label for="ls">كلمة السر</label><input id="ls" type="password" dir="ltr" autocomplete="current-password">
 <div class="msgbox" id="lmsg" role="status" aria-live="polite"></div>
 <button type="button" class="btn" id="btnLog">دخول</button>
 <div style="margin-top:10px"><button type="button" id="btnForgot" style="background:none;border:0;color:#7a1f2b;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0">نسيت كلمة السر؟</button></div>
