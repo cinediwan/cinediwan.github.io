@@ -42,7 +42,7 @@ async function signUp({ name, email, password }) {
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   await updateProfile(cred.user, { displayName: name });
   await setDoc(doc(db, 'users', cred.user.uid), {
-    name, email, createdAt: serverTimestamp(), emailVerified: false
+    name, email, mobile: '', createdAt: serverTimestamp(), emailVerified: false
   });
   await sendEmailVerification(cred.user);
   return cred.user;
