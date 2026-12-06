@@ -8,7 +8,6 @@
 <div id="paneReg">
 <label for="rn">الاسم بالعربية <span style="color:#b4451f">*</span></label><input id="rn" autocomplete="name">
 <label for="re">البريد الإلكتروني <span style="color:#b4451f">*</span></label><input id="re" type="email" dir="ltr" autocomplete="email">
-<label for="rp">رقم الموبايل <span style="color:#b4451f">*</span></label><input id="rp" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel">
 <label for="rs">كلمة السر <span style="color:#b4451f">*</span> <span style="font-size:11px;opacity:.75">(8 حروف على الأقل)</span></label><input id="rs" type="password" dir="ltr" autocomplete="new-password">
 <label for="rs2">تأكيد كلمة السر <span style="color:#b4451f">*</span></label><input id="rs2" type="password" dir="ltr" autocomplete="new-password">
 <div class="msgbox" id="rmsg" role="status" aria-live="polite"></div>
@@ -50,19 +49,17 @@ $('tabReg').onclick = () => showTab('reg');
 $('tabLog').onclick = () => showTab('log');
 
 function validEmail(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); }
-function validMobile(v) { return (v || '').replace(/[^0-9]/g, '').length >= 8; }
 
 $('btnReg').onclick = async () => {
-  const name = $('rn').value.trim(), email = $('re').value.trim(), mobile = $('rp').value.trim();
+  const name = $('rn').value.trim(), email = $('re').value.trim();
   const p1 = $('rs').value, p2 = $('rs2').value;
   if (!name) return setMsg('rmsg', 'اكتب اسمك.', 'err');
   if (!validEmail(email)) return setMsg('rmsg', 'اكتب بريد إلكتروني صحيح.', 'err');
-  if (!validMobile(mobile)) return setMsg('rmsg', 'اكتب رقم موبايل صحيح.', 'err');
   if (p1.length < 8) return setMsg('rmsg', 'كلمة السر لازم 8 حروف على الأقل.', 'err');
   if (p1 !== p2) return setMsg('rmsg', 'كلمة السر وتأكيدها مش متطابقين.', 'err');
   $('btnReg').disabled = true; setMsg('rmsg', 'جارٍ إنشاء الحساب…');
   try {
-    await CD.signUp({ name, email, mobile, password: p1 });
+    await CD.signUp({ name, email, password: p1 });
     setMsg('rmsg', 'تم إنشاء الحساب. بعتنالك رابط تأكيد على بريدك — افتحه وبعدها ارجع هنا.', 'ok');
   } catch (e) { setMsg('rmsg', CD.errAr(e.code), 'err'); }
   $('btnReg').disabled = false;
@@ -133,7 +130,6 @@ CD.auth.onAuthStateChanged(async function(u){
   acc.innerHTML+='<div class="dbody">'
     + row('الاسم بالعربية',(prof&&prof.name)||u.displayName||'—')
     + row('البريد الإلكتروني',u.email||'—',true)
-    + row('رقم الموبايل',(prof&&prof.mobile)||'—',true)
     + row('حالة البريد',u.emailVerified?'متأكد':'لسه مش متأكد')
     + '</div>';
   box.appendChild(acc);
