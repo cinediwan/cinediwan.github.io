@@ -38,11 +38,11 @@ const errAr = (code) => ({
 
 function waitUser() { return new Promise(res => { const un = onAuthStateChanged(auth, u => { un(); res(u); }); }); }
 
-async function signUp({ name, email, mobile, password }) {
+async function signUp({ name, email, password }) {
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   await updateProfile(cred.user, { displayName: name });
   await setDoc(doc(db, 'users', cred.user.uid), {
-    name, email, mobile, createdAt: serverTimestamp(), emailVerified: false
+    name, email, createdAt: serverTimestamp(), emailVerified: false
   });
   await sendEmailVerification(cred.user);
   return cred.user;
@@ -68,7 +68,7 @@ async function submitRequest({ type, pageId, pageName, payload }) {
   const dup=await getDocs(query(collection(db,'requests'),where('userId','==',u.uid),where('status','==','pending')));if(!dup.empty)throw new Error('DUPLICATE_PENDING');const id = doc(collection(db, 'requests')).id;
   const data = {
     userId: u.uid, email: u.email, name: (prof && prof.name) || u.displayName || '',
-    mobile: (prof && prof.mobile) || '', type, pageId: pageId || '', pageName: pageName || '',
+    type, pageId: pageId || '', pageName: pageName || '',
     payload: payload || {}, status: 'pending', createdAt: serverTimestamp()
   };
   const b = writeBatch(db);
