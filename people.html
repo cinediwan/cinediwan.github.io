@@ -45,8 +45,15 @@ function secOf(p){return tagSec(mainRole(p))||DEPTSEC[p.dept]||'أخرى'}
 var FSKEY='AIzaSyCa9dZB5QAqeJZFuztyw3broFa7OGmDlZQ';
 function fsVal(v){if(!v)return '';if(v.stringValue!=null)return v.stringValue;if(v.integerValue!=null)return v.integerValue;if(v.doubleValue!=null)return v.doubleValue;if(v.booleanValue!=null)return v.booleanValue;if(v.timestampValue)return v.timestampValue;return ''}
 function pubMakers(){
-  return fetch('https://firestore.googleapis.com/v1/projects/cinediwan-e4356/databases/(default)/documents/makers?pageSize=300&key='+FSKEY)
-    .then(function(r){return r.json()}).then(function(j){return (j.documents||[]).map(function(d){var f=d.fields||{},o={id:(d.name||'').split('/').pop()};for(var k in f)o[k]=fsVal(f[k]);return o})}).catch(function(){return []});
+  var U='https://firestore.googleapis.com/v1/projects/cinediwan-e4356/databases/(default)/documents/makers?pageSize=300&key='+FSKEY;
+  function pg(tok,acc){
+    return fetch(U+(tok?'&pageToken='+encodeURIComponent(tok):'')).then(function(r){return r.json()}).then(function(j){
+      var d=(j.documents||[]).map(function(dd){var f=dd.fields||{},o={id:(dd.name||'').split('/').pop()};for(var k in f)o[k]=fsVal(f[k]);return o});
+      acc=acc.concat(d);
+      return j.nextPageToken?pg(j.nextPageToken,acc):acc;
+    }).catch(function(){return acc});
+  }
+  return pg('',[]);
 }
 function arYear(t){var m=String(t||'').match(/(1[89]\d\d|20\d\d)/);return m?parseInt(m[1],10):0}
 function mk(m){
