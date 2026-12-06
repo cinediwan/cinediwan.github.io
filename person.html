@@ -43,6 +43,7 @@ function drawMaker(A,m,photo){
 }
 function renderMaker(A,id){
   var B='https://firestore.googleapis.com/v1/projects/cinediwan-e4356/databases/(default)/documents/';
+  if(/^\d+$/.test(String(id||''))){A.appendChild(E('div','empty','لم يتم العثور على الصفحة'));return}
   fetch(B+'makers/'+encodeURIComponent(id)+'?key='+FSKEY).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     var f=d.fields||{},m={};for(var k in f)m[k]=gv(f[k]);
     return fetch(B+'makerPhotos/'+encodeURIComponent(id)+'?key='+FSKEY).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(ph){
