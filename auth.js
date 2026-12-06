@@ -32,6 +32,7 @@ const errAr = (code) => ({
   'auth/wrong-password': 'كلمة السر غلط.',
   'auth/invalid-credential': 'البريد أو كلمة السر غلط.',
   'auth/too-many-requests': 'محاولات كتير. استنى شوية وجرّب تاني.',
+  'auth/blocked': 'الحساب موقوف.',
   'auth/network-request-failed': 'مشكلة في الاتصال. جرّب تاني.'
 }[code] || 'حصل خطأ غير متوقع. جرّب تاني.');
 
@@ -46,7 +47,12 @@ async function signUp({ name, email, mobile, password }) {
   await sendEmailVerification(cred.user);
   return cred.user;
 }
-async function signIn(email, password) { return (await signInWithEmailAndPassword(auth, email, password)).user; }
+async function isBlocked(u) { try { return (await getDoc(doc(db, 'blocked', u.uid))).exists(); } catch (e) { return false; } }
+async function signIn(email, password) {
+  const u = (await signInWithEmailAndPassword(auth, email, password)).user;
+  if (await isBlocked(u)) { await signOut(auth); const e = new Error('blocked'); e.code = 'auth/blocked'; throw e; }
+  return u;
+}
 async function signOutUser() { return signOut(auth); }
 async function resendVerification() { const u = auth.currentUser; if (u) await sendEmailVerification(u); }
 async function resetPassword(email) { return sendPasswordResetEmail(auth, email); }
@@ -163,4 +169,67 @@ async function refreshBadge() {
 }
 auth.onAuthStateChanged(() => { setTimeout(refreshBadge, 300); });
 
-window.CD = { auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
+const OWNER_EMAIL = 'redaezawy@gmail.com';
+async function adminFindAccounts(term) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  const s = (term || '').trim().toLowerCase();
+  if (s.length < 2) return [];
+  const all = await getDocs(collection(db, 'users'));
+  const bl = await getDocs(collection(db, 'blocked'));
+  const blocked = new Set(bl.docs.map(d => d.id));
+  return all.docs.map(d => ({ uid: d.id, ...d.data() }))
+    .filter(x => ((x.name || '') + ' ' + (x.email || '')).toLowerCase().indexOf(s) >= 0)
+    .map(x => ({ uid: x.uid, name: x.name || '', email: x.email || '', blocked: blocked.has(x.uid),
+      protectedAcct: ADMIN_UIDS.indexOf(x.uid) >= 0 || (x.email || '').toLowerCase() === OWNER_EMAIL }));
+}
+async function adminAccountPreview(uid) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  const s = await getDocs(query(collection(db, 'queue'), where('userId', '==', uid)));
+  const reqs = [];
+  for (const d of s.docs) {
+    let published = false;
+    try { published = (await getDoc(doc(db, 'makers', d.id))).exists(); } catch (e) {}
+    reqs.push({ id: d.id, status: d.data().status || '', type: d.data().type || '', published });
+  }
+  return reqs;
+}
+async function adminDeleteAccount(uid) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  if (ADMIN_UIDS.indexOf(uid) >= 0) throw new Error('PROTECTED');
+  const prof = await getDoc(doc(db, 'users', uid));
+  const pd = prof.exists() ? prof.data() : {};
+  if ((pd.email || '').toLowerCase() === OWNER_EMAIL) throw new Error('PROTECTED');
+  const s = await getDocs(query(collection(db, 'queue'), where('userId', '==', uid)));
+  for (const d of s.docs) { if ((d.data().email || '').toLowerCase() === OWNER_EMAIL) throw new Error('PROTECTED'); }
+  await setDoc(doc(db, 'blocked', uid), { email: pd.email || '', name: pd.name || '', blockedAt: serverTimestamp(), blockedBy: u.uid });
+  let removed = 0;
+  for (const d of s.docs) {
+    try { await deleteDoc(doc(db, 'makers', d.id)); } catch (e) {}
+    try { await deleteDoc(doc(db, 'makerPhotos', d.id)); } catch (e) {}
+    try { await deleteDoc(doc(db, 'requests', d.id)); } catch (e) {}
+    await deleteDoc(doc(db, 'queue', d.id));
+    removed++;
+  }
+  try { await deleteDoc(doc(db, 'users', uid)); } catch (e) {}
+  return removed;
+}
+async function adminUnblock(uid) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  await deleteDoc(doc(db, 'blocked', uid));
+}
+auth.onAuthStateChanged(async (u) => {
+  if (!u || ADMIN_UIDS.indexOf(u.uid) >= 0) return;
+  if (await isBlocked(u)) {
+    await signOut(auth);
+    const b = document.createElement('div');
+    b.textContent = 'الحساب موقوف.';
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7a1f2b;color:#f5f0e6;padding:12px;text-align:center';
+    document.body.appendChild(b);
+  }
+});
+
+window.CD = { adminFindAccounts, adminAccountPreview, adminDeleteAccount, adminUnblock, isBlocked, auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
