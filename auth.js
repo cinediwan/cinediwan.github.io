@@ -195,7 +195,8 @@ async function adminAccountPreview(uid) {
   }
   return reqs;
 }
-async function adminDeleteAccount(uid) {
+async function adminDeleteAccount(uid, opts) {
+  const keepPage = !!(opts && opts.keepPage);
   const u = auth.currentUser;
   if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
   if (ADMIN_UIDS.indexOf(uid) >= 0) throw new Error('PROTECTED');
@@ -207,8 +208,10 @@ async function adminDeleteAccount(uid) {
   await setDoc(doc(db, 'blocked', uid), { email: pd.email || '', name: pd.name || '', blockedAt: serverTimestamp(), blockedBy: u.uid });
   let removed = 0;
   for (const d of s.docs) {
-    try { await deleteDoc(doc(db, 'makers', d.id)); } catch (e) {}
-    try { await deleteDoc(doc(db, 'makerPhotos', d.id)); } catch (e) {}
+    if (!keepPage) {
+      try { await deleteDoc(doc(db, 'makers', d.id)); } catch (e) {}
+      try { await deleteDoc(doc(db, 'makerPhotos', d.id)); } catch (e) {}
+    }
     try { await deleteDoc(doc(db, 'requests', d.id)); } catch (e) {}
     await deleteDoc(doc(db, 'queue', d.id));
     removed++;
@@ -233,3 +236,4 @@ auth.onAuthStateChanged(async (u) => {
 });
 
 window.CD = { adminFindAccounts, adminAccountPreview, adminDeleteAccount, adminUnblock, isBlocked, auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
+
