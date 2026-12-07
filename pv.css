@@ -273,3 +273,8 @@ body{
 .qs input{background:var(--surface)!important;border:1px solid var(--rule)!important;color:var(--ink)!important;height:44px!important;border-radius:2px!important;font-family:inherit!important}
 .qs input::placeholder{color:var(--mute)!important;opacity:1!important}
 .qs button{height:44px!important;background:var(--ink)!important;color:var(--paper)!important;border:1px solid var(--ink)!important;border-radius:2px!important;font-family:inherit!important;font-weight:500!important}
+/* v7f: every form control on palette; floating dept button never covers rows */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),select,textarea{background-color:var(--surface)!important;border-color:var(--rule)!important;color:var(--ink)!important}
+input::placeholder,textarea::placeholder{color:var(--mute)!important;opacity:1!important}
+body:has(#pvfab){padding-bottom:78px}
+@media(min-width:901px){body:has(#pvfab){padding-bottom:0}}
