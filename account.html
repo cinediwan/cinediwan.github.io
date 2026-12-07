@@ -102,7 +102,7 @@ CD.auth.onAuthStateChanged(async (u) => {
   u = CD.auth.currentUser || u;
   $('paneReg').style.display = 'none'; $('paneLog').style.display = 'none'; $('paneMe').style.display = '';
   $('tabReg').style.display = 'none'; $('tabLog').style.display = 'none';
-  const prof = await CD.myProfile();
+  let prof = null; try { prof = await CD.myProfile(); } catch (e) { prof = null; }
   $('meInfo').style.display = 'none';
   $('btnVerify').style.display = u.emailVerified ? 'none' : '';
   $('meNext').innerHTML = u.emailVerified
