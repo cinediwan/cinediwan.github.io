@@ -1,4 +1,4 @@
-:root{--paper:#f5f0e6;--ink:#1b1814;--mute:#625a4e;--rule:#cfc5b2;--accent:#7a1f2b}
+:root{--paper:#E5EAF2;--ink:#0E1520;--mute:#5A6474;--rule:#C9D2DE;--accent:#6E0B26}
 body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',sans-serif;font-size:16px;line-height:1.8}
 .top{background:var(--paper);color:var(--ink);border-bottom:3px double var(--ink);padding:16px 36px}
 .top .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ink)}
@@ -100,8 +100,8 @@ body{background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic'
 .top .logo[style]{color:var(--ink)}
 .top div[style*="font-size:11px"]{color:var(--mute)}
 .hero{border-bottom:1px solid var(--ink)}
-.ph,.av{background:#e8e0cf!important;border:1px solid var(--ink)!important;border-radius:0}
-.av svg circle,.av svg path{fill:#b7ab92}
+.ph,.av{background:#DDE4EE!important;border:1px solid var(--ink)!important;border-radius:0}
+.av svg circle,.av svg path{fill:#C9D2DE}
 .sub,.hero .sub,p.sub{color:var(--mute)}
 .side .k,.row .k{color:var(--mute)}
 .pill{color:var(--mute)}
@@ -139,3 +139,102 @@ body>.wrap form{max-width:640px}
 .top .nav{display:flex;justify-content:space-between;gap:0;border-top:1px solid var(--rule);margin-top:8px;padding-top:6px}
 .top .nav a{font-size:13px;margin:0;padding:9px 2px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 }
+
+/* ===== v7: 2026-12 palette + type scale (mobile-first) ===== */
+:root{
+  --paper:#E5EAF2; --surface:#F4F7FB; --ink:#0E1520; --mute:#5A6474; --rule:#C9D2DE; --accent:#6E0B26;
+  --t-film:#2E3E5C; --t-series:#274B4B; --t-prog:#3D3157;
+}
+html{background:var(--paper)}
+body{
+  background-color:var(--paper)!important;
+  background-image:radial-gradient(circle, rgba(0,0,0,.063) .8px, transparent .8px)!important;
+  background-size:5px 5px!important;
+  background-attachment:fixed!important;
+  color:var(--ink);
+}
+.cv{--paper:#E5EAF2;--ink:#0E1520;--mute:#5A6474;--rule:#C9D2DE;--accent:#6E0B26;background:transparent!important}
+.top{background:transparent!important;border-bottom-color:var(--rule)!important}
+.top div[style*="font-size:11px"]{font-size:13px!important;font-weight:500!important;opacity:1!important;color:var(--mute)!important}
+.cv header{background:transparent!important}
+/* surfaces keep the dot grid too */
+.fbar,.side,.fcard,.plist a,.top,.foot,.cv .cover{background-image:radial-gradient(circle, rgba(0,0,0,.063) .8px, transparent .8px)!important;background-size:5px 5px!important;background-color:var(--surface)!important}
+.fbar,.side,.fcard{background-color:var(--surface)!important}
+/* small type raised to 13/15 and weight 500 */
+.stats .st span{font-size:15px!important;font-weight:500!important}
+#pvside a{font-size:15px!important}
+#pvside a small{font-size:13px!important;font-weight:500!important}
+#pvside h4{color:var(--ink)}
+.foot{font-size:14px!important}
+.fh .fc,.sech .sc2,.sc2,.fc{font-size:13px!important;font-weight:500!important;color:var(--mute)!important}
+.main td{font-size:14.5px}
+/* row number boxes: ink pen, 24x24, mono 10.5 */
+.mono{
+  width:24px!important;height:24px!important;border-radius:0!important;flex:0 0 24px!important;
+  background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;
+  font-size:10.5px!important;font-weight:500!important;opacity:1!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important
+}
+/* length bar: translucent ink, max 110px */
+.ln,.len,.lbar,.bar{background:rgba(14,21,32,.45)!important;max-width:110px!important;height:4px!important;border-radius:0!important}
+/* type colours */
+.ty-film,.t-film{color:var(--t-film)!important}
+.ty-series,.t-series{color:var(--t-series)!important}
+.ty-prog,.t-prog{color:var(--t-prog)!important}
+/* ===== cinema ticket ===== */
+.tk{
+  display:inline-flex;align-items:stretch;max-width:100%;
+  height:36px;padding:0 21px;box-sizing:border-box;
+  background:#fff;border:1px solid var(--ink);
+  position:relative;transform:rotate(-1.3deg);margin:2px 0 14px;
+}
+.tk .tkm{
+  display:flex;align-items:center;min-width:0;
+  font-family:'Amiri',serif;font-weight:700;font-size:16.5px;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.tk .tks{
+  display:flex;align-items:center;flex:0 0 auto;
+  margin-inline-start:14px;padding-inline-start:14px;
+  border-inline-start:1px dashed var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:10.5px;font-weight:500;color:var(--accent);letter-spacing:.04em;
+}
+/* real bites at both ends: masked out of the ticket itself */
+.tk{
+  -webkit-mask-image:radial-gradient(circle 8px at 0 50%, #0000 98%, #000 100%),radial-gradient(circle 8px at 100% 50%, #0000 98%, #000 100%);
+  mask-image:radial-gradient(circle 8px at 0 50%, #0000 98%, #000 100%),radial-gradient(circle 8px at 100% 50%, #0000 98%, #000 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+}
+@media(max-width:560px){
+  .tk{height:36px;padding:0 18px}
+  .tk .tkm{font-size:15px}
+}
+/* ===== mobile first: nav + lists ===== */
+@media(max-width:560px){
+  .top .nav a{font-size:14px!important;font-weight:500!important;margin:0!important;padding:9px 2px!important}
+  .cv header .nv a{font-size:14px!important;font-weight:500!important}
+  #pvside a{font-size:16px!important}
+  #pvside a small{font-size:13px!important}
+  .mono{width:24px!important;height:24px!important;flex:0 0 24px!important;font-size:10.5px!important}
+}
+
+/* ===== v7b mobile fixes (390 first) ===== */
+@media(max-width:860px){
+  .grid{flex-wrap:wrap!important}
+  .grid>.main,.grid>.side{flex:1 1 100%!important;width:auto!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  .grid{padding-inline:0!important}
+  body{overflow-x:hidden}
+  .side{margin-top:18px}
+  .main table{width:100%}
+}
+@media(max-width:560px){
+  .fbar select,.fbar input[type=search]{flex:1 1 100%!important;width:100%!important;max-width:none!important}
+  .qs input,.qs button{flex:1 1 100%!important;max-width:none!important}
+}
+/* 3) small table labels */
+.side .k,.row .k,.kv .k{font-size:11px!important;font-weight:500!important;color:#5A6474!important;opacity:1!important}
