@@ -53,7 +53,7 @@ if(!id){fail('الرابط لا يحتوي على رقم العمل.')}else{
  var parts=id.split('|'), nt=parts[0], ty=parts[1]||'';
  var letter=AK(nt).charAt(0); if(!/[\u0621-\u064A]/.test(letter))letter='zz';
  Promise.all([
-  fetch('wroles.json',{cache:'no-store'}).then(function(r){return r.json()}),
+  fetch('roles-map.json').then(function(r){return r.json()}).then(function(m){window.RMAP=m}).catch(function(){});fetch('wroles.json',{cache:'no-store'}).then(function(r){return r.json()}),
   fetch((letter==='zz'?'w-uzz.json':'w-u'+('0000'+letter.charCodeAt(0).toString(16)).slice(-4)+'.json'),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}),
   fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){var m={};(a||[]).forEach(function(x){(x.people||[]).forEach(function(p){m[p.id]=p})});return m}).catch(function(){return {}})
  ]).then(function(res){
@@ -61,7 +61,7 @@ if(!id){fail('الرابط لا يحتوي على رقم العمل.')}else{
   var w=W[nt+'|'+ty];
   if(!w){fail('مفيش عمل بالرقم ده في الدليل.');return}
   var roles=R.roles||[];
-  var RM={"مخرج تحت تدريب": "مساعد مخرج تحت التدريب", "مخرج تحت التدريب": "مساعد مخرج تحت التدريب", "م. مخرج تحت التمرين": "مساعد مخرج تحت التدريب", "م. مخرج تحت تمرين": "مساعد مخرج تحت التدريب", "مساعد مخرج تحت تدريب": "مساعد مخرج تحت التدريب", "مساعد مخرج (تحت تدريب)": "مساعد مخرج تحت التدريب", "مساعد مخرج تحت دريب": "مساعد مخرج تحت التدريب", "مساعد إخراج تحت تدريب": "مساعد مخرج تحت التدريب", "مساعدة مخرج تحت التمرين": "مساعدة مخرج تحت التدريب"};var rows=w.r.map(function(x){var rl=roles[x[1]]||'';return {id:x[0],role:RM[rl]||rl}});
+  var RM=window.RMAP||{"مخرج تحت تدريب":"مساعد مخرج تحت التدريب","مخرج تحت التدريب":"مساعد مخرج تحت التدريب","م. مخرج تحت التمرين":"مساعد مخرج تحت التدريب","م. مخرج تحت تمرين":"مساعد مخرج تحت التدريب","مساعد مخرج تحت تدريب":"مساعد مخرج تحت التدريب","مساعد مخرج (تحت تدريب)":"مساعد مخرج تحت التدريب","مساعد مخرج تحت دريب":"مساعد مخرج تحت التدريب","مساعد إخراج تحت تدريب":"مساعد مخرج تحت التدريب","مساعدة مخرج تحت التمرين":"مساعدة مخرج تحت التدريب"};var rows=w.r.map(function(x){var rl=roles[x[1]]||'';return {id:x[0],role:RM[rl]||rl}});
   rows.forEach(function(r,i){r.i=i;r.k=/^(مساعد|مخرج منفذ|ملاحظ|كلاكيت|سكريبت|منفذ|نيجاتيف)/.test(r.role)?1:0});
   var secs={};rows.forEach(function(r){r.nm=((M[r.id]||{}).name||'');var s=tagSec(r.role);(secs[s]=secs[s]||[]).push(r)});
   var PRI={dir:[['مخرج'],['مخرج منفذ'],['مساعد مخرج أول'],['مخرج مساعد'],['سكريبت حركة'],['سكريبت ملابس'],['سكريبت إكسسوار'],['مساعد مخرج'],['مساعد مخرج تحت التدريب'],['كلاكيت']],cam:[['مدير التصوير','مدير تصوير'],['مصور'],['فوكس بولر']],prd:[['شركة الإنتاج'],['مشرف عام على الإنتاج'],['منتج فني'],['مدير إدارة الإنتاج'],['مدير انتاج']],decor:[['مهندس الديكور','مهندس الديكور والمناظر']]};function _np(s){return NZ(s).replace(/(^|\s)ال(?=\S)/g,'$1')}Object.keys(secs).forEach(function(k){var L=PRI[k];secs[k].forEach(function(r){var rk=99;if(L){var n=_np(r.role);for(var j=0;j<L.length;j++){for(var q=0;q<L[j].length;q++){if(_np(L[j][q])===n){rk=j;break}}if(rk!==99)break}}if(k==='prd'&&M[r.id]&&M[r.id].co)rk=-1;r.rk=rk});secs[k].sort(function(a,b){return a.rk-b.rk||a.k-b.k||String(a.nm).localeCompare(String(b.nm),'ar')||a.i-b.i})});
