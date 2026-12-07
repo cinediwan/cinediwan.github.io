@@ -59,7 +59,7 @@ CD.auth.onAuthStateChanged(async (u)=>{
   $('e1').value=(u.email||'');
   gate('ok');
 });
-$('btnVerify2').onclick=async()=>{ try{ await CD.resendVerification(); alert('بعتنالك رابط تأكيد تاني على بريدك.'); }catch(e){ alert('تعذر الإرسال. جرّب تاني.'); } };
+$('btnVerify2').onclick=async()=>{ try{ const r=await CD.resendVerification(); alert(r==='sent'?'بعتنالك رابط تأكيد تاني على بريدك.':'لسه مقدرناش نتأكد إن الرسالة اتبعتت. جرّب تاني بعد شوية.'); }catch(e){ alert('تعذر الإرسال. جرّب تاني.'); } };
 
 window.PHOTO='';
 (function(){
