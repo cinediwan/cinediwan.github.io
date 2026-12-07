@@ -54,7 +54,7 @@ CD.auth.onAuthStateChanged(async (u)=>{
   if(!u){ gate('anon'); return; }
   try{ u = await CD.reloadUser(); }catch(e){}
   if(!u || !u.emailVerified){ gate('unverified'); return; }
-  const prof=await CD.myProfile();
+  let prof=null; try{ prof=await CD.myProfile(); }catch(e){ prof=null; }
   $('n1').value=(u.displayName||(prof&&prof.name)||'');
   $('e1').value=(u.email||'');
   gate('ok');
