@@ -227,7 +227,8 @@ body{
 @media(max-width:860px){
   .grid{flex-wrap:wrap!important}
   .grid>.main,.grid>.side{flex:1 1 100%!important;width:auto!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-  .grid{padding-inline:0!important}
+  .grid{flex-direction:column!important;padding-inline:0!important}
+  .grid>.side{align-self:stretch!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
   body{overflow-x:hidden}
   .side{margin-top:18px}
   .main table{width:100%}
