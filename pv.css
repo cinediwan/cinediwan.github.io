@@ -153,10 +153,9 @@ body{
   background-attachment:fixed!important;
   color:var(--ink);
 }
-.cv{--paper:#E5EAF2;--ink:#0E1520;--mute:#5A6474;--rule:#C9D2DE;--accent:#6E0B26;background:transparent!important}
+.cv{--paper:#E5EAF2;--ink:#0E1520;--mute:#5A6474;--rule:#C9D2DE;--accent:#6E0B26}
 .top{background:transparent!important;border-bottom-color:var(--rule)!important}
 .top div[style*="font-size:11px"]{font-size:13px!important;font-weight:500!important;opacity:1!important;color:var(--mute)!important}
-.cv header{background:transparent!important}
 /* surfaces keep the dot grid too */
 .fbar,.side,.fcard,.plist a,.top,.foot,.cv .cover{background-image:radial-gradient(circle, rgba(0,0,0,.063) .8px, transparent .8px)!important;background-size:5px 5px!important;background-color:var(--surface)!important}
 .fbar,.side,.fcard{background-color:var(--surface)!important}
@@ -239,3 +238,28 @@ body{
 }
 /* 3) small table labels */
 .side .k,.row .k,.kv .k{font-size:11px!important;font-weight:500!important;color:#5A6474!important;opacity:1!important}
+
+/* ===== v7c: homepage header solid above the collage + dots under the collage + stronger dots on phones ===== */
+.cv header{
+  background-color:var(--surface)!important;
+  background-image:radial-gradient(circle, rgba(0,0,0,.075) 1.1px, transparent 1.1px)!important;
+  background-size:5px 5px!important;
+  position:relative!important;z-index:5!important;
+}
+.cv .hero>main{
+  background-color:var(--paper)!important;
+  background-image:radial-gradient(circle, rgba(0,0,0,.075) 1.1px, transparent 1.1px)!important;
+  background-size:5px 5px!important;
+}
+.cv header .wrap{position:relative;z-index:31}
+.cv header .logo,.cv header .nv{position:relative;z-index:31}
+.cv .hero:before{
+  background:linear-gradient(to left,rgba(229,234,242,.97) 0,rgba(229,234,242,.93) 38%,rgba(229,234,242,.45) 62%,rgba(229,234,242,0) 82%)!important;
+}
+@media(max-width:560px){
+  body,.top,.fbar,.side,.fcard,.cv header,.cv .cover,.cv .hero>main{
+    background-image:radial-gradient(circle, rgba(0,0,0,.135) 1.2px, transparent 1.2px)!important;
+    background-size:5px 5px!important;
+  }
+  .cv header{background-color:var(--surface)!important}
+}
