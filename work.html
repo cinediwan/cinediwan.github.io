@@ -26,23 +26,23 @@
 function NZ(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
 function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s+/,'').replace(/^ال(?=\S)/,'').replace(/^ال\s+/,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');return s}
 var SECT=[['dir','الإخراج'],['wrt','تأليف'],['cam','التصوير'],['prd','الإنتاج'],['snd','الصوت'],['decor','الديكور'],['cst','الملابس'],['mak','الماكياج'],['edt','المونتاج'],['mus','الموسيقى'],['gfx','التتر والجرافيكس'],['oth','أخرى']];
-function tagSec(t){t=t||'';
+function tagSec(t){t=String(t||'');try{t=t.normalize('NFKC')}catch(e){}
  if(t==='مونتير صوت'||t==='تسجيل حوار')return 'snd';
  if(t==='موسيقى تتر')return 'mus';
  if(t==='مونتاج صوت'||t==='مونتاج مؤثرات صوتية'||t==='مونتير مؤثرات صوتية'||t==='تسجيل أغاني'||t==='تسجيل ديالوج'||t==='تسجيل'||t==='مساعد تسجيل حوار'||t==='م. تسجيل حوار'||t==='تسجيل داخلي'||t==='تسجيل مؤثرات حية')return 'snd';
  if(t==='مونتير موسيقى'||t==='ألحان وتوزيع تتر'||t==='ألحان و توزيع تترات'||t==='ألحان تتر'||t==='موسيقى تصويرية والتتر'||t==='موسيقى تصويرية و تترات'||t==='تترات و موسيقى تصويرية')return 'mus';
  if(/إضاءة|اضاءة/.test(t))return 'cam';
- if(/تتر|جرافيك/.test(t))return 'gfx';
+ if(/تتر|جرافيك|جيرافيست|عناوين|كمبوزيت|compositor|مؤثرات\s*ال?بصري|خدع بصرية|موشن جرافيك|رسوم متحركة|أنيميشن|^مقدمة$/i.test(t))return 'gfx';
  if(/كسسوار|ديكور|مناظر/.test(t))return 'decor';
- if(/ماكيير|مكياج|كوافير|شعر/.test(t))return 'mak';
- if(/ملابس|أزياء|ازياء|ستايل/.test(t))return 'cst';
- if(/مونتاج|مونتير|نيجاتيف|بوزتيف/.test(t))return 'edt';
- if(/مكساج|صوت|دوبلاج|دبلجة|مؤثرات صوت|مسجل/.test(t))return 'snd';
- if(/موسيقى|ألحان|الحان|تلحين|توزيع موسيقى/.test(t))return 'mus';
- if(/ملاحظ|سكريبت|مخرج|إخراج|اخراج/.test(t))return 'dir';
- if(/سيناريو|قصة|قصه|حوار|تأليف|تاليف|معالجة|إعداد/.test(t))return 'wrt';
- if(/تصوير|مصور|كاميرا|فوتوغراف/.test(t))return 'cam';
- if(/منتج|إنتاج|انتاج/.test(t))return 'prd';
+ if(/ماكيير|مكياج|ماكياج|كوافير|شعر|makeup|ميك اب/i.test(t))return 'mak';
+ if(/ملابس|أزياء|ازياء|ستايل|stylist/i.test(t))return 'cst';
+ if(/مونتاج|مونتير|نيجاتيف|بوزتيف|تركيب فيلم|مركب فيلم|مركبة فيلم|مركب فلم|تركيب|مونتاچ|تصحيح ألوان|colorist|كولوريست/i.test(t))return 'edt';
+ if(/مكساج|ميكساج|ميكساچ|ميكساش|مكساچ|صوت|دوبلاج|دبلجة|مؤثرات صوت|مسجل|dialogue editor|محرر حوار/i.test(t))return 'snd';
+ if(/موسيقى|ألحان|الحان|تلحين|توزيع موسيقى|كلمات|أشعار|اشعار|غناء|أغاني|اغاني|أوركسترا|اوركسترا|لحن|وتريات|مواويل/.test(t))return 'mus';
+ if(/ملاحظ|سكريبت|مخرج|إخراج|اخراج|كلاكيت|ريجيسير|كاستينج|كاستنج|casting/i.test(t))return 'dir';
+ if(/سيناريو|قصة|قصه|حوار|تأليف|تاليف|معالجة|إعداد|مؤلف|كتاب|رواية|فكرة/.test(t))return 'wrt';
+ if(/تصوير|مصور|كاميرا|فوتوغراف|فوكس بولر|focus puller|لودر|loader|كرين|crane|كهرباء|فيديو/i.test(t))return 'cam';
+ if(/منتج|إنتاج|انتاج|post producer/i.test(t))return 'prd';
  return 'oth'}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 var app=document.getElementById('app');
