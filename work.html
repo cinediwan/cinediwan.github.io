@@ -60,7 +60,7 @@ fetch('years-override.json',{cache:'no-store'}).then(function(r){return r.json()
   fetch('indexparts.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))}).then(function(a){var m={};(a||[]).forEach(function(x){(x.people||[]).forEach(function(p){m[p.id]=p})});return m}).catch(function(){return {}})
  ]).then(function(res){
   var R=res[0],W=res[1],M=res[2];
-  var w=W[nt+'|'+ty];if(w&&window.YOV){var _y=window.YOV[nt+'|'+ty];if(_y==null)Object.keys(window.YOV).forEach(function(k){var p=k.split('|');if(p[1]===ty&&NZ(p[0])===NZ(nt))_y=window.YOV[k]});if(_y!=null)w.y=_y}
+  var yk=(parts[2]&&/^\d{4}$/.test(parts[2]))?parts[2]:'';var w=W[nt+'|'+ty+(yk?'|'+yk:'')];if(!w&&yk){Object.keys(W).forEach(function(k){if(w)return;var p=k.split('|');if(p[0]===nt&&p[1]===ty&&p[2]===yk)w=W[k]})}if(w&&window.YOV){var _y=window.YOV[nt+'|'+ty];if(_y==null)Object.keys(window.YOV).forEach(function(k){var p=k.split('|');if(p[1]===ty&&NZ(p[0])===NZ(nt))_y=window.YOV[k]});if(_y!=null)w.y=_y}
   if(!w){fail('مفيش عمل بالرقم ده في الدليل.');return}
   var roles=R.roles||[];
   var RM=window.RMAP||{"مخرج تحت تدريب":"مساعد مخرج تحت التدريب","مخرج تحت التدريب":"مساعد مخرج تحت التدريب","م. مخرج تحت التمرين":"مساعد مخرج تحت التدريب","م. مخرج تحت تمرين":"مساعد مخرج تحت التدريب","مساعد مخرج تحت تدريب":"مساعد مخرج تحت التدريب","مساعد مخرج (تحت تدريب)":"مساعد مخرج تحت التدريب","مساعد مخرج تحت دريب":"مساعد مخرج تحت التدريب","مساعد إخراج تحت تدريب":"مساعد مخرج تحت التدريب","مساعدة مخرج تحت التمرين":"مساعدة مخرج تحت التدريب"};var rows=w.r.map(function(x){var rl=roles[x[1]]||'';return {id:x[0],role:RM[rl]||rl}});
