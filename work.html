@@ -42,6 +42,7 @@ function tagSec(t){t=String(t||'');try{t=t.normalize('NFKC')}catch(e){}
  if(/ملاحظ|سكريبت|مخرج|إخراج|اخراج|كلاكيت|سكربت|ريجيسير|كاستينج|كاستنج|casting/i.test(t))return 'dir';
  if(/سيناريو|قصة|قصه|حوار|تأليف|تاليف|معالجة|إعداد|مؤلف|كتاب|رواي|فكرة/.test(t))return 'wrt';
  if(/تصوير|مصور|كاميرا|فوتوغراف|فوكس بولر|focus puller|لودر|loader|كرين|crane|كهرباء|فيديو/i.test(t))return 'cam';
+ if(/إشراف\s*عام|الاشراف العام|مدير موقع|الإدارة المالية|ادارة مالية|إدارة مالية|مدير مالي|المدير المالي|مندوب مالي/.test(t))return 'prd';
  if(/منتج|إنتاج|انتاج|post producer/i.test(t))return 'prd';
  return 'oth'}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
