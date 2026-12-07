@@ -263,3 +263,9 @@ body{
   }
   .cv header{background-color:var(--surface)!important}
 }
+
+/* ===== v7d: kill the dead band between the collage and the hero heading on phones ===== */
+@media(max-width:560px){
+  .cv .hero{min-height:calc(76px + 84.375vw)!important}
+  .cv .hero>main{margin-top:calc(84.375vw - 109px)!important}
+}
