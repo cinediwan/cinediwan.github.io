@@ -44,8 +44,14 @@ async function signUp({ name, email, password }) {
   await setDoc(doc(db, 'users', cred.user.uid), {
     name, email, mobile: '', createdAt: serverTimestamp(), emailVerified: false
   });
-  sendEmailVerification(cred.user).catch(function(){});
-  return cred.user;
+  let verification = 'unknown';
+  try {
+    verification = await Promise.race([
+      sendEmailVerification(cred.user).then(function () { return 'sent'; }).catch(function () { return 'failed'; }),
+      new Promise(function (r) { setTimeout(function () { r('unknown'); }, 8000); })
+    ]);
+  } catch (e) { verification = 'failed'; }
+  return { user: cred.user, verification: verification };
 }
 async function isBlocked(u) { try { return (await getDoc(doc(db, 'blocked', u.uid))).exists(); } catch (e) { return false; } }
 async function signIn(email, password) {
@@ -54,7 +60,15 @@ async function signIn(email, password) {
   return u;
 }
 async function signOutUser() { return signOut(auth); }
-async function resendVerification() { const u = auth.currentUser; if (u) await sendEmailVerification(u); }
+async function resendVerification() {
+  const u = auth.currentUser; if (!u) throw new Error('NOT_SIGNED_IN');
+  try {
+    return await Promise.race([
+      sendEmailVerification(u).then(function () { return 'sent'; }).catch(function () { return 'failed'; }),
+      new Promise(function (r) { setTimeout(function () { r('unknown'); }, 8000); })
+    ]);
+  } catch (e) { return 'failed'; }
+}
 async function resetPassword(email) { return sendPasswordResetEmail(auth, email); }
 async function reloadUser() { const u = auth.currentUser; if (u) await u.reload(); return auth.currentUser; }
 async function myProfile() { const u = auth.currentUser; if (!u) return null; const s = await getDoc(doc(db, 'users', u.uid)); return s.exists() ? s.data() : null; }
