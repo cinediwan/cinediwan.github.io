@@ -38,11 +38,11 @@ const errAr = (code) => ({
 
 function waitUser() { return new Promise(res => { const un = onAuthStateChanged(auth, u => { un(); res(u); }); }); }
 
-async function signUp({ name, email, password }) {
+async function signUp({ name, email, password, mobile }) {
   const cred = await createUserWithEmailAndPassword(auth, email, password);
   await updateProfile(cred.user, { displayName: name });
   await setDoc(doc(db, 'users', cred.user.uid), {
-    name, email, mobile: '', createdAt: serverTimestamp(), emailVerified: false
+    name, email, mobile: String(mobile || '').trim(), createdAt: serverTimestamp(), emailVerified: false
   });
   let verification = 'unknown';
   try {
