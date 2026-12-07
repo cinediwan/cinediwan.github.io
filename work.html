@@ -67,7 +67,7 @@ if(!id){fail('الرابط لا يحتوي على رقم العمل.')}else{
   app.innerHTML='';
   var h=el('div','wph');h.appendChild(el('h1',null,w.t));
   var uq={};rows.forEach(function(r){uq[r.id]=1});var nm=Object.keys(uq).length;
-  var sub=el('p','sub',(ty||'عمل')+(w.y?' · '+w.y:'')+' · '+(nm===1?'صانع واحد':(nm===2?'صانعان':nm+' صانعًا')));
+  var sub=el('p','sub',(ty||'عمل')+(w.y?' · '+w.y:''));
   h.appendChild(sub);
   var cr=el('p','crumb');var a=el('a',null,'← كل الأعمال');a.href='works.html';cr.appendChild(a);h.appendChild(cr);
   app.appendChild(h);
