@@ -31,8 +31,9 @@ var Q='',TY='',SO='name';
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function NG(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function load(){
- fetch('works.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(a){
+ fetch('years-override.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.YOV=m||{};return fetch('works.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(a){
   W=a.map(function(x){return {t:x[0],ty:x[1],y:x[2],n:x[3],id:x[4],k:AK(x[0]),s:NZ(x[0])}});
+  var Y=window.YOV||{};W.forEach(function(x){var o=Y[x.t+'|'+x.ty];if(o!=null)x.y=o});
   draw();
   
  }).catch(function(){app.appendChild(el('p','wempty','تعذر تحميل قائمة الأعمال'))})
