@@ -18,7 +18,7 @@
 .wtbl a{color:#0E1520;text-decoration:none;border-bottom:0}
 .wtbl a:hover{color:#6E0B26}
 .wtbl .cotag{font-size:11.5px;color:#6E0B26;margin-inline-start:6px}
-.wnote{margin:26px 0 0;padding:14px 16px;background:#fbf7ee;border:1px solid #C9D2DE;color:#5A6474;font-size:13px;line-height:1.9}
+.wnote{margin:26px 0 0;padding:14px 16px;background:#F4F7FB;border:1px solid #C9D2DE;color:#5A6474;font-size:13px;line-height:1.9}
 .wnote a{color:#6E0B26}
 .wempty{color:#5A6474;font-size:15px;padding:40px 0}
 </style>
@@ -70,7 +70,10 @@ fetch('years-override.json',{cache:'no-store'}).then(function(r){return r.json()
   app.innerHTML='';
   var h=el('div','wph');h.appendChild(el('h1',null,w.t));
   var uq={};rows.forEach(function(r){uq[r.id]=1});var nm=Object.keys(uq).length;
-  var sub=el('p','sub',(ty||'عمل')+(w.y?' · '+w.y:''));
+  var sub=el('p','sub','');
+  var _tyc=(ty==='فيلم'?'#2E3E5C':ty==='مسلسل'?'#274B4B':ty==='برنامج'?'#3D3157':'#5A6474');
+  var _ts=el('span',null,ty||'عمل');_ts.style.color=_tyc;_ts.style.fontWeight='600';sub.appendChild(_ts);
+  if(w.y){var _ys=el('span',null,' · '+w.y);_ys.style.color='#5A6474';sub.appendChild(_ys);}
   h.appendChild(sub);
   var cr=el('p','crumb');var a=el('a',null,'← كل الأعمال');a.href='works.html';cr.appendChild(a);h.appendChild(cr);
   app.appendChild(h);
