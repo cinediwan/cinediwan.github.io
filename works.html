@@ -41,7 +41,6 @@ function row(w){
  var m=el('div','wm');
  m.appendChild(el('span','wty',w.ty));
  if(w.y)m.appendChild(el('span','wy',String(w.y)));
- m.appendChild(el('span','wc',w.n===1?'صانع واحد':(w.n===2?'صانعان':w.n+' صانعًا')));
  a.appendChild(m);return a;
 }
 function filtered(){
