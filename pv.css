@@ -126,3 +126,6 @@ body>.wrap form{max-width:640px}
 .card .tx{border-top-color:var(--ink)!important}
 .bd{background:var(--ink)!important;color:var(--paper)!important}
 .search{background:var(--accent)!important}
+
+@media(max-width:560px){.nav a{font-size:12px;margin:0 0 0 10px;white-space:nowrap}}
+@media(max-width:400px){.nav a{font-size:11px;margin:0 0 0 8px}}
