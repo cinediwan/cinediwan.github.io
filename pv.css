@@ -304,6 +304,10 @@ body:has(#pvfab){padding-bottom:78px}
 /* v9: restore original 1-covers.jpg collage, layout only */
 .cvimg{padding:0;margin:0;max-width:none}
 .cvimg img{display:block;width:100%;height:auto}
-.cv .hero{background:var(--paper)!important;min-height:0!important;padding:0!important;gap:0!important}
+.cv .hero{background:transparent!important;min-height:0!important;padding:0!important;gap:0!important}
 .cv .hero:before{display:none!important}
 .cv .hero>main{margin-top:0!important;padding-block:24px 32px!important}
+
+/* v9b: no colour seam between header and cover */
+.cv header{background-color:transparent!important}
+.cv .hero{background:transparent!important}
