@@ -90,4 +90,4 @@ var found=false;IDX.people=IDX.people.map(function(x){if(x.id==p.id){found=true;
 btn.disabled=true;msg('جارٍ الحفظ...');var mm=document.getElementById('msg');mm.style.display='';
 (PHOTOB64?uploadPhoto():Promise.resolve()).then(function(){return putFile(CURFILE,CURDATA,CURSHA,'تحديث: '+p.name)}).then(function(r){CURSHA=r.content.sha;return saveIndex(p.name)}).then(function(){btn.disabled=false;msg('تم الحفظ. يظهر التعديل على الموقع خلال دقيقة تقريبًا.','ok')}).catch(function(e){btn.disabled=false;msg('لم يتم الحفظ: '+e.message,'err')})}
 if(tok())load();else login();
-</script></body></html>
+</script><div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #e2d9c8;font-size:13px;color:#6b5f4f;text-align:center;line-height:2"><a href="terms.html" style="color:#7a1f2b;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#7a1f2b;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#6b5f4f;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div></body></html>
