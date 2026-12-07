@@ -60,8 +60,10 @@ $('btnReg').onclick = async () => {
   if (p1 !== p2) return setMsg('rmsg', 'كلمة السر وتأكيدها مش متطابقين.', 'err');
   $('btnReg').disabled = true; setMsg('rmsg', 'جارٍ إنشاء الحساب…');
   try {
-    await CD.signUp({ name, email, password: p1 });
-    setMsg('rmsg', 'تم إنشاء الحساب. بعتنالك رابط تأكيد على بريدك — افتحه وبعدها ارجع هنا.', 'ok');
+    const r = await CD.signUp({ name, email, password: p1 });
+    if (r && r.verification === 'sent') setMsg('rmsg', 'تم إنشاء الحساب. بعتنالك رابط تأكيد على بريدك — افتحه وبعدها ارجع هنا.', 'ok');
+    else if (r && r.verification === 'failed') setMsg('rmsg', 'تم إنشاء الحساب، بس مقدرناش نبعت رسالة التأكيد. اضغط «أعد إرسال رابط التأكيد» تحت، أو جرّب تاني بعد شوية.', 'err');
+    else setMsg('rmsg', 'تم إنشاء الحساب. لو مفيش رسالة تأكيد وصلك خلال دقايق، اضغط «أعد إرسال رابط التأكيد» تحت.', 'ok');
   } catch (e) { setMsg('rmsg', CD.errAr(e.code), 'err'); }
   $('btnReg').disabled = false;
 };
@@ -84,8 +86,11 @@ $('btnForgot').onclick = async () => {
   catch (e) { setMsg('lmsg', CD.errAr(e.code), 'err'); }
 };
 $('btnVerify').onclick = async () => {
-  try { await CD.resendVerification(); setMsg('mmsg', 'بعتنالك رابط تأكيد تاني.', 'ok'); }
-  catch (e) { setMsg('mmsg', CD.errAr(e.code), 'err'); }
+  try {
+    const r = await CD.resendVerification();
+    if (r === 'sent') setMsg('mmsg', 'بعتنالك رابط تأكيد تاني.', 'ok');
+    else setMsg('mmsg', 'لسه مقدرناش نتأكد إن الرسالة اتبعتت. جرّب تاني بعد شوية، ولو المشكلة فضلت اكتب لنا على cinediwan@outlook.com.', 'err');
+  } catch (e) { setMsg('mmsg', CD.errAr(e.code), 'err'); }
 };
 
 CD.auth.onAuthStateChanged(async (u) => {
