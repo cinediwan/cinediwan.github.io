@@ -61,14 +61,14 @@ var TOPL=["المومياء|فيلم","باب الحديد|فيلم","الارض
 }
 function draw(){
  app.innerHTML='';
- var hero=el('div','whero');hero.appendChild(el('h1',null,'الأعمال'));hero.appendChild(el('p',null,'كل عمل مسجّل في الدليل، ومن عمل فيه'));app.appendChild(hero);var st=el('div','wstats');st.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px';var T={};W.forEach(function(w){T[w.ty]=(T[w.ty]||0)+1});var tot=W.length;var cells=[['كل الأعمال',tot],['أفلام',T['فيلم']||0],['مسلسلات',T['مسلسل']||0],['برامج',T['برنامج']||0],['إعلانات',T['إعلان']||0],['أخرى',T['أخرى']||0]];cells.forEach(function(c){var d=el('div');d.style.cssText='border:1px solid currentColor;padding:6px 12px;min-width:92px;text-align:center;line-height:1.35';var b=el('b');b.style.fontSize='19px';b.textContent=NG(c[1]);var l=el('div');l.style.cssText='font-size:12px;opacity:.7';l.textContent=c[0];d.appendChild(b);d.appendChild(l);st.appendChild(d)});app.appendChild(st);
+ var hero=el('div','whero');hero.appendChild(el('h1',null,'الأعمال'));hero.appendChild(el('p',null,'كل عمل مسجّل في الدليل، ومن عمل فيه'));app.appendChild(hero);var st=el('div','wstats');st.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px';var T={};W.forEach(function(w){T[w.ty]=(T[w.ty]||0)+1});var tot=W.length;var cells=[['كل الأعمال',tot],['أفلام',T['فيلم']||0],['مسلسلات',T['مسلسل']||0],['برامج',T['برنامج']||0]];cells.forEach(function(c){var d=el('div');d.style.cssText='border:1px solid currentColor;padding:6px 12px;min-width:92px;text-align:center;line-height:1.35';var b=el('b');b.style.fontSize='19px';b.textContent=NG(c[1]);var l=el('div');l.style.cssText='font-size:12px;opacity:.7';l.textContent=c[0];d.appendChild(b);d.appendChild(l);st.appendChild(d)});app.appendChild(st);
   var bar=el('div','wbar');
  var qi=el('input');qi.type='search';qi.placeholder='ابحث باسم العمل';qi.value=Q;qi.setAttribute('autocomplete','off');
  var tm=null;qi.oninput=function(){if(tm)clearTimeout(tm);tm=setTimeout(function(){Q=qi.value;SHOWN=60;paint()},250)};
  qi.onkeydown=function(e){if(e.key==='Enter'){Q=qi.value;SHOWN=60;paint()}};
  bar.appendChild(qi);
  var ts=el('select');ts.setAttribute('aria-label','نوع العمل');
- [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج'],['إعلان','إعلانات'],['أخرى','أخرى']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
+ [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
  ts.onchange=function(){TY=ts.value;SHOWN=60;paint()};bar.appendChild(ts);
  var ss=el('select');ss.setAttribute('aria-label','الترتيب');
  [['name','أفضل 100 ثم أبجدي'],['year','الأحدث'],['makers','الأكثر صنّاعًا']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(SO===o[0])op.selected=true;ss.appendChild(op)});
