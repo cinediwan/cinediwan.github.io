@@ -15,7 +15,7 @@ const msg=(i,t,k)=>{const e=$(i);e.className='msgbox'+(k?' '+k:'');e.textContent
 const esc=(v)=>String(v==null?'':v).replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function card(r){
   const d=document.createElement('div'); d.className='req';
-  const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG'):'';
+  const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG-u-nu-latn'):'';
   var parts=[];
   if(r.name) parts.push(esc(r.name));
   if(r.email) parts.push('<span dir="ltr">'+esc(r.email)+'</span>');
@@ -118,5 +118,5 @@ q('aqb').onclick=search;
 </script>
 <script type="module">import "./auth.js";
 function menuFor(u){var a=document.querySelector('a[href="add.html"]');if(a)a.style.display=u?"none":"";var d=document.querySelector('a[href="pending.html"]');if(d)d.style.display=CD.isAdmin(u)?"":"none";}
-CD.auth.onAuthStateChanged(menuFor);</script><div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div><script src="arnum.js" defer></script></body></html>
+CD.auth.onAuthStateChanged(menuFor);</script><div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div></body></html>
 

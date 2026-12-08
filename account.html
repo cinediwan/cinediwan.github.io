@@ -149,7 +149,7 @@ CD.auth.onAuthStateChanged(async function(u){
   rs.sort(function(a,b){return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0)});
   rs.forEach(function(r){
     const pl=r.payload||{};
-    const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG'):'';
+    const when=r.createdAt&&r.createdAt.toDate?r.createdAt.toDate().toLocaleString('ar-EG-u-nu-latn'):'';
     const cls=r.status==='approved'?'ap':(r.status==='rejected'?'rj':'pe');
     const card=dcard('طلب: '+esc(r.type),'<span class="dstate '+cls+'">'+esc(ST[r.status]||r.status||'')+'</span>');
     card.innerHTML+='<div class="dbody">'
@@ -183,4 +183,4 @@ CD.auth.onAuthStateChanged(async function(u){
     }
     box.appendChild(card);
   });
-});</script><div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div><script src="arnum.js" defer></script></body></html>
+});</script><div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div></body></html>
