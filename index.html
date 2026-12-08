@@ -91,7 +91,7 @@ function draw(){
  A.innerHTML='';
  var hero=E('div','hero2');
  
- var f=E('form','qs');var q=E('input');q.type='search';q.placeholder='ابحث بالاسم أو الدور';f.appendChild(q);f.appendChild(E('button',null,'بحث'));f.onsubmit=function(e){e.preventDefault();location.href='people.html?q='+encodeURIComponent(q.value)};hero.appendChild(f);
+ var f=E('form','qs');var q=E('input');q.type='search';q.placeholder='ابحث بالاسم أو الدور';q.setAttribute('aria-label','ابحث بالاسم أو الدور');f.appendChild(q);f.appendChild(E('button',null,'بحث'));f.onsubmit=function(e){e.preventDefault();location.href='people.html?q='+encodeURIComponent(q.value)};hero.appendChild(f);
  A.appendChild(hero);
  var cs=E('div','cards');
  FAM.forEach(function(fm){if(fm.k=='oth')return;var SF=(window.STATS&&STATS.fam)?STATS.fam.filter(function(x){return x.k==fm.k})[0]:null;if(!SF||!SF.c)return;
