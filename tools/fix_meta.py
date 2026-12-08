@@ -82,3 +82,15 @@ elif anchor in s:
     s = s.replace(anchor, block, 1); wr(p, s); print(p + ': canonical/og/twitter added')
 else:
     print(p + ': ANCHOR NOT FOUND'); sys.exit(1)
+
+# 4) role.html: re-apply og:title/twitter:title after the page JS sets the title
+p = 'role.html'
+s = rd(p)
+old_set = ('set(\'meta[property="og:title"]\',document.title);'
+           'set(\'meta[name="twitter:title"]\',document.title);});</script>')
+new_set = ('setTimeout(function(){set(\'meta[property="og:title"]\',document.title);'
+           'set(\'meta[name="twitter:title"]\',document.title);},800);});</script>')
+if old_set in s and 'setTimeout(function(){set(' not in s:
+    s = s.replace(old_set, new_set, 1); wr(p, s); print('role.html: og:title now re-applied after render')
+else:
+    print('role.html: title re-apply skipped')
