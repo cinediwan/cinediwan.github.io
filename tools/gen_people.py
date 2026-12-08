@@ -49,6 +49,7 @@ CSS=('<link rel="icon" href="/1-favicon.ico">'
  'table.wtbl a{color:#0E1520;text-decoration:none}'
  '@media(max-width:430px){.ph1{font-size:26px}}'
  'header .nv{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;white-space:nowrap}header .nv a{font-size:12.5px!important;padding:12px 5px!important;min-height:44px;display:inline-flex;align-items:center}@media(max-width:400px){header .nv a{font-size:11.5px!important;padding:12px 3px!important}}'
+ 'header .logo{display:flex;justify-content:center}header .logo svg.mk{display:block;height:52px;width:auto;overflow:visible}@media(max-width:700px){header .logo svg.mk{height:46px}}'
  '</style>')
 def esc(s): return html.escape(str(s),quote=True)
 def desc_for(p,rows):
