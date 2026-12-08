@@ -1,4 +1,10 @@
 import json,os,re,html,urllib.parse,unicodedata
+def absolutize(s):
+    def rep(m):
+        v=m.group(2)
+        if v.startswith(('http://','https://','/','#','mailto:','tel:','javascript:','data:')): return m.group(0)
+        return '%s="/%s"'%(m.group(1),v[2:] if v.startswith('./') else v)
+    return re.sub(r'(href|src)="([^"]+)"',rep,s)
 SITE='https://cinediwan.github.io'
 # people index
 ppl=[]
@@ -53,12 +59,6 @@ CSS=('<link rel="icon" href="/1-favicon.ico">'
  'header .nv{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;white-space:nowrap}header .nv a{font-size:12.5px!important;padding:12px 5px!important;min-height:44px;display:inline-flex;align-items:center}@media(max-width:400px){header .nv a{font-size:11.5px!important;padding:12px 3px!important}}'
  'header .logo{display:flex;justify-content:center}header .logo svg.mk{display:block;height:52px;width:auto;overflow:visible}@media(max-width:700px){header .logo svg.mk{height:46px}}'
  '</style>')
-def absolutize(s):
-    def rep(m):
-        v=m.group(2)
-        if v.startswith(('http://','https://','/','#','mailto:','tel:','javascript:','data:')): return m.group(0)
-        return '%s="/%s"'%(m.group(1),v[2:] if v.startswith('./') else v)
-    return re.sub(r'(href|src)="([^"]+)"',rep,s)
 def esc(s): return html.escape(str(s),quote=True)
 def desc_for(p,rows):
     nm=p.get('name') or ''
