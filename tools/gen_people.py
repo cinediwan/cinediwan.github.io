@@ -29,10 +29,12 @@ for t,ty,y,n,k in works: wkey[(t,ty,y)]=k
 src=open('new/works.html',encoding='utf-8').read()
 top=src[src.index('<header'):src.index('</header>')+len('</header>')]
 top=top.replace('<a href="works.html" class="on">','<a href="works.html">').replace('<a href="people.html">','<a href="people.html" class="on">')
+top=absolutize(top)
 foot=src[src.rindex('<div',0,src.index('mailto')):]
 foot=foot[foot.index('<div'):]
 if 'شروط الاستخدام' in foot:
     foot=foot[:foot.index('</div>',foot.index('cinediwan@outlook.com'))+6]
+foot=absolutize(foot)
 CSS=('<link rel="icon" href="/1-favicon.ico">'
  '<link rel="stylesheet" href="/style.css">'
  '<link rel="stylesheet" href="/site.css?v=2">'
@@ -51,6 +53,12 @@ CSS=('<link rel="icon" href="/1-favicon.ico">'
  'header .nv{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;white-space:nowrap}header .nv a{font-size:12.5px!important;padding:12px 5px!important;min-height:44px;display:inline-flex;align-items:center}@media(max-width:400px){header .nv a{font-size:11.5px!important;padding:12px 3px!important}}'
  'header .logo{display:flex;justify-content:center}header .logo svg.mk{display:block;height:52px;width:auto;overflow:visible}@media(max-width:700px){header .logo svg.mk{height:46px}}'
  '</style>')
+def absolutize(s):
+    def rep(m):
+        v=m.group(2)
+        if v.startswith(('http://','https://','/','#','mailto:','tel:','javascript:','data:')): return m.group(0)
+        return '%s="/%s"'%(m.group(1),v[2:] if v.startswith('./') else v)
+    return re.sub(r'(href|src)="([^"]+)"',rep,s)
 def esc(s): return html.escape(str(s),quote=True)
 def desc_for(p,rows):
     nm=p.get('name') or ''
