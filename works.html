@@ -32,15 +32,15 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function NG(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function load(){
  fetch('years-override.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.YOV=m||{};return fetch('works.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(a){
-  W=a.map(function(x,i){return {t:x[0],ty:x[1],y:x[2],n:x[3],id:x[4],k:AK(x[0]),s:NZ(x[0]),tok:x[4]+'#'+i}});
+  W=a.map(function(x,i){return {t:x[0],ty:x[1],y:x[2],y0:x[2],n:x[3],id:x[4],k:AK(x[0]),s:NZ(x[0]),tok:x[4]+'#'+i}});
   var Y=window.YOV||{};W.forEach(function(x){var o=Y[x.t+'|'+x.ty];if(o!=null)x.y=o});
   buildTOP();
   draw();
   
  }).catch(function(){app.appendChild(el('p','wempty','تعذر تحميل قائمة الأعمال'))})
 }
-function row(w){
- var a=el('a','wrow');a.href='work.html?w='+encodeURIComponent(w.id);
+var CKY=JSON.parse("{\"اتجاه واحد|فيلم|0\":\"0000\",\"البراري والحامول|مسلسل|1987\":\"1987\",\"الخاتم|فيلم|0\":\"0000\",\"الرجل المناسب|فيلم|1997\":\"1997\",\"الساكن الجديد|فيلم|2020\":\"2020\",\"الشقيقتان|فيلم|1990\":\"1990\",\"الصبر في الملاحات|مسلسل|1984\":\"1984\",\"الطوفان|مسلسل|0\":\"0000\",\"الكهف|فيلم|0\":\"0000\",\"الهارب|فيلم|0\":\"0000\",\"حكيم الزمان|مسلسل|1985\":\"1985\",\"حلو وكداب|مسلسل|1992\":\"1992\",\"خلود|فيلم|1983\":\"1983\",\"سكر هانم|فيلم|2010\":\"2010\",\"عاشق الروح|فيلم|0\":\"0000\",\"علاء الدين|مسلسل|1980\":\"1980\",\"عيون الحب|مسلسل|0\":\"0000\",\"غاضبون وغاضبات|مسلسل|1996\":\"1996\",\"في بيتنا رجل|مسلسل|0\":\"0000\",\"قبل الرحيل|فيلم|2012\":\"2012\",\"كلام في الحب|فيلم|0\":\"0000\",\"مسرح مصر|مسلسل|2017\":\"2017\",\"مع فائق الاحترام|فيلم|2010\":\"2010\"}");function row(w){
+ var a=el('a','wrow');var _ck=w.id+'|'+(w.y0||0);a.href='work.html?w='+encodeURIComponent(CKY[_ck]?w.id+'|'+CKY[_ck]:w.id);
  a.appendChild(el('b','wt',w.t));
  var m=el('div','wm');
  var _ty=el('span','wty',w.ty);_ty.style.color=(w.ty==='فيلم'?'#2E3E5C':w.ty==='مسلسل'?'#274B4B':w.ty==='برنامج'?'#3D3157':'#5A6474');m.appendChild(_ty);
