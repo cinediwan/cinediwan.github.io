@@ -27,7 +27,7 @@ wkey={}
 for t,ty,y,n,k in works: wkey[(t,ty,y)]=k
 # header/footer markup from the live page
 src=open('new/works.html',encoding='utf-8').read()
-top=src[src.index('<div class="top">'):src.index('<div class="wrap" id="app">')]
+top=src[src.index('<header'):src.index('</header>')+len('</header>')]
 top=top.replace('<a href="works.html" class="on">','<a href="works.html">').replace('<a href="people.html">','<a href="people.html" class="on">')
 foot=src[src.rindex('<div',0,src.index('mailto')):]
 foot=foot[foot.index('<div'):]
@@ -48,6 +48,7 @@ CSS=('<link rel="icon" href="/1-favicon.ico">'
  'table.wtbl td{padding:9px 10px;border-bottom:1px solid #efe7d8;vertical-align:top}'
  'table.wtbl a{color:#0E1520;text-decoration:none}'
  '@media(max-width:430px){.ph1{font-size:26px}}'
+ 'header .nv{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;white-space:nowrap}header .nv a{font-size:12.5px!important;padding:12px 5px!important;min-height:44px;display:inline-flex;align-items:center}@media(max-width:400px){header .nv a{font-size:11.5px!important;padding:12px 3px!important}}'
  '</style>')
 def esc(s): return html.escape(str(s),quote=True)
 def desc_for(p,rows):
