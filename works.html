@@ -27,7 +27,7 @@ function NZ(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]
 function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s+/,'').replace(/^ال(?=\S)/,'').replace(/^ال\s+/,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');return /^[\u0621-\u064A]/.test(s)?s:'\uFFFF'+s}
 var COL=new Intl.Collator('ar');
 var W=[],SHOWN=60,app=document.getElementById('app');
-var Q='',TY='',SO='name';
+var Q='',TY=(new URLSearchParams(location.search).get('type')||''),SO='name';
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
 function NG(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function load(){
@@ -71,15 +71,17 @@ function sorted(l){
 }
 function draw(){
  app.innerHTML='';
- var hero=el('div','whero');hero.appendChild(el('h1',null,'الأعمال'));hero.appendChild(el('p',null,'كل عمل مسجّل في الدليل، ومن عمل فيه'));app.appendChild(hero);var st=el('div','wstats');st.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px';var T={};W.forEach(function(w){T[w.ty]=(T[w.ty]||0)+1});var tot=W.length;var cells=[['كل الأعمال',tot],['أفلام',T['فيلم']||0],['مسلسلات',T['مسلسل']||0],['برامج',T['برنامج']||0],['أخرى',T['أخرى']||0],['إعلانات',T['إعلان']||0]];cells.forEach(function(c){var d=el('div');d.style.cssText='border:1px solid currentColor;padding:6px 12px;min-width:92px;text-align:center;line-height:1.35';var b=el('b');b.style.fontSize='19px';b.textContent=NG(c[1]);var l=el('div');l.style.cssText='font-size:12px;opacity:.7';l.textContent=c[0];d.appendChild(b);d.appendChild(l);st.appendChild(d)});app.appendChild(st);
+ var hero=el('div','whero');hero.appendChild(el('h1',null,'الأعمال'));hero.appendChild(el('p',null,'كل عمل مسجّل في الدليل، ومن عمل فيه'));app.appendChild(hero);var st=el('div','wstats');st.style.cssText='display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 2px';var T={};W.forEach(function(w){T[w.ty]=(T[w.ty]||0)+1});var tot=W.length;var cells=[['كل الأعمال',tot,''],['أفلام',T['فيلم']||0,'فيلم'],['مسلسلات',T['مسلسل']||0,'مسلسل'],['برامج',T['برنامج']||0,'برنامج']];function setURL(){try{var u=new URL(location.href);if(TY)u.searchParams.set('type',TY);else u.searchParams.delete('type');history.replaceState(null,'',u.href)}catch(e){}}
+function markTiles(){[].forEach.call(st.children,function(b){var on=b.getAttribute('data-type')===TY;b.style.background=on?'var(--ink)':'transparent';b.style.color=on?'var(--paper)':'inherit';b.style.borderColor=on?'var(--ink)':'currentColor';b.setAttribute('aria-pressed',on?'true':'false')})}
+cells.forEach(function(c){var d=el('button');d.type='button';d.setAttribute('data-type',c[2]);d.setAttribute('aria-label','اعرض '+c[0]);d.style.cssText='border:1px solid currentColor;padding:8px 12px;min-width:96px;min-height:44px;text-align:center;line-height:1.3;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:2px';var b=el('b');b.style.fontSize='19px';b.textContent=NG(c[1]);var l=el('div');l.style.cssText='font-size:12px;opacity:.7';l.textContent=c[0];d.appendChild(b);d.appendChild(l);d.onclick=function(){TY=c[2];var s2=document.querySelector('.wbar select');if(s2)s2.value=TY;SHOWN=60;markTiles();setURL();paint()};st.appendChild(d)});markTiles();app.appendChild(st);
   var bar=el('div','wbar');
  var qi=el('input');qi.type='search';qi.placeholder='ابحث باسم العمل';qi.value=Q;qi.setAttribute('autocomplete','off');
  var tm=null;qi.oninput=function(){if(tm)clearTimeout(tm);tm=setTimeout(function(){Q=qi.value;SHOWN=60;paint()},250)};
  qi.onkeydown=function(e){if(e.key==='Enter'){Q=qi.value;SHOWN=60;paint()}};
  bar.appendChild(qi);
  var ts=el('select');ts.setAttribute('aria-label','نوع العمل');
- [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج'],['أخرى','أخرى'],['إعلان','إعلانات']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
- ts.onchange=function(){TY=ts.value;SHOWN=60;paint()};bar.appendChild(ts);
+ [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
+ ts.onchange=function(){TY=ts.value;SHOWN=60;markTiles();setURL();paint()};bar.appendChild(ts);
  var ss=el('select');ss.setAttribute('aria-label','الترتيب');
  [['name','أفضل 100 ثم أبجدي'],['year','الأحدث'],['makers','الأكثر صنّاعًا']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(SO===o[0])op.selected=true;ss.appendChild(op)});
  ss.onchange=function(){SO=ss.value;SHOWN=60;paint()};bar.appendChild(ss);
