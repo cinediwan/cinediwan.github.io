@@ -132,6 +132,8 @@ for p in ppl:
       '<meta property="og:locale" content="ar_EG"><meta property="og:title" content="%s">'
       '<meta property="og:description" content="%s"><meta property="og:url" content="%s">'
       '<meta property="og:image" content="%s">'
+      '<meta property="og:image:width" content="1600">'
+      '<meta property="og:image:height" content="900">'
       '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s">'
       '<meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">'
       '%s</head><body>%s<div class="pwrap"><h1 class="ph1">%s</h1>%s<p class="pmeta">%s</p>%s%s</div>%s</body></html>')%(
