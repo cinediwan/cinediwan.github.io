@@ -94,7 +94,7 @@ cells.forEach(function(c){var d=el('button');d.type='button';d.setAttribute('dat
 function paint(){
  var l=sorted(filtered()),list=document.getElementById('wlist'),c=document.getElementById('wcount'),mb=document.getElementById('wmore');
  list.innerHTML='';
- l.slice(0,SHOWN).forEach(function(w){list.appendChild(row(w))});
+ l.slice(0,SHOWN).forEach(function(w){list.appendChild(row(w))});if(!l.length){var em=el('div','wempty','مفيش نتايج مطابقة للفلتر ده. جرّب نوع تاني.');list.appendChild(em)}
  var tot=W.length;c.textContent=l.length===W.length?(NG(tot)+' عمل'):(NG(l.length)+' عمل من '+NG(tot));
  mb.style.display=l.length>SHOWN?'block':'none';
 }
