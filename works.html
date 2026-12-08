@@ -78,7 +78,7 @@ function draw(){
  qi.onkeydown=function(e){if(e.key==='Enter'){Q=qi.value;SHOWN=60;paint()}};
  bar.appendChild(qi);
  var ts=el('select');ts.setAttribute('aria-label','نوع العمل');
- [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
+ [['','كل الأنواع'],['فيلم','أفلام'],['مسلسل','مسلسلات'],['برنامج','برامج'],['أخرى','أخرى'],['إعلان','إعلانات']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(TY===o[0])op.selected=true;ts.appendChild(op)});
  ts.onchange=function(){TY=ts.value;SHOWN=60;paint()};bar.appendChild(ts);
  var ss=el('select');ss.setAttribute('aria-label','الترتيب');
  [['name','أفضل 100 ثم أبجدي'],['year','الأحدث'],['makers','الأكثر صنّاعًا']].forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];if(SO===o[0])op.selected=true;ss.appendChild(op)});
