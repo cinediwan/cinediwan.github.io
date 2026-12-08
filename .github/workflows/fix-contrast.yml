@@ -1,0 +1,29 @@
+name: fix-contrast
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-contrast
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: apply contrast fix
+        run: |
+          F=$(ls fix_contrast.py tools/fix_contrast.py tools/tools/fix_contrast.py 2>/dev/null | head -1)
+          echo "using $F"
+          python3 "$F" .
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "fix: light text on dark table header (table.wtbl th) in /p/ pages"
+          git push
