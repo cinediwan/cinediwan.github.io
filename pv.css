@@ -326,3 +326,10 @@ header .nv a.on{border-bottom:0;position:relative}
 header .nv a.on::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:2px;background:#6E0B26;border-radius:1px}
 div:has(>a[href^="mailto:"]){display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;padding:2px 10px 0;line-height:1}
 div:has(>a[href^="mailto:"])>a{display:inline-flex;align-items:center;min-height:44px;margin:0!important;padding:0 4px!important;white-space:nowrap;font-size:12.5px}
+
+/* section boxes (#pvside) — Reda's choice 2026-12-08: light fill, black text */
+#pvside a{background:#E3C6CE;border-color:#C79AA6;color:#0E1520}
+#pvside a small{color:#0E1520;font-weight:600}
+#pvside a:hover{color:#0E1520}
+#pvside a.on{background:#8E2A3E;color:#FFF6EA;border-color:#8E2A3E}
+#pvside a.on small{color:#FFF6EA}
