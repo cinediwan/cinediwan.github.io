@@ -1,0 +1,32 @@
+name: people-pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: people-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: prepare layout
+        run: |
+          mkdir -p data out new
+          for f in data[0-9]*.json; do cp "$f" "data/$f"; done
+          cp works.json out/works.json
+          cp tools/_tpl.html new/works.html
+      - name: generate person pages
+        run: python3 tools/gen_people.py
+      - name: commit pages
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add -A p
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "people: static pages for all makers (generated, ads/other excluded)"
+          git push
