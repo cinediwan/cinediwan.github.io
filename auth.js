@@ -238,6 +238,32 @@ async function adminUnblock(uid) {
   if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
   await deleteDoc(doc(db, 'blocked', uid));
 }
+async function cancelMyRequest(id) {
+  const u = auth.currentUser;
+  if (!u) throw new Error('NOT_SIGNED_IN');
+  await u.getIdToken(true);
+  const ref = doc(db, 'requests', id);
+  const s = await getDoc(ref);
+  if (!s.exists()) throw new Error('NOT_FOUND');
+  const d = s.data();
+  if (d.userId !== u.uid) throw new Error('NOT_OWNER');
+  if ((d.status || 'pending') !== 'pending') throw new Error('NOT_PENDING');
+  const b = writeBatch(db);
+  b.delete(doc(db, 'queue', id));
+  b.delete(doc(db, 'requests', id));
+  await b.commit();
+  return true;
+}
+async function adminDeleteRequest(id) {
+  const u = auth.currentUser;
+  if (!u || ADMIN_UIDS.indexOf(u.uid) < 0) throw new Error('NOT_ADMIN');
+  await u.getIdToken(true);
+  const b = writeBatch(db);
+  b.delete(doc(db, 'queue', id));
+  b.delete(doc(db, 'requests', id));
+  await b.commit();
+  return true;
+}
 auth.onAuthStateChanged(async (u) => {
   if (!u || ADMIN_UIDS.indexOf(u.uid) >= 0) return;
   if (await isBlocked(u)) {
@@ -249,5 +275,5 @@ auth.onAuthStateChanged(async (u) => {
   }
 });
 
-window.CD = { adminFindAccounts, adminAccountPreview, adminDeleteAccount, adminUnblock, isBlocked, auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, isAdmin, pendingCount, refreshBadge };
+window.CD = { adminFindAccounts, adminAccountPreview, adminDeleteAccount, adminUnblock, isBlocked, auth, db, CFG, ADMIN_UIDS, errAr, waitUser, signUp, signIn, signOutUser, resendVerification, resetPassword, processedRequests, publishMaker, unpublishMaker, reloadUser, myProfile, submitRequest, myRequests, pendingRequests, setRequestStatus, cancelMyRequest, adminDeleteRequest, isAdmin, pendingCount, refreshBadge };
 

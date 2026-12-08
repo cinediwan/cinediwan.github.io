@@ -34,7 +34,10 @@ function card(r){
     try{ await CD.publishMaker(r); await CD.setRequestStatus(r.id,'approved'); msg('pmsg','تمت الموافقة ونُشرت الصفحة.','ok'); load(1); }
     catch(e){ msg('pmsg','تعذر نشر الصفحة، والطلب لسه معلق. جرّب تاني.','err'); ok.disabled=false; no.disabled=false; } };
   no.onclick=async()=>{ try{ await CD.setRequestStatus(r.id,'rejected'); try{ await CD.unpublishMaker(r.id); }catch(e){} load(); }catch(e){ msg('pmsg','تعذر التحديث.','err'); } };
-  d.querySelector('.b').appendChild(ok); d.querySelector('.b').appendChild(no);
+  const del=document.createElement('button'); del.className='btn ghost'; del.textContent='مسح نهائي'; del.style.cssText='border-color:#6E0B26;color:#6E0B26';
+  del.onclick=async()=>{ if(!confirm('مسح الطلب نهائي؟ هيتمسح الطلب والصورة من قاعدة البيانات ومش هيرجع.'))return; del.disabled=true; ok.disabled=true; no.disabled=true; msg('pmsg','جارٍ المسح…');
+    try{ await CD.adminDeleteRequest(r.id); msg('pmsg','اتمسح الطلب نهائي.','ok'); load(1); }catch(e){ msg('pmsg','تعذر المسح. جرّب تاني.','err'); del.disabled=false; ok.disabled=false; no.disabled=false; } };
+  d.querySelector('.b').appendChild(ok); d.querySelector('.b').appendChild(no); d.querySelector('.b').appendChild(del);
   return d;
 }
 async function load(silent){
