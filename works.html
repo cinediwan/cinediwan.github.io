@@ -23,7 +23,7 @@
 @media(max-width:430px){.wstats>div{min-width:66px!important;padding:5px 8px!important}.wstats b{font-size:16px!important}}
 </style>
 <script>
-function NZ(s){return (s||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function NZ(s){return (s||'').toLowerCase().replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/\u066C/g,',').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
 function AK(s){s=String(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/^\s+/,'').replace(/^ال(?=\S)/,'').replace(/^ال\s+/,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A');return /^[\u0621-\u064A]/.test(s)?s:'\uFFFF'+s}
 var COL=new Intl.Collator('ar');
 var W=[],SHOWN=60,app=document.getElementById('app');
@@ -101,4 +101,4 @@ function paint(){
 load();
 </script>
 <script type="module">import "./auth.js";function hideAdd(u){var a=document.querySelector('a[href="add.html"]');if(a)a.style.display=u?"none":"";var d=document.querySelector('a[href="pending.html"]');if(d)d.style.display=CD.isAdmin(u)?"":"none";}CD.auth.onAuthStateChange&&0;CD.auth.onAuthStateChanged(hideAdd);</script>
-<div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div></body></html>
+<div style="max-width:1100px;margin:30px auto 26px;padding:14px 24px 0;border-top:1px solid #C9D2DE;font-size:13px;color:#5A6474;text-align:center;line-height:2"><a href="terms.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">شروط الاستخدام</a><a href="privacy.html" style="color:#6E0B26;text-decoration:none;margin:0 10px">الخصوصية</a><a href="mailto:cinediwan@outlook.com" dir="ltr" style="color:#5A6474;text-decoration:none;margin:0 10px">cinediwan@outlook.com</a></div><script src="arnum.js" defer></script></body></html>
