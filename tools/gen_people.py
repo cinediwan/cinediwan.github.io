@@ -136,7 +136,7 @@ for p in ppl:
       '<meta property="og:image:height" content="900">'
       '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s">'
       '<meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">'
-      '%s</head><body>%s<div class="pwrap"><h1 class="ph1">%s</h1>%s<p class="pmeta">%s</p>%s%s</div>%s</body></html>')%(
+      '%s</head><body>%s<div class="pwrap"><h1 class="ph1">%s</h1>%s<p class="pmeta">%s</p>%s%s</div>%s<script src="../arnum.js" defer></script></body></html>')%(
         esc(title),esc(d),esc(can),esc(title),esc(d),esc(can),esc(img),esc(title),esc(d),esc(img),
         CSS,top,esc(nm),('<p class="pen">%s</p>'%esc(en)) if en else '',esc(met),ph,''.join(body),foot)
     open('p/%s.html'%pid,'w',encoding='utf-8').write(page)
