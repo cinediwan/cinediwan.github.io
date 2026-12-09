@@ -5,6 +5,7 @@ Pre-publish:  --repo DIR --base REF | --files a.json b.json | --all
 Post-publish: --repo DIR --live --manifest m.json [--spot URL::marker ...]
 """
 import argparse, hashlib, json, os, re, subprocess, sys, time, urllib.request, urllib.error
+import xml.etree.ElementTree as ET
 
 AR = re.compile(r'[\u0621-\u064A]')
 
@@ -92,6 +93,46 @@ def full_check(repo, r):
         if orphan: r.warn_('%d shard key(s) not in works.json, first 5: %s' % (len(orphan), orphan[:5]))
     return data
 
+SITEMAP_RE = re.compile(r'sitemap[^/]*\.xml$')
+
+def sitemap_files(repo, files=None):
+    if files is not None:
+        return sorted(f for f in files if SITEMAP_RE.match(os.path.basename(f)))
+    return sorted(f for f in os.listdir(repo) if SITEMAP_RE.match(f))
+
+def check_sitemap(repo, fn, r):
+    p = os.path.join(repo, fn)
+    if not os.path.isfile(p):
+        r.bad('SITEMAP %s: missing on disk' % fn); return
+    raw = open(p, 'rb').read()
+    if not raw.strip():
+        r.bad('SITEMAP %s: empty file' % fn); return
+    tail = raw.rstrip()[-400:].decode('utf-8', 'replace')
+    root = None
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        r.bad('SITEMAP %s: XML parse error: %s' % (fn, e))
+    tag = root.tag.split('}')[-1] if root is not None else None
+    if tag not in ('urlset', 'sitemapindex'):
+        if root is not None:
+            r.bad('SITEMAP %s: root <%s>, expected <urlset> or <sitemapindex>' % (fn, tag))
+        elif '</urlset>' not in tail and '</sitemapindex>' not in tail:
+            r.bad('SITEMAP %s: no closing tag (file truncated)' % fn)
+        return
+    close = '</%s>' % tag
+    if close not in tail:
+        r.bad('SITEMAP %s: missing closing %s (file truncated)' % (fn, close))
+    locs = [e.text.strip() for e in root.iter()
+            if e.tag.split('}')[-1] == 'loc' and e.text and e.text.strip()]
+    if not locs:
+        r.bad('SITEMAP %s: no <loc> entries' % fn); return
+    dup = len(locs) - len(set(locs))
+    if dup:
+        r.warn_('SITEMAP %s: %d duplicate <loc>' % (fn, dup))
+    r.good()
+    r.notes.append('sitemap %s: <%s>, %d locs, XML well-formed' % (fn, tag, len(locs)))
+
 def changed(repo, base):
     out=''
     for args in (['diff','--name-only',base,'HEAD'], ['diff','--name-only'], ['diff','--name-only','--cached']):
@@ -133,6 +174,7 @@ def main():
     ap.add_argument('--repo', default='.'); ap.add_argument('--base'); ap.add_argument('--files', nargs='*')
     ap.add_argument('--all', action='store_true'); ap.add_argument('--live', action='store_true')
     ap.add_argument('--manifest'); ap.add_argument('--spot', nargs='*', default=[])
+    ap.add_argument('--sitemaps', action='store_true', help='also validate sitemap XML')
     a=ap.parse_args(); repo=os.path.abspath(a.repo); r=R()
     if a.live:
         if not a.manifest: print('--live needs --manifest'); sys.exit(2)
@@ -151,6 +193,11 @@ def main():
             if d is None: continue
             r.good()
         data=full_check(repo,r)
+        sm = sitemap_files(repo) if (a.all or a.sitemaps) else sitemap_files(repo, files)
+        for fn in sm:
+            check_sitemap(repo, fn, r)
+        if not sm:
+            r.warn_('no sitemap XML in this change set')
         if a.manifest:
             m=manifest(repo,jsons,a.manifest)
             r.notes.append('manifest: %s (%d files)' % (a.manifest,len(m)))
