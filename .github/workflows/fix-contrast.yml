@@ -19,6 +19,8 @@ jobs:
           F=$(ls fix_contrast.py tools/fix_contrast.py tools/tools/fix_contrast.py 2>/dev/null | head -1)
           echo "using $F"
           python3 "$F" .
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
       - name: commit
         run: |
           git config user.name "cinediwan"
