@@ -1,0 +1,28 @@
+name: fix-dup-works
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-dup-works
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: add missing dup-work sitemap urls
+        run: python3 tools/add_dup_work_urls.py .
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add -A sitemap-1.xml sitemap-2.xml sitemap-3.xml
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "seo: sitemap urls for the 23 works that share a name|type key"
+          git push
