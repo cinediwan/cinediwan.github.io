@@ -1,0 +1,52 @@
+name: ahlam-prod
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ahlam-prod
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: add production line to the Ahlam work page
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          def must(c, m):
+              if not c:
+                  sys.exit('FAIL: ' + m)
+          LINE = 'إنتاج: فيلم اسكوير و المتحدة للخدمات'
+          p = pathlib.Path('work.html')
+          s = p.read_text(encoding='utf-8')
+          anchor = "  h.appendChild(sub);\n"
+          must(s.count(anchor) == 1, 'work.html anchor')
+          if 'sub prod' not in s:
+              js = ("  h.appendChild(sub);\n"
+                    "  if(w.t.indexOf('أحلام سلطان المنسي')===0){var _pr=el('p','sub prod','" + LINE + "');"
+                    "_pr.style.marginTop='-2px';_pr.style.color='#5A6474';h.appendChild(_pr);}\n")
+              p.write_text(s.replace(anchor, js, 1), encoding='utf-8')
+              print('work.html patched')
+          p = pathlib.Path('work-ahlam-sultan-elmansi.html')
+          s = p.read_text(encoding='utf-8')
+          anchor = '<p class="sub">فيلم · 2026</p>'
+          must(s.count(anchor) == 1, 'static anchor')
+          if 'sub prod' not in s:
+              p.write_text(s.replace(anchor, anchor + '<p class="sub prod" style="margin-top:-2px">' + LINE + '</p>', 1), encoding='utf-8')
+              print('static patched')
+          PY
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add work.html work-ahlam-sultan-elmansi.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "feat: production credit line on the Ahlam Sultan Elmansi work page"
+          git push
