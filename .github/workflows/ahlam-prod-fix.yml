@@ -1,0 +1,43 @@
+name: ahlam-prod-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ahlam-prod-fix
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: correct the production credit wording on the Ahlam work page
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          def must(c, m):
+              if not c:
+                  sys.exit('FAIL: ' + m)
+          OLD = 'إنتاج: فيلم اسكوير و المتحدة للخدمات'
+          NEW = 'إنتاج: فيلم سكوير و المتحدة للخدمات الإعلامية'
+          for name in ('work.html', 'work-ahlam-sultan-elmansi.html'):
+              p = pathlib.Path(name)
+              s = p.read_text(encoding='utf-8')
+              must(s.count(OLD) == 1, 'old wording not found exactly once in ' + name)
+              must(s.count(NEW) == 0, 'new wording already present in ' + name)
+              p.write_text(s.replace(OLD, NEW, 1), encoding='utf-8')
+              print(name + ': production credit wording corrected')
+          PY
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add work.html work-ahlam-sultan-elmansi.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "fix: production credit wording on the Ahlam Sultan Elmansi work page"
+          git push
