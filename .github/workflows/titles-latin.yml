@@ -16,6 +16,8 @@ jobs:
           python-version: "3.11"
       - name: latinise display titles
         run: python3 tools/fix_display.py .
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
       - name: commit
         run: |
           git config user.name "cinediwan"
