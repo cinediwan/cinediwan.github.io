@@ -1,0 +1,62 @@
+name: fix-photos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fix-photos
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: add photosw index and stop broken photo requests on people.html
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          def must(c, m):
+              if not c:
+                  sys.exit('FAIL: ' + m)
+          ids = sorted(f[:-5] for f in os.listdir('photos/w') if f.endswith('.webp'))
+          pathlib.Path('photosw.json').write_text(json.dumps(ids, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+          print('photosw.json:', len(ids), 'ids')
+          p = pathlib.Path('people.html'); s = p.read_text(encoding='utf-8')
+          if 'photosw.json' in s:
+              print('already patched'); sys.exit(0)
+          a_old = "fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.SPM=m;return fetch('pmap.json',{cache:'no-store'})"
+          a_new = "fetch('photos.json').then(function(r){return r.json()}).catch(function(){return {}}).then(function(m){window.SPM=m;return fetch('photosw.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return []})}).then(function(ws){window.PW={};(ws||[]).forEach(function(i){window.PW[i]=1});return fetch('pmap.json',{cache:'no-store'})"
+          must(s.count(a_old) == 1, 'fetch anchor')
+          s = s.replace(a_old, a_new, 1)
+          b_old = "if(sp){_defer(d,'background:url(photos/w/'+p.id+'.webp) center top/cover no-repeat, url(photos/'+(sp[0]+2)+'-'+(sp[0]+1)+'-ph'+('0'+sp[0]).slice(-2)+'.jpg) '+((sp[1]%8)/7*100)+'% '+(Math.floor(sp[1]/8)/4*100)+'%/800% 500% no-repeat !important');d.setAttribute('role','img');d.setAttribute('aria-label',CN(p.name));return d}"
+          b_new = ("var _hasW=!!(window.PW&&window.PW[p.id]),_spok=!!(sp&&typeof sp[0]==='number');"
+                   "if(_hasW||_spok){var _bg=[];"
+                   "if(_hasW)_bg.push('url(photos/w/'+p.id+'.webp) center top/cover no-repeat');"
+                   "if(_spok)_bg.push('url(photos/'+(sp[0]+2)+'-'+(sp[0]+1)+'-ph'+('0'+sp[0]).slice(-2)+'.jpg) '+((sp[1]%8)/7*100)+'% '+(Math.floor(sp[1]/8)/4*100)+'%/800% 500% no-repeat');"
+                   "_defer(d,'background:'+_bg.join(', ')+' !important');"
+                   "d.setAttribute('role','img');d.setAttribute('aria-label',CN(p.name));return d}")
+          must(s.count(b_old) == 1, 'sp anchor')
+          s = s.replace(b_old, b_new, 1)
+          c_old = "d.appendChild(_wp);_wp.src='photos/w/'+p.id+'.webp';return d}"
+          c_new = ("d.appendChild(_wp);"
+                   "if(window.PW&&window.PW[p.id]){_wp.src='photos/w/'+p.id+'.webp'}"
+                   "else{if(_wp.parentNode)_wp.parentNode.removeChild(_wp);d.style.background=fam.c;d.textContent=(p.name||'؟').trim().charAt(0)}"
+                   "return d}")
+          must(s.count(c_old) == 1, 'img anchor')
+          s = s.replace(c_old, c_new, 1)
+          p.write_text(s, encoding='utf-8')
+          print('people.html patched')
+          PY
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add photosw.json people.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "fix: guard maker photos by an index so no broken image requests are made"
+          git push
