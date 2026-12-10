@@ -1,0 +1,71 @@
+name: split-works
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: split-works
+  cancel-in-progress: false
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: split works.json into shards and switch the loaders to them
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, math, sys
+          def must(c, m):
+              if not c:
+                  sys.exit('FAIL: ' + m)
+          rows = json.load(open('works.json', encoding='utf-8'))
+          n = len(rows); k = 4; size = math.ceil(n / k); parts = []
+          for i in range(k):
+              name = 'works-%d.json' % (i + 1)
+              pathlib.Path(name).write_text(json.dumps(rows[i*size:(i+1)*size], ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+              parts.append(name)
+          pathlib.Path('works-parts.json').write_text(json.dumps(parts, ensure_ascii=False), encoding='utf-8')
+          cat = []
+          for p in parts:
+              cat += json.load(open(p, encoding='utf-8'))
+          must(cat == rows, 'shards do not reconstruct works.json exactly')
+          print('shards written:', parts, 'rows', n)
+          LOADER = ("function loadWorks(){return fetch('works-parts.json',{cache:'no-store'})"
+                    ".then(function(r){return r.json()})"
+                    ".then(function(ps){return Promise.all(ps.map(function(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}))})"
+                    ".then(function(aa){var o=[];for(var i=0;i<aa.length;i++)o=o.concat(aa[i]);return o})"
+                    ".catch(function(){return fetch('works.json',{cache:'no-store'}).then(function(r){return r.json()})})}\n")
+          old_chain = "return fetch('works.json',{cache:'no-store'})}).then(function(r){return r.json()}).then(function(a){"
+          for f in ('works.html', 'tools/_tpl.html'):
+              p = pathlib.Path(f); s = p.read_text(encoding='utf-8')
+              if 'function loadWorks()' in s:
+                  print(f, 'already patched'); continue
+              must(s.count(old_chain) == 1, f + ' anchor count')
+              s = s.replace(old_chain, "return loadWorks()}).then(function(a){", 1)
+              i = s.find('<script>'); must(i != -1, f + ' script tag')
+              s = s[:i+len('<script>')] + '\n' + LOADER + s[i+len('<script>'):]
+              p.write_text(s, encoding='utf-8'); print(f, 'patched')
+          p = pathlib.Path('person.html'); s = p.read_text(encoding='utf-8')
+          old_p = "fetch('works.json',{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return []})"
+          if 'function loadWorks()' in s:
+              print('person.html already patched')
+          else:
+              must(s.count(old_p) == 1, 'person anchor count')
+              s = s.replace(old_p, "loadWorks().catch(function(){return []})", 1)
+              i = s.find('<script>'); must(i != -1, 'person script tag')
+              s = s[:i+len('<script>')] + '\n' + LOADER + s[i+len('<script>'):]
+              p.write_text(s, encoding='utf-8'); print('person.html patched')
+          PY
+      - name: publish gate (blocks the push on failure)
+        run: python3 tools/check_publish.py --all
+      - name: commit
+        run: |
+          git config user.name "cinediwan"
+          git config user.email "cinediwan@gmail.com"
+          git add works-1.json works-2.json works-3.json works-4.json works-parts.json works.html person.html tools/_tpl.html
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "perf: split works.json into 4 shards and load them in parallel"
+          git push
